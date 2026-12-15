@@ -1,16 +1,7 @@
 // MUSIC: original chiptunes, made live from square, triangle and noise channels like an old console.
-// 0 G-funk (92 bpm, F minor), 1 drum and bass (174, D minor), 2 trap (140 half-time, E minor). 3 to 7 techno: acid, Detroit, minimal, warehouse, rave. 8 French-house funk (Night Glow Slap). All written for this game.
+// 0 drum and bass (174, D minor), 1 trap (140 half-time, E minor). 2 to 6 techno: acid, Detroit, minimal, warehouse, rave. 7 French-house funk (Night Glow Slap), 8 Please Hold, 9 to 11 bass: Hyzer Flip, Turnover, Skip Shot. All written for this game.
 const MUS={on:0,trk:0,step:0,TR:[]};
-{const BPM=92,S16=60/BPM/4,SW=.17;
- // bass: [step, midi, length in 16ths, slide-to midi]. One bar each.
- const B={f:[[0,29,3],[3,29,1],[6,41,1.6],[8,36,1.6],[10,39,1,41],[13,32,1.4],[14.5,34,1.4]],f2:[[0,29,3],[4,41,1],[6,29,1.6],[9,32,1],[10,34,1.8],[12,36,1.8,29],[15,27,.9]],d:[[0,37,3.2],[5,37,1],[6,44,1.6],[9,41,1.4],[11,37,2.6],[14,39,1.7]],c:[[0,36,2.6],[3,36,1],[6,43,1.6],[8,40,2],[11,36,1],[12,34,1.6],[14,28,1.8,29]],b:[[0,34,3],[4,34,1],[6,46,1.4],[8,41,1.8],[11,37,1.6],[13,36,2.6]]};
- const CH={f:[60,63,68],f2:[60,63,68],d:[60,65,68],c:[58,64,67],b:[61,65,70]};
- // the high whistle: long notes, lazy slides
- const L={1:[[2,84,3],[5,80,1.6],[7,82,4,80],[12,77,3.6]],2:[[2,75,1.6],[4,77,5],[10,80,1.6],[12,79,3.6,77]],3:[[1,80,2.6],[4,82,1.6],[6,84,6,87],[13,85,2.6]],4:[[0,84,3],[4,82,1.6],[6,79,3.4],[10,76,5.6,77]],5:[[0,89,5,87],[6,84,1.6],[8,87,3],[12,84,3.6,82]],6:[[0,80,2],[3,82,1],[4,84,4],[9,80,1.4],[11,77,4.6]],7:[[2,77,1],[3,80,1],[4,82,1],[5,84,5,82],[11,80,4.4]],8:[[0,79,3],[4,80,1.5],[6,82,1.5],[8,76,7,77]]};
- // pluck riff, two bars
- const A1=[[0,72],[2,68],[3,72],[6,75],[8,74],[11,72],[14,67]],A2=[[0,68],[3,67],[4,68],[7,72],[10,70],[12,67],[13,65]];
- const prog=['f','f2','d','c','f','f2','b','c'];
- const parts=[{lead:0,pl:1,ch:0,dr:1},{lead:[1,2,3,4,1,2,7,8],pl:0,ch:1,dr:2},{lead:[5,6,3,4,5,6,7,8],pl:1,ch:1,dr:2},{lead:[0,0,0,0,1,6,7,4],pl:1,ch:1,dr:3}];
+{
  const hz=m=>440*2**((m-69)/12);let PW={},NB;
  const pulse=(ac,d)=>PW[d]||(PW[d]=(()=>{const n=24,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){re[k]=Math.sin(2*Math.PI*k*d)/(k*Math.PI);im[k]=(1-Math.cos(2*Math.PI*k*d))/(k*Math.PI)}return ac.createPeriodicWave(re,im)})());
  const tone=(ac,out,t,m,d,v,o={})=>{const s=ac.createOscillator(),g=ac.createGain();if(o.duty)s.setPeriodicWave(pulse(ac,o.duty));else s.type=o.type||'triangle';s.frequency.setValueAtTime(hz(o.from??m),t);if(o.from!=null)s.frequency.exponentialRampToValueAtTime(hz(m),t+.07);if(o.to!=null){s.frequency.setValueAtTime(hz(m),t+d*.6);s.frequency.exponentialRampToValueAtTime(hz(o.to),t+d*.92)}
@@ -18,22 +9,12 @@ const MUS={on:0,trk:0,step:0,TR:[]};
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(o.at||.006));if(o.pluck)g.gain.exponentialRampToValueAtTime(v*.08,t+d);else g.gain.setValueAtTime(v*.82,t+Math.max(.01,d-.03));g.gain.linearRampToValueAtTime(.0001,t+d+.03);s.connect(g);g.connect(out);s.start(t);s.stop(t+d+.05)};
  const noise=(ac,out,t,d,v,f,q=.8,ty='bandpass')=>{if(!NB||NB.sampleRate!=ac.sampleRate){NB=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const x=NB.getChannelData(0);let r=1,c=0;for(let i=0;i<x.length;i++){if(i%3==0){r=(r>>1)^(-(r&1)&0xB400);c=(r&1)*2-1}x[i]=c*.7}}const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NB;b.type=ty;b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b);b.connect(g);g.connect(out);s.start(t,(t*7%1)*.2);s.stop(t+d+.02)};
  const kick=(ac,o,t,v=1)=>{const s=ac.createOscillator(),g=ac.createGain();s.type='triangle';s.frequency.setValueAtTime(170,t);s.frequency.exponentialRampToValueAtTime(46,t+.11);g.gain.setValueAtTime(.62*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);s.connect(g);g.connect(o);s.start(t);s.stop(t+.28)};
- MUS.TR[0]={name:'G-Funk',bar:S16*16,bars:32,vol:.55,play:(ac,out,n,t)=>{const P=parts[(n>>3)%4],k=n%8,p=prog[k],at=s=>t+(s+(Math.floor(s)%2?SW*2:0))*S16,last=k==7;
-  for(const[s,m,d,to]of B[p])tone(ac,out,at(s),m+12,d*S16*.92,.20,{duty:.5,to:to!=null?to+12:null}),tone(ac,out,at(s),m,d*S16*.92,.26,{to});
-  if(P.ch)for(const s of p=='c'?[4,10,12]:[4,7,12])CH[p].forEach((m,i)=>tone(ac,out,at(s),m,S16*1.3,.034,{duty:.25,pluck:1}));
-  if(P.pl)for(const[s,m]of k%2?A2:A1)tone(ac,out,at(s),p=='c'&&m==68?67:p=='c'&&m==75?76:m,S16*1.7,.052,{duty:.125,pluck:1});
-  if(P.lead&&P.lead[k]){let pr=null;for(const[s,m,d,to]of L[P.lead[k]]){tone(ac,out,at(s),m,d*S16*.96,.062,{type:'square',from:pr??m-2,to,vib:22,at:.02});tone(ac,out,at(s)+S16*3,m,d*S16*.8,.016,{type:'square',to,vib:22,at:.02});pr=to??m}}
-  if(P.dr==1&&n<2&&!MUS.looped)return;const thin=P.dr==3&&k<4;
-  for(const s of thin?[0,10]:last?[0,3,7,10]:k%2?[0,7,10]:[0,3,10])kick(ac,out,at(s),s?.85:1);
-  for(const s of[4,12]){noise(ac,out,at(s),.16,.34,1700,.7);noise(ac,out,at(s)+.012,.10,.20,2600,.7);noise(ac,out,at(s)+.026,.13,.16,1500,.7)}
-  if(!thin)for(let s=0;s<16;s++)if(s%2==0||s==7||s==15)noise(ac,out,at(s),s==14?.14:.035,s%4==2?.10:.06,8200,.5,'highpass');
-  if(last)for(const s of[13,14,15])noise(ac,out,at(s),.07,.12+.04*(s-13),1900,.8)}};
  // ---- drum and bass
  {const s16=60/174/4,R=[[26,26,29,24],[22,22,24,21]],PAD={26:[62,65,69,72],29:[60,65,69,72],24:[60,64,67,74],22:[58,65,70,74],21:[61,64,69,76]};
   const reese=(ac,out,t,m,d,v,wob)=>{const f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.Q.value=5;f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(wob,t+d*.45);f.frequency.linearRampToValueAtTime(240,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v,t+d-.03);g.gain.linearRampToValueAtTime(.0001,t+d);f.connect(g);g.connect(out);for(const c of[-13,0,14]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=hz(m+12);o.detune.value=c;o.connect(f);o.start(t);o.stop(t+d+.02)}tone(ac,out,t,m,d*.96,v*1.15)};
   // bar patterns: bass [step,len,octave/offset], melody arps
   const BL=[[[0,3,0],[3,2,0],[6,1,12],[7,3,0],[11,2,-2],[14,2,0]],[[0,2,0],[2,1,12],[4,4,0],[10,2,3],[12,1,0],[13,3,-2]]],AR=[[0,1,2,3,2,1,3,2],[3,2,1,0,1,2,0,1]],ML=[[[0,81,3],[4,79,1],[6,77,4],[12,74,3]],[[0,76,3],[4,77,1],[6,79,6]],[[0,81,2],[3,84,2],[6,86,5],[12,84,3]],[[0,82,4],[5,81,2],[8,76,7]]];
-  MUS.TR[1]={name:'Drum & Bass',bar:s16*16,bars:64,vol:.86,play:(ac,out,n,t)=>{const at=x=>t+x*s16,P=n>>3,k=n%8,r=R[(n>>4)%2][(n>>1)%4],ch=PAD[r],intro=P==0&&!MUS.looped,brk=P==4,drop=!intro&&!brk,last=k==7;
+  MUS.TR[0]={name:'Drum & Bass',bar:s16*16,bars:64,vol:.86,play:(ac,out,n,t)=>{const at=x=>t+x*s16,P=n>>3,k=n%8,r=R[(n>>4)%2][(n>>1)%4],ch=PAD[r],intro=P==0&&!MUS.looped,brk=P==4,drop=!intro&&!brk,last=k==7;
    if(n%2==0)ch.forEach(m=>tone(ac,out,t,m,s16*31,brk||intro?.022:.012,{duty:.5,at:.25,vib:8}));
    if(!brk||k>3)for(let i=0;i<8;i++)tone(ac,out,at(i*2),ch[AR[n%2][i]]+12,s16*1.6,.034,{duty:.125,pluck:1});
    if(drop)for(const[x,l,o]of BL[n%2])reese(ac,out,at(x),r+o,l*s16*.95,.085,P%2?900:1500);else if(brk)tone(ac,out,t,r,s16*15,.22);
@@ -45,7 +26,7 @@ const MUS={on:0,trk:0,step:0,TR:[]};
  {const s16=60/140/4,RT=[28,28,24,27,28,31,24,23],BELL=[[[0,76],[3,79],[6,83],[10,82],[14,79]],[[0,78],[4,76],[8,71],[11,74]],[[0,72],[3,76],[6,79],[10,78],[14,76]],[[0,75],[4,78],[7,81],[12,78]],[[0,83],[3,79],[6,76],[8,78],[12,79]],[[0,86],[6,83],[10,79]],[[0,84],[3,83],[6,79],[11,76]],[[0,75],[3,78],[6,81],[8,83],[12,87]]];
   const sub=(ac,out,t,m,d,to)=>{const o=ac.createOscillator(),g=ac.createGain(),w=ac.createWaveShaper(),c=new Float32Array(257);for(let i=0;i<257;i++)c[i]=Math.tanh((i/128-1)*2.6);w.curve=c;o.type='triangle';o.frequency.setValueAtTime(hz(m+12)*1.9,t);o.frequency.exponentialRampToValueAtTime(hz(m+12),t+.045);if(to!=null){o.frequency.setValueAtTime(hz(m+12),t+d*.55);o.frequency.exponentialRampToValueAtTime(hz(to+12),t+d*.8)}g.gain.setValueAtTime(.40,t);g.gain.exponentialRampToValueAtTime(.06,t+d);g.gain.linearRampToValueAtTime(.0001,t+d+.03);o.connect(w);w.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)};
   const B8=[[[0,6],[7,2],[10,5.5]],[[0,4],[6,3],[11,2],[14,2]],[[0,7,5],[10,5.5]],[[0,3],[3,3],[6,2],[10,3],[13,3]]];
-  MUS.TR[2]={name:'Trap',bar:s16*16,bars:48,vol:.70,play:(ac,out,n,t)=>{const at=x=>t+x*s16,P=n>>3,k=n%8,r=RT[k],intro=P==0&&!MUS.looped,brk=P==4,hit=(x,v=.07,d=.028)=>noise(ac,out,at(x),d,v,9000,.5,'highpass');
+  MUS.TR[1]={name:'Trap',bar:s16*16,bars:48,vol:.70,play:(ac,out,n,t)=>{const at=x=>t+x*s16,P=n>>3,k=n%8,r=RT[k],intro=P==0&&!MUS.looped,brk=P==4,hit=(x,v=.07,d=.028)=>noise(ac,out,at(x),d,v,9000,.5,'highpass');
    for(const[x,m]of BELL[k]){tone(ac,out,at(x),m,s16*5,.05,{type:'triangle',pluck:1});tone(ac,out,at(x),m+12,s16*2.5,.018,{duty:.25,pluck:1});if(P!=1)tone(ac,out,at(x)+s16*3,m,s16*3,.014,{duty:.25,pluck:1})}
    if(P>1&&k%2==0)[r+24,r+31,r+36].forEach(m=>tone(ac,out,t,m,s16*30,.016,{duty:.5,at:.3,vib:10}));
    if(P==3||P==5)for(const x of[0,2,3,6,8,10,11,14])tone(ac,out,at(x),r+(x%4?43:36),s16*.9,.022,{duty:.125,pluck:1});
@@ -94,16 +75,6 @@ const MUS={on:0,trk:0,step:0,TR:[]};
      if(P>=2&&!brk)for(const[x,m]of RF[n&1])voice(ac,out,at(x),m+up,s*2,.05,{a:5200,b:900,q:2,pluck:1,det:[-6,6]});
      if((P==3||P==5)&&n%2==0)for(const[x,m,l,a,b]of TB)voice(ac,out,at(x),m-12+up,s*l*.95,.09,{ft:'bandpass',q:5,a,b,sw:s*l*.8,at:.02,det:[-7,7]});
      if(k==7&&P!=5)for(const x of[13,14,15])clap(ac,out,at(x),.13)})}
-   // 10 Zef Tee Box: zef rave. Hard kick, rubbery off-beat bass, hoover call and answer, a squeaky creepy lead and shouted hits. C# minor, 128 bpm.
-   {const RT=[37,37,33,35],HV=[[[0,61,3],[3,64,1],[4,61,2],[7,68,3],[11,66,2],[14,64,2]],[[0,59,2],[3,61,1],[6,56,4],[11,57,2],[13,59,3]]],SQ=[[[0,73,2],[2,76,2],[4,73,1],[5,71,1],[6,68,4],[12,69,2],[14,71,2]],[[0,73,3],[4,76,1],[5,78,1],[6,76,2],[8,73,6]]],
-     hey=(ac,o,t,v=.2)=>{for(const[f,g]of[[750,1],[1250,.7],[2600,.3]])noise(ac,o,t,.2,v*g,f,6)};
-    TK('Zef Tee Box',128,48,.62,({ac,out,n,t,s,at,P,k,fresh})=>{const r=RT[(n>>1)%4],up=r-37,brk=P==3,drop=P>=4,intro=P==0&&fresh;
-     if(!intro&&!brk)for(let x=0;x<16;x+=4)boom(ac,out,at(x),1.15,42,.32);if(!intro){for(let x=2;x<16;x+=4)open(ac,out,at(x),brk?.05:.08);if(!brk)for(let x=1;x<16;x+=2)hat(ac,out,at(x),.045)}if(P>=1&&!brk)for(const x of[4,12])clap(ac,out,at(x),.24);
-     if(!(intro&&k<2))for(const[x,o,l]of[[2,0,1.2],[6,0,1.2],[10,0,1.2],[14,0,.8],[15,12,.7]])voice(ac,out,at(x),r+o,s*l,brk?.11:.16,{type:'square',a:x==15?2200:900,b:220,q:12,pluck:1});
-     if(drop&&!brk)tone(ac,out,at(0),r-12,s*3,.22,{type:'sine'});
-     if((P==2||drop)&&!brk)for(const[x,m,l]of HV[n&1])voice(ac,out,at(x),m+up,s*l,.075,{from:m+up+12,gl:.09,a:3200,b:900,q:3,det:[-22,0,22]});
-     if(P>=1||k>3)for(const[x,m,l]of SQ[n&1])voice(ac,out,at(x),m,s*l*.95,brk?.12:drop?.06:.09,{ft:'bandpass',q:9,a:2300,b:x%4?2700:900,sw:s*l*.8,at:.01,type:'square'});
-     if((P==2||P==4)&&k==0)hey(ac,out,at(0),.22);if(P==5&&n%2==0)hey(ac,out,at(14),.12);if(k==7)for(let x=8;x<16;x++)clap(ac,out,at(x),.06+.012*(x-8))})}
    // 11 Please Hold: late-80s hold music. Glassy electric piano, soft pad, fretless-style bass, gentle drum machine. D major, 98 bpm. Plays on the live-round lobby and the pause screen.
    {const PC=[[38,[62,66,69,73,76]],[35,[62,66,69,74]],[43,[62,66,71,74]],[45,[62,67,69,72]],[40,[62,66,67,71,74]],[42,[61,64,69,73]],[43,[62,66,69,71]],[45,[61,66,67,71]]],
      TUNE=[[[2,74,4],[6,76,2],[8,78,6],[14,81,2]],[[0,79,6,81],[6,78,2],[8,76,4],[12,74,4]],[[2,71,4],[6,74,2],[8,76,4],[12,78,4]],[[0,76,10,74],[12,69,2],[14,73,2]]],
