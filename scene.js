@@ -115,6 +115,8 @@ function hossSit(g,V,s,t){const yw=V.yaw,o=V.W<V.H*.8?4.4:6.4,b=V.W<V.H*.8?1.4:2
 function drawThrow(g,V,s,t,idle){DSKY=s.wx??SKY;const h=s.h,W=V.W,H=V.H;const n=clamp(Math.floor((t-WIND)*60),0,s.path?s.path.length-1:0),p=s.path&&t>=WIND?s.path[n]:null,ex=[];ex.num=s.hole?String(s.hole):'';ex.see=s.see;ex.lie=s.lie;const fl=()=>{const w=V.p(...p);if(n<s.path.length-2)trail(g,(s.d||{}).tr||0,i=>{const m=n-i*1.5|0;return m<1?null:V.p(...s.path[m])},w?Math.max(H*.003,w[2]*.62*(s.fire?1.7:1)):2,24,t);disc(g,V,p,s.d||s.col)};
  const G=V.v(s.lie.x,elev(h,s.lie.x,s.lie.z),s.lie.z);if(G[2]>6&&!(V.cam<2&&G[2]<150)&&!(s.path&&(s.made||s.cap=='PARK JOB')&&t>flightT(s)+.3)){ex.push([G[2],()=>golfer(g,V,s,t,idle),s.lie.z-1]);ex.push([G[2]+.1,()=>hossSit(g,V,s,t),s.lie.z-1])}
  if(p&&s.made&&n>s.path.length-17){const e=(t-flightT(s)+.28);ex.shake=Math.exp(-e*3)}
+ // a miss that brushes the chains (passes within 2.2 ft of the pole at chain height) sways them a bit less than a make
+ if(p&&!s.made&&!h.range){if(s.chn==null){s.chn=-1;for(let i=0;i<s.path.length;i++){const q=s.path[i],dy=q[1]-(h.by||0);if(Math.hypot(q[0]-h.bx,q[2]-h.len)<2.2&&dy>2.3&&dy<5.3){s.chn=i;break}}}if(s.chn>=0&&n>=s.chn)ex.shake=.7*Math.exp(-(t-WIND-s.chn/60)*3)}
  if(p&&!(s.boom&&s.shot&&n>=s.shot.i)){const a=V.v(p[0],p[1],p[2]);ex.fd=a[2];ex.push([a[2]-.5,()=>{const gy=elev(h,p[0],p[2]),q=V.p(p[0],gy,p[2]);if(q){const r=q[2]*.6/(1+(p[1]-gy)*.03);dab(g,q[0],q[1],r,r*.35,0,'rgba(15,60,50,.5)')}
   fl()},p[2]-1])}
  if(!p&&idle&&!s.path&&ex.length){ // aiming: the scenery stands still, so it is drawn once and reused until the view moves. You and your caddie go on top
