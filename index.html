@@ -71,6 +71,24 @@ tr.dv td{color:#8a4ae0;font-style:italic}
 .lk{opacity:.55;filter:grayscale(.7)}
 details.mk{display:block}details.mk>summary{cursor:pointer;font-weight:700;padding:8px 4px;list-style:none}details.mk>summary::-webkit-details-marker{display:none}details.mk>summary::before{content:"\25B8  ";display:inline-block;transition:transform .15s}details.mk[open]>summary::before{transform:rotate(90deg)}details.mk>summary small{display:inline;font-weight:400;margin-left:6px}
 .brd{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.brd button[aria-pressed=true]{outline:3px solid #ffd02a}
+
+/* ink scorecard (v1.43): ruled paper, pencil scores, hand-drawn circles and boxes */
+#pan.card .box{background:#fbf6e4 repeating-linear-gradient(0deg,transparent 0 29px,#9fb8d633 29px 30px);box-shadow:inset 0 0 60px #c9b88a33}
+#pan.card .pc{background:transparent;border:2px solid #2b2a38;border-radius:3px 6px 4px 7px/6px 3px 7px 4px}
+#pan.card .pc td,#pan.card .pc th{border-color:#2b2a3855;border-style:solid}
+#pan.card .pc th{background:#2b2a38}
+#pan.card .pc .t{background:#efe6c8aa}#pan.card .pc .T{background:#e6dbb8aa}
+#pan.card .pr td{font-family:'Ink Free','Segoe Print','Bradley Hand','Noteworthy','Comic Neue','Comic Sans MS',cursive;color:#3a3946;font-size:17px!important;font-weight:600}
+#pan.card .pr td b{color:#1d1c28}
+#pan.card .pm td{font-family:'Ink Free','Segoe Print','Bradley Hand','Noteworthy',cursive;color:#6a6878}
+#pan.card .sg u{font-family:'Ink Free','Segoe Print','Bradley Hand','Noteworthy',cursive;font-size:1.15em;color:#3a3946;text-decoration-color:#2b2a3866}
+#pan.card .s{position:relative;background:none!important;color:inherit!important;border:none!important;font-size:17px}
+#pan.card .s.b:before,#pan.card .s.e:before,#pan.card .s.e:after,#pan.card .s.o:before,#pan.card .s.d:before,#pan.card .s.d:after{content:'';position:absolute;pointer-events:none;border:1.6px solid #3a3946}
+#pan.card .s.b:before,#pan.card .s.e:before{inset:-2px -3px -1px -2px;border-radius:52% 46% 55% 44%/47% 55% 45% 53%;transform:rotate(-8deg)}
+#pan.card .s.e:after{inset:-6px -6px -5px -6px;border-radius:46% 55% 44% 52%/55% 45% 53% 47%;transform:rotate(11deg)}
+#pan.card .s.o:before,#pan.card .s.d:before{inset:-1px -2px -2px -1px;border-radius:2px 4px 1px 3px;transform:rotate(-2.5deg)}
+#pan.card .s.d:after{inset:-5px -5px -5px -4px;border-radius:3px 1px 4px 2px;transform:rotate(2deg)}
+#pan.card .kx{font-style:italic}#pan.card .pc .sup{position:relative;left:5px;top:-4px;font-family:inherit}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="Disc golf hole. Arrow keys aim, A and D tilt, hold Space to throw."></canvas>
 <div id="hud" hidden><div class="top"><div class="tag"><b id="who"></b><span id="sub"></span></div><div class="tag"><b id="dist"></b><span id="wind"></span></div></div>
