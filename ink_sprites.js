@@ -1,6 +1,6 @@
 // Ink style: the preset golfers' Blender-made sheets (sprites-ink/, made by blender/make_sheets.py)
 // replace the v1.41 sheets while the Ink style switch is on. Loaded right after sprites.js.
-const INK_SPR = ['g0', 's0', 'f0', 'g1', 's1', 'f1', 'g2', 's2', 'f2'], V1_SPR = {};
+const INK_SPR = ['g0', 's0', 'f0', 'g1', 's1', 'f1', 'g2', 's2', 'f2', 'kC0'], V1_SPR = {};
 function inkSprites(on) {
   for (const k of INK_SPR) for (const m of ['', 'm']) {
     const key = k + m, url = on ? `sprites-ink/${key}.${m ? 'png' : 'webp'}` : (V1_SPR[key] ??= SPR[key]);
