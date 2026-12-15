@@ -101,45 +101,51 @@ KEYS = [(0.00, p1_walk_in, -1.30), (0.20, p2_right_step, -0.85), (0.40, p3_cross
         (0.60, p4_launch, 0.00), (0.75, p5_pull, 0.05), (0.80, p6_hit, 0.10), (1.00, p7_follow, 0.35)]
 RELEASE = 0.80
 
-scene.render.fps = FPS
-scene.frame_start, scene.frame_end = 0, round(FPS * KEYS[-1][0])
-base = arm.matrix_world.copy()
-last_q = {}
-for t, pose, y in KEYS:
-    f = round(t * FPS)
-    arm.matrix_world = base
-    bpy.context.view_layer.update()
-    reset_pose()
-    pose()
-    hang_left()
-    grip()
-    for b in pb:
-        q = b.rotation_quaternion.copy()
-        if b.name in last_q and last_q[b.name].dot(q) < 0:
-            q.negate()  # keep the shortest way round between keys
-        b.rotation_quaternion = q
-        last_q[b.name] = q
-        b.keyframe_insert("rotation_quaternion", frame=f)
-        b.keyframe_insert("location", frame=f)
-    arm.location = base.translation + Vector((0, y, 0))
-    arm.keyframe_insert("location", frame=f)
 
-setup = g["setup_render"]
-setup(size=(480, 528))
-release_at = None
-os.makedirs(OUT_DIR, exist_ok=True)
-for view in VIEWS:
-    cam = g["make_camera"]("front" if view == "side" else view, scale=3.9 if view == "side" else 2.6,
-                           look=(0, -0.2, 0.95) if view == "side" else (0, 0, 0.95))
-    for f in range(scene.frame_start, scene.frame_end + 1):
-        scene.frame_set(f)
-        t = f / FPS
-        if t <= RELEASE + 1e-6:
-            disc.matrix_world = g["disc_in_hand"]()
-            release_at = disc.matrix_world.translation.copy()
-        else:  # in flight: straight down the line, rising a little
-            dt = t - RELEASE
-            disc.location = release_at + Vector((0, 4.0 * dt, 0.5 * dt))  # slowed so it stays in frame; the game does the real flight
-        scene.render.filepath = os.path.join(OUT_DIR, f"{view}_{f:03d}.png")
-        bpy.ops.render.render(write_still=True)
-    print("RENDERED", view, scene.frame_end + 1, "frames")
+def key_all(fps, travel=True):
+    """Keyframe the 7 key poses; Blender fills in the frames between. travel=False keeps him on the spot."""
+    scene.render.fps = fps
+    scene.frame_start, scene.frame_end = 0, round(fps * KEYS[-1][0])
+    base = arm.matrix_world.copy()
+    last_q = {}
+    for t, pose, y in KEYS:
+        f = round(t * fps)
+        arm.matrix_world = base
+        bpy.context.view_layer.update()
+        reset_pose()
+        pose()
+        hang_left()
+        grip()
+        for b in pb:
+            q = b.rotation_quaternion.copy()
+            if b.name in last_q and last_q[b.name].dot(q) < 0:
+                q.negate()  # keep the shortest way round between keys
+            b.rotation_quaternion = q
+            last_q[b.name] = q
+            b.keyframe_insert("rotation_quaternion", frame=f)
+            b.keyframe_insert("location", frame=f)
+        arm.location = base.translation + Vector((0, y if travel else 0, 0))
+        arm.keyframe_insert("location", frame=f)
+
+
+if __name__ == "__main__":  # otherwise used as a library by make_sheets.py
+    key_all(FPS)
+    setup = g["setup_render"]
+    setup(size=(480, 528))
+    release_at = None
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for view in VIEWS:
+        cam = g["make_camera"]("front" if view == "side" else view, scale=3.9 if view == "side" else 2.6,
+                               look=(0, -0.2, 0.95) if view == "side" else (0, 0, 0.95))
+        for f in range(scene.frame_start, scene.frame_end + 1):
+            scene.frame_set(f)
+            t = f / FPS
+            if t <= RELEASE + 1e-6:
+                disc.matrix_world = g["disc_in_hand"]()
+                release_at = disc.matrix_world.translation.copy()
+            else:  # in flight: straight down the line, rising a little
+                dt = t - RELEASE
+                disc.location = release_at + Vector((0, 4.0 * dt, 0.5 * dt))  # slowed so it stays in frame; the game does the real flight
+            scene.render.filepath = os.path.join(OUT_DIR, f"{view}_{f:03d}.png")
+            bpy.ops.render.render(write_still=True)
+        print("RENDERED", view, scene.frame_end + 1, "frames")

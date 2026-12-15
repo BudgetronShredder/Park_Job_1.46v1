@@ -4,6 +4,7 @@
 #
 # Blender frame used here: the golfer throws toward +Y (the game's +Z), +X is right, +Z is up.
 import math
+import os
 import sys
 
 import bmesh
@@ -19,16 +20,19 @@ def hexrgb(h):
     h = h.lstrip("#")
     return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)) + (1,)
 
-COL = {
-    "skin": "#d6a27c",
-    "polo": "#5b8f80",
-    "shorts": "#6f6c64",
-    "cap": "#4e7d70",
-    "shoe": "#4a4844",
-    "sole": "#e8e4d8",
-    "disc": "#e2743a",
-    "eye": "#3b2a20",
+# Looks: "reference" is the user's picture; the presets keep their v1.41 outfits in the ink style.
+# Pick one with the PARK_LOOK environment variable (default "reference").
+LOOKS = {
+    "reference": dict(col={"skin": "#d6a27c", "polo": "#5b8f80", "shorts": "#6f6c64", "cap": "#4e7d70",
+                           "shoe": "#4a4844", "sole": "#e8e4d8", "disc": "#e2743a", "eye": "#3b2a20"},
+                      sleeves="short", legs="shorts", glasses=False, text=None),
+    "oregon": dict(col={"skin": "#e0b08c", "polo": "#f2c628", "shorts": "#c9b68c", "cap": "#1f7a3e",
+                        "shoe": "#f1efe8", "sole": "#f1efe8", "disc": "#ff3040", "eye": "#2a2420",
+                        "text": "#1f7a3e"},
+                   sleeves="long", legs="pants", glasses=True, text="OREGON"),
 }
+LOOK = LOOKS[os.environ.get("PARK_LOOK", "reference")]
+COL = LOOK["col"]
 PAPER = "#f2efe4"
 INK = (0.12, 0.09, 0.07)
 
@@ -156,12 +160,15 @@ knee_z = rest_pos("calf_l").z
 elbow_l = rest_pos("lowerarm_l")
 shoulder_l = rest_pos("upperarm_l")
 sleeve_x = shoulder_l.x + (elbow_l.x - shoulder_l.x) * 0.55  # sleeves end a bit past mid upper arm
+ankle_z = rest_pos("foot_l").z
+LONG = LOOK["sleeves"] == "long"
 
 garment(
     "polo",
     {"spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"},
     MAT["polo"], 0.022,
-    extra=lambda v, b: (b in ("upperarm_l", "upperarm_r") and abs(v.co.x) < sleeve_x)
+    extra=lambda v, b: (b in ("upperarm_l", "upperarm_r") and (LONG or abs(v.co.x) < sleeve_x))
+    or (LONG and b in ("lowerarm_l", "lowerarm_r"))
     or (b == "pelvis" and v.co.z > rest_pos("spine_01").z - 0.06)
     or (b == "neck_01" and v.co.z < rest_pos("neck_01").z + 0.02),
 )
@@ -169,7 +176,8 @@ garment(
     "shorts",
     {"pelvis"},
     MAT["shorts"], 0.028,
-    extra=lambda v, b: b in ("thigh_l", "thigh_r") and v.co.z > knee_z + 0.07,
+    extra=lambda v, b: (b in ("thigh_l", "thigh_r") and (LOOK["legs"] == "pants" or v.co.z > knee_z + 0.07))
+    or (LOOK["legs"] == "pants" and b in ("calf_l", "calf_r") and v.co.z > ankle_z + 0.05),
 )
 garment("shoes", {"foot_l", "foot_r", "ball_l", "ball_r", "ball_leaf_l", "ball_leaf_r"}, MAT["shoe"], 0.009)
 
@@ -208,6 +216,57 @@ for nm, me, th in (("cap", cap_mesh, 0.01), ("brim", brim_mesh, 0.012)):
     o.parent_type = "BONE"
     o.parent_bone = "Head"
     o.matrix_parent_inverse = (arm.matrix_world @ Matrix.Translation(bones["Head"].tail_local) @ bones["Head"].matrix_local.to_3x3().to_4x4()).inverted()
+
+# ---------------------------------------------------------------- small details: no ink outline (they would blot at game size)
+NOINK = bpy.data.collections.new("noink")
+scene.collection.children.link(NOINK)
+
+
+def parent_to_bone(o, bone):
+    o.parent = arm
+    o.parent_type = "BONE"
+    o.parent_bone = bone
+    o.matrix_parent_inverse = (arm.matrix_world @ Matrix.Translation(bones[bone].tail_local) @ bones[bone].matrix_local.to_3x3().to_4x4()).inverted()
+
+
+if LOOK["glasses"]:  # round frames in front of the eyes
+    eyes = next(o for o in scene.objects if o.name == "Eyes")
+    ev = [eyes.matrix_world @ v.co for v in eyes.data.vertices]
+    for side in (-1, 1):
+        pts = [p for p in ev if p.x * side > 0]
+        c = sum(pts, Vector()) / len(pts)
+        gm = bmesh.new()
+        bmesh.ops.create_circle(gm, segments=20, radius=0.021)
+        gme = bpy.data.meshes.new("lens")
+        gm.to_mesh(gme)
+        gm.free()
+        ring = bpy.data.objects.new("glasses", gme)
+        NOINK.objects.link(ring)
+        ring.location = (c.x, min(p.y for p in pts) - 0.012, c.z)
+        ring.rotation_euler = (math.radians(90), 0, 0)
+        sk = ring.modifiers.new("frame", "SKIN")
+        ring.data.materials.append(MAT["eye"])
+        for sv in ring.data.skin_vertices[0].data:
+            sv.radius = (0.0028, 0.0028)
+        bpy.context.view_layer.update()
+        parent_to_bone(ring, "Head")
+
+if LOOK["text"]:  # chest lettering, like the v1.41 sprite
+    cu = bpy.data.curves.new("chest", "FONT")
+    cu.body = LOOK["text"]
+    cu.size = 0.062
+    cu.align_x, cu.align_y = "CENTER", "CENTER"
+    cu.extrude = 0.002
+    tx = bpy.data.objects.new("chest", cu)
+    NOINK.objects.link(tx)
+    tz = rest_pos("spine_03").z + 0.02
+    front = min(v.co.y for v in body.data.vertices if abs(v.co.z - tz) < 0.03 and abs(v.co.x) < 0.06)
+    tx.location = (0, front - 0.022 - 0.012, tz)
+    tx.rotation_euler = (math.radians(90), 0, 0)
+    MAT["text"] = MAT.get("text") or toon("text", COL["text"])
+    cu.materials.append(MAT["text"])
+    bpy.context.view_layer.update()
+    parent_to_bone(tx, "spine_03")
 
 # ---------------------------------------------------------------- disc in the right hand
 dm = bmesh.new()
@@ -335,6 +394,9 @@ def setup_render(small=False, size=None):
     fs.crease_angle = math.radians(125)
     ls = fs.linesets[0] if fs.linesets else fs.linesets.new("ink")
     ls.select_by_visibility = True
+    ls.select_by_collection = True
+    ls.collection = bpy.data.collections.get("noink")
+    ls.collection_negation = "EXCLUSIVE"
     ls.select_silhouette = ls.select_border = ls.select_crease = True
     ls.select_external_contour = True
     if ls.linestyle is None:

@@ -40,5 +40,6 @@ window.INK_ASSETS = {
 // Ink style switch (More, Ink style). Off unless the saved setting S.ink is 1.
 function inkStyle(on) {
   document.body.classList.toggle('ink', !!on);
+  if (typeof inkSprites === 'function') inkSprites(!!on);
 }
 addEventListener('DOMContentLoaded', () => inkStyle(typeof S !== 'undefined' && S.ink === 1));
