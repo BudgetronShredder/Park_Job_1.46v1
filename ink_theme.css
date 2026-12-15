@@ -123,3 +123,4 @@ body.ink .mcb button, body.ink .mcf button { border-color: var(--ink-brown); }
 body.ink .mcb .y, body.ink .mcf .mcx { background: var(--ink-ochre); color: var(--ink-brown); }
 body.ink .mcb .p, body.ink .mcf .mca { background: var(--ink-slate); color: #fff; }
 body.ink .mcf .mcu { background: var(--ink-sage); color: var(--ink-brown); }
+body.ink .mk em.mvp { background: var(--ink-ochre); color: var(--ink-brown); }
