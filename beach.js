@@ -52,7 +52,7 @@ function hoopPass(h,path){const out=[];(h.hoops||[]).forEach((o,i)=>{const nx=Ma
   const u=dp/((dp-dq)||1e-9),x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u,z=p[2]+(q[2]-p[2])*u,lat=(x-o.x)*nz-(z-o.z)*nx,up=y-gy-o.y;
   if(lat*lat+up*up<o.r*o.r){out.push(i);break}}});return out}
 // every flight on a beach hole: start the wall clock at the release, and note the hoops it went through
-{const f0=fly;fly=function(h,l,th){if(!h.beach)return f0(h,l,th);const t0=th.t0??MVT,o=f0(h,l,{...th,t0});o.t0=t0;if(!th.q&&!th.putt)o.hoops=hoopPass(h,o.path);return o}}
+{const f0=fly;fly=function(h,l,th){if(!h.beach&&!h.trn)return f0(h,l,th);const t0=th.t0??MVT,o=f0(h,l,{...th,t0});o.t0=t0;if(!th.q&&!th.putt)o.hoops=hoopPass(h,o.path);return o}}
 // stars: count each hoop once per player per hole
 const starBest=c=>'stars'+c;
 function hoopScore(){if(!shot?.hoops?.length||!R||lab||mode=='home')return;const s=R.st?.[R.cur];if(!s)return;s.hp=s.hp||[];const nw=shot.hoops.filter(i=>!s.hp.includes(i));if(!nw.length)return;

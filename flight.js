@@ -92,7 +92,7 @@ function fly(h,lie,th){const TR=th.putt?nearT(h,lie):h.trees,nT=th.putt?TR.lengt
  const G=M?MG:M2?12.9:32.2,[sp,gl,tu,fa]=th.d,ha=th.hand*(th.fh?-1:1),dt=1/120,vn=th.putt?40+4*sp:(54+9.89*Math.sqrt(sp))/.98;// every disc leaves a full-power throw at its own rated speed, so turn and fade read the same at every speed
 
  let v0=th.putt?16+th.pow*44:(24+(30+4.6*Math.sqrt(sp)*2.15)*th.pow)*TUNE.arm*Q.arm*(th.fh?.95:1);
- if(M)v0=th.putt?5+th.pow*33:14+72*th.pow;if(M2)v0*=th.putt?.66:.70;if(!th.putt&&(inCas(h,lie.x,lie.z)||!PDON&&inSand(h,lie.x,lie.z)))v0*=SANDP;let pic=0,rx0=0,rz0=0,gy=elev(h,lie.x,lie.z),x=lie.x,z=lie.z,y=gy+(th.putt?4.2:3.4),ro=th.roll?ha*1.2+th.tilt*.42:th.tilt,roll=0,ln=0,rolled=0,vy=v0*Math.sin(th.loft),vh=v0*Math.cos(th.loft),vx=vh*Math.sin(th.aim),vz=vh*Math.cos(th.aim);
+ if(M)v0=th.putt?5+th.pow*33:14+72*th.pow;if(M2)v0*=th.putt?.66:.70;if(!th.putt&&(inCas(h,lie.x,lie.z)||!PDON&&inSand(h,lie.x,lie.z)))v0*=SANDP;const TM=!!th.tom&&!th.putt;if(TM)v0*=1.06;let pic=0,rx0=0,rz0=0,gy=elev(h,lie.x,lie.z),x=lie.x,z=lie.z,y=gy+(th.putt?4.2:TM?6.2:3.4),ro=TM?-th.hand*1.28+th.tilt*.25:th.roll?ha*1.2+th.tilt*.42:th.tilt,roll=0,ln=0,rolled=0,vy=v0*Math.sin(th.loft),vh=v0*Math.cos(th.loft),vx=vh*Math.sin(th.aim),vz=vh*Math.cos(th.aim);
  const kd=AR*.00165*(1+(11-sp)*.10)*TUNE.drag*(th.putt?1:Q.drag),vl=66-4.2*(gl-3)-(11-sp)*1.1,path=[],hitT=new Set();const bk=[];let res='rest',last={x,z},air=1,sk=0,tree=0,top=y,sl=0;
  for(let i=0;i<120*(M?45:M2?24:16);i++){
   if(!(i%fs))path.push([x,y,z,ro]);
@@ -100,15 +100,15 @@ function fly(h,lie,th){const TR=th.putt?nearT(h,lie):h.trees,nT=th.putt?TR.lengt
   const px=x,py=y,pz=z;
   if(air){
    if(M)vy-=G*dt;else{const kw=th.putt?.35:1,ax=vx-th.wx*kw,az=vz-th.wz*kw,v=Math.hypot(ax,vy,az)+.01,r=v/vn,hd=Math.atan2(ax,az);
-   ro+=dt*AR*ha*(-tu*tn*.46*Math.max(0,r-.80)-fa*fd*(.36+.035*Math.max(0,6-sp))*Math.max(0,.86-r))*(th.putt?.5:th.roll?.2:1);ro=th.roll?clamp(ro,-1.9,1.9):clamp(ro,-1.45,1.45);
-   const li=32.2*AR*Math.min(1.12,(v/vl)**2)*TUNE.lift*(1-.35*smooth(0,18,vy)),s=li*Math.sin(ro)*(th.roll?.12:.82),D=kd*v*(1+.9*Math.abs(Math.sin(ro)));
+   if(!TM)ro+=dt*AR*ha*(-tu*tn*.46*Math.max(0,r-.80)-fa*fd*(.36+.035*Math.max(0,6-sp))*Math.max(0,.86-r))*(th.putt?.5:th.roll?.2:1);ro=th.roll?clamp(ro,-1.9,1.9):clamp(ro,-1.45,1.45);
+   const li=32.2*AR*Math.min(1.12,(v/vl)**2)*TUNE.lift*(1-.35*smooth(0,18,vy))*(TM?.36:1),s=li*Math.sin(ro)*(th.roll?.12:.82),D=kd*v*(1+.9*Math.abs(Math.sin(ro)));
    vx+=dt*(s*Math.cos(hd)-D*ax);vz+=dt*(-s*Math.sin(hd)-D*az);vy+=dt*(li*Math.cos(ro)-G-D*vy*1.5-(vy<0?vy*.55*AR:0))}
    x+=vx*dt;y+=vy*dt;z+=vz*dt;gy=elev(h,x,z);top=Math.max(top,y-gy);
    const ty0=t=>y-t.y;if(y<gy+(h.fir?125:70))for(let k=0;k<nT;k++){const t=TR[k],dx=x-t.x,dz=z-t.z;if(hitT.has(k)||dx*dx+dz*dz>90)continue;const d=Math.hypot(dx,dz);if(t.pic){if(d<6.5&&ty0(t)<4.2&&!th.putt){hitT.add(k);pic=1;vx*=.1;vz*=.1;vy=Math.min(vy,0);ro*=.4}continue}if(t.b){if(d<3.3*t.s&&ty0(t)<4.6*t.s&&Math.hypot(dx,dz)<Math.hypot(px-t.x,pz-t.z)){hitT.add(k);tree++;vx*=.16;vz*=.16;vy=Math.min(vy,0);ro*=.4}continue}const H=t.f?108:34*t.s,ty=y-t.y;
     const can=t.f?ty>42&&ty<H&&d<9.4*(1-(ty-42)/72):t.k?ty>11*t.s&&d<8*t.s&&ty<30*t.s:ty>6&&ty<H&&d<6.2*t.s*(1-ty/H);
     if(d<(t.f?1.8:1.1)&&ty<H){hitT.add(k);tree++;const s=hash(k+i*.01)-.5;vx=-vx*.22+s*14;vz=-vz*.25;vy=Math.min(vy,1);ro*=.4}
     else if(can){hitT.add(k);const q=hash(k*3.7+h.seed+Math.floor(ty));if(q<(t.hz?.82:.55)){tree++;vx*=.3;vz*=.3;vy=-2;vx+=(q-.28)*22}else{vx*=.86;vz*=.86}}}
-   if(y<=gy+.12&&inSand(h,x,z)){y=gy+.12;air=0;vx*=.12;vz*=.12;vy=0;ro*=.2}else if(y<=gy+.12){y=gy+.12;const sx=(elev(h,x+2,z)-elev(h,x-2,z))/4,sz=(elev(h,x,z+2)-elev(h,x,z-2))/4,al=vx*sx+vz*sz,vn=vy-al,v2=Math.hypot(vx,vz);if(Math.abs(ro)>(th.roll?.6:1.25)&&v2>(th.roll?18:34)&&vn>-36&&!th.putt){air=0;roll=1;const sg=Math.sign(ro);ln=ro-sg*Math.PI/2;roll=sg;vx*=.9;vz*=.9;vy=0;rolled=i*dt;rx0=x;rz0=z}else if(v2>24&&sk<(M||Q.slide<.5?1:3)&&vn>-34){const sl=Math.min(.86,.62*(Q.slide<1?.5:.75+.25*Q.slide));vy=Math.abs(vn)*(M||Q.slide<1?.08:M2?.5:.30)+(M||Q.slide<1?.2:1.5)+al;vx*=sl;vz*=sl;vx+=Math.sin(ro)*5;ro*=.55;sk++}else{air=0;vx*=.5;vz*=.5;vy=0;ro*=.2}}
+   if(TM&&y<=gy+.12){y=gy+.12;air=0;vx*=.15;vz*=.15;vy=0;ro*=.2}else if(y<=gy+.12&&inSand(h,x,z)){y=gy+.12;air=0;vx*=.12;vz*=.12;vy=0;ro*=.2}else if(y<=gy+.12){y=gy+.12;const sx=(elev(h,x+2,z)-elev(h,x-2,z))/4,sz=(elev(h,x,z+2)-elev(h,x,z-2))/4,al=vx*sx+vz*sz,vn=vy-al,v2=Math.hypot(vx,vz);if(Math.abs(ro)>(th.roll?.6:1.25)&&v2>(th.roll?18:34)&&vn>-36&&!th.putt){air=0;roll=1;const sg=Math.sign(ro);ln=ro-sg*Math.PI/2;roll=sg;vx*=.9;vz*=.9;vy=0;rolled=i*dt;rx0=x;rz0=z}else if(v2>24&&sk<(M||Q.slide<.5?1:3)&&vn>-34){const sl=Math.min(.86,.62*(Q.slide<1?.5:.75+.25*Q.slide));vy=Math.abs(vn)*(M||Q.slide<1?.08:M2?.5:.30)+(M||Q.slide<1?.2:1.5)+al;vx*=sl;vz*=sl;vx+=Math.sin(ro)*5;ro*=.55;sk++}else{air=0;vx*=.5;vz*=.5;vy=0;ro*=.2}}
   }else if(roll){ // rolling on edge. ln = lean from upright, + leans right. It curves toward its lean, and turn/fade slowly change the lean.
    const sx=(elev(h,x+2,z)-elev(h,x-2,z))/4,sz=(elev(h,x,z+2)-elev(h,x,z-2))/4;let v=Math.hypot(vx,vz);const fw=onFairway(h,x,z),ob=isOB(h,x,z);ln+=dt*(ha*(-tu*.088*TUNE.turn-fa*.034*TUNE.fade+.062)+ln*.20*Math.min(4,24/v));
    const w=clamp(Math.tan(clamp(ln,-1,1))*27/Math.max(v,12),-1.3,1.3)*dt,c=Math.cos(w),s=Math.sin(w),nx=vx*c+vz*s;vz=vz*c-vx*s;vx=nx;vx-=sx*26*dt;vz-=sz*26*dt;v=Math.hypot(vx,vz);const n=Math.max(0,v-(ob?30:fw?6.2:13)/Q.roll*dt);vx*=n/v;vz*=n/v;x+=vx*dt;z+=vz*dt;y=elev(h,x,z)+.5+.12*Math.abs(Math.sin(i*.11))*Math.min(1,n/40);ro=roll*Math.PI/2+ln;
@@ -123,7 +123,7 @@ function fly(h,lie,th){const TR=th.putt?nearT(h,lie):h.trees,nT=th.putt?TR.lengt
   if(qd<.45&&qy<2.5&&!sl&&!h.range){sl=1;vx*=-.2;vz*=-.2}
  }
  const ob=res=='in'||th.q?'':isOB(h,x,z);
- return{bk,path,res:ob?'ob':res,ob,x,z,last,tree,pic,top,skips:sk,rollT:rolled,rollD:rolled?Math.hypot(x-rx0,z-rz0):0,dist:Math.hypot(x-lie.x,z-lie.z)}}
+ return{bk,path,res:ob?'ob':res,ob,x,z,last,tree,pic,top,skips:sk,rollT:rolled,rollD:rolled?Math.hypot(x-rx0,z-rz0):0,dist:Math.hypot(x-lie.x,z-lie.z),tm:TM?1:0}}
 // Putting: find the power window that really goes in, then give it a fair size on the meter.
 function puttSolve(h,lie,n,hand,w){const D=Math.hypot(h.bx-lie.x,h.len-lie.z),base=Math.atan2(h.bx-lie.x,h.len-lie.z);let best=null;const up=Math.atan2(h.by-elev(h,lie.x,lie.z),Math.max(D,6));for(const loft of[.28+up*.9,.42+up,.58+up])for(const o of[0,.012,-.012,.025,-.025,.045,-.045]){let a=-1,b=-1;for(let p=0;p<=1.0001;p+=.0125){const f=fly(h,lie,{d:[2,3,0,1],pow:p,aim:base+o,loft,tilt:0,hand,putt:1,q:1,wx:w.x,wz:w.z});if(f.res=='in'){if(a<0)a=p;b=p}else if(a>=0)break}if(a>=0&&(!best||b-a>best.b-best.a))best={a,b:Math.max(b,a+.004),loft,off:o,D};if(best&&best.b-best.a>=.035)break}
  if(!best)return null;const z=(D<11?.34:D<33?.34-(D-11)/22*.19:.15-(D-33)/33*.055)*puttEase(n)*(1-WEATHER[SKY].err*6),c=Math.min(.86,.30+.0075*D);best.g0=c-z/2;best.g1=c+z/2;best.rise=1.25-.004*D;const pm=(best.a+best.b)/2,hit=l=>fly(h,lie,{d:[2,3,0,1],pow:pm,aim:base+best.off,loft:l,tilt:0,hand,putt:1,q:1,wx:w.x,wz:w.z}).res=='in';best.lo=best.hi=0;while(best.hi<.12&&hit(best.loft+best.hi+.002))best.hi+=.002;while(best.lo>-.12&&hit(best.loft+best.lo-.002))best.lo-=.002;
