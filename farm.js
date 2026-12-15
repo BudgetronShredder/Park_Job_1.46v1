@@ -59,7 +59,7 @@ function farmMove(h){if(!h?.farm)return;const t=h.trees.find(t=>t.fm),f=t&&farme
 const FARM_R=135,FARM_LOW=5,FARM_P=.3;
 // is the farmer's view of the disc blocked by a barn, silo or anything taller than the disc at that spot?
 const farmCover=(h,f,x,y,z)=>{const g0=elev(h,f.x,f.z)+6;for(const o of h.walls||[]){if(o.k=='fence'||o.k=='hay')continue;for(let u=.15;u<=.95;u+=.1){const px=f.x+(x-f.x)*u,pz=f.z+(z-f.z)*u,py=g0+(y-g0)*u-elev(h,px,pz);if(py>o.h)continue;const dx=px-o.x,dz=pz-o.z;if(o.k=='silo'){if(Math.hypot(dx,dz)<o.w)return 1}else{const c=Math.cos(o.a),s=Math.sin(o.a);if(Math.abs(dx*c+dz*s)<o.w&&Math.abs(dz*c-dx*s)<o.d)return 1}}}return 0};
-function farmShot(h,lie,o,th){if(!h.farm||th.putt||th.q||o.made||(typeof R=='object'&&R?.barkNow))return o;if(!farmerAt(h)||!o.path?.length)return o;const P=o.path,t0=performance.now()+WIND*1000,k=typeof ineK=='function'?ineK():1;let seen=-1;
+function farmShot(h,lie,o,th){if(!h.farm||th.putt||th.q||o.made||(typeof R=='object'&&R?.barkNow))return o;if(!farmerAt(h)||!o.path?.length)return o;const P=o.path,t0=performance.now()+WIND*1000,k=1;let seen=-1;
  for(let i=8;i<P.length;i++){const[x,y,z]=P[i],f=farmerAt(h,t0+i/60*1000/k),ht=y-elev(h,x,z),d=Math.hypot(x-f.x,z-f.z);const ok=d<FARM_R&&ht>FARM_LOW&&!farmCover(h,f,x,y,z);
   if(ok&&seen<0)seen=i;if(seen>=0&&i>=seen+20){if(!ok)return o;// he takes a third of a second to swing on to it
    const r=hash(lie.x*1.7+lie.z*.31+(th.pow||0)*91.3+(th.aim||0)*57.1+(th.loft||0)*13.7);
