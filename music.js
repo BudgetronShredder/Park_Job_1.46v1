@@ -115,7 +115,42 @@ const MUS={on:0,trk:0,step:0,TR:[]};
      if(n>=4){for(let x=0;x<16;x++){if(x==0||x==10||(x==7&&n%2))boom(ac,out,at(x),.55,52,.2);if(x==4||x==12)noise(ac,out,at(x),.05,.13,1900,4);if(x%2==0)hat(ac,out,at(x),.028);noise(ac,out,at(x)+.01,.04,.018,5200,1.2)}
       for(const[x,iv,l,sl]of[[0,0,5],[6,7,2],[8,12,3,7],[12,0,2],[14,nx-r-1,2]])tone(ac,out,at(x),r+iv,s*l,.26,{type:'triangle',from:sl!=null?r+sl:null,vib:6})}
      if(sec==1&&(n>=4))for(const[x,m,l,b]of TUNE[n%4])tone(ac,out,at(x),m,s*l*.95,.07,{type:'sine',from:b??null,vib:14,at:.03});
-     if(sec==2)for(const[x,m]of SOLO[n%2])ep(ac,out,at(x),m,s*4,.06)})}}
+     if(sec==2)for(const[x,m]of SOLO[n%2])ep(ac,out,at(x),m,s*4,.06)})}
+   // 12 Hyzer Flip: uptempo electronic bass, 140 bpm, F minor. Built around its transitions: risers, impacts, downlifters,
+   // reverse swells, clap stutters, laser zaps and a tape stop into the break. Sections of 8 bars: intro, build, drop, drop+hook,
+   // break, drop, drop+hook, outro build back to the top.
+   {const fx=(ac,o,t,d,v,f0,f1,q=2,rev=0)=>{noise(ac,o,t,.001,.0001,1000);const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NB;s.loop=true;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+d);if(rev){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.97);g.gain.linearRampToValueAtTime(.0001,t+d)}else{g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d)}s.connect(b);b.connect(g);g.connect(o);s.start(t);s.stop(t+d+.02)},
+     impact=(ac,o,t,v=1)=>{boom(ac,o,t,1.3*v,32,.9);fx(ac,o,t,1.6,.16*v,6000,300,.6)},
+     zap=(ac,o,t,v=.05)=>tone(ac,o,t,40,.18,v,{type:'square',from:96}),
+     PR=[41,41,37,39],CH={41:[65,68,72],37:[61,65,68],39:[63,67,70]},
+     RIFF=[[0,0,2],[3,0,1],[4,12,1],[6,0,1.5],[8,0,1],[10,3,1],[11,0,1],[12,7,1],[14,5,1.5]],
+     HOOK=[[[0,77,2],[2,80,2],[4,84,1],[6,82,2],[8,80,3],[12,77,4]],[[0,75,2],[2,77,2],[4,80,2],[6,82,1],[8,84,4,85],[12,80,4]]],
+     ARP=[0,7,12,15,19,15,12,7];
+    TK('Hyzer Flip',140,64,.48,({ac,out,n,t,s,at,P,k})=>{const r=PR[(n>>1)%4],brk=P==4,drop=P==2||P==3||P==5||P==6,last=k==7,stop=P==3&&last,cut=x=>stop&&x>=8;
+     // transitions
+     if(k==0&&n>0&&!brk)impact(ac,out,t,drop?1:.6);
+     if(k==0&&brk)fx(ac,out,t,s*16,.12,5000,200,1.2);
+     if(last&&!stop){fx(ac,out,t,s*16,.10,400,7000,1.4,1);for(let x=8;x<16;x++)clap(ac,out,at(x),.05+.02*(x-8));if(P==1||brk||P==7)rise(ac,out,t,s*16,.05)}
+     if(stop){tone(ac,out,at(8),r,s*8,.22,{type:'square',to:r-24});tone(ac,out,at(8),r-12,s*8,.25,{type:'sine',to:r-36})}
+     if(drop&&k==3)for(let x=12;x<16;x+=.5)clap(ac,out,at(x),.12);
+     if(drop&&(k==1||k==5))zap(ac,out,at(15));
+     // drums
+     const kick=!brk&&!(P==0&&k<4);
+     for(let x=0;x<16;x+=4)if(kick&&!cut(x))boom(ac,out,at(x),1.1,40,.28);
+     if(P>0&&!brk)for(let x=2;x<16;x+=4)if(!cut(x))open(ac,out,at(x),.08);
+     if(drop)for(let x=0;x<16;x++)if(!cut(x))hat(ac,out,at(x),x%4==2?.02:.045);
+     if((drop||P==7||(P==1&&k>3))&&!last)for(const x of[4,12])clap(ac,out,at(x),.24);
+     if(brk&&k>3)for(let x=0;x<16;x+=2)hat(ac,out,at(x),.03);
+     // bass: closed in the intro, opening through the build, a wobbling detuned saw in the drops, sub underneath
+     if(!brk||k>5)for(const[x,o,l]of RIFF){if(cut(x))continue;const wob=drop?(x%4<2?2600:900):P==1?400+180*k:P==7?500+200*k:300+40*k;
+      voice(ac,out,at(x),r+o-12,s*l*.92,drop?.13:.10,{det:drop?[-14,0,14]:[0],a:wob,b:drop?160:200,q:drop?9:5,sw:s*l});
+      if(drop||P==7)tone(ac,out,at(x),r-24,s*l*.9,.22,{type:'sine'})}
+     // pads in the break and under the hook
+     if((brk||P==3||P==6)&&n%2==0)CH[r].forEach(m=>voice(ac,out,t,m-12,s*31,brk?.02:.012,{a:700,b:1800,q:.7,at:.6,det:[-9,9]}));
+     // arp in the build, break and drops
+     if((P==1&&k>3)||brk||P==2||P==5)for(let x=0;x<16;x++)if(!cut(x))voice(ac,out,at(x),CH[r][0]+ARP[x%8]-(x>7?12:0),s*.9,brk?.05:.035,{type:'square',a:brk?1200+300*k:3000,b:500,q:4,pluck:1});
+     // the hook
+     if(P==3||P==6)for(const[x,m,l,to]of HOOK[n&1])if(!cut(x))tone(ac,out,at(x),m,s*l*.95,.06,{duty:.25,vib:10,at:.01,to:to??null})})}}
  const chain=(ac,dest)=>{const g=ac.createGain(),lp=ac.createBiquadFilter(),c=ac.createDynamicsCompressor();lp.type='lowpass';lp.frequency.value=MUS.q?520:9500;lp.Q.value=.5;c.threshold.value=-14;c.ratio.value=4;g.connect(lp);lp.connect(c);c.connect(dest);return{g,lp,c}};
  let cur=null;
  MUS.start=ac=>{if(MUS.on||!ac)return;MUS.on=1;const K=MUS.over??MUS.trk,T=MUS.TR[K]||MUS.TR[0],C=chain(ac,ac.destination),now=ac.currentTime;cur={ac,T,...C,next:now+.12};MUS.lp=C.lp;MUS.ac=ac;if(MUS.was!=K){MUS.step=0;MUS.looped=0;MUS.was=K}C.g.gain.setValueAtTime(.0001,now);C.g.gain.linearRampToValueAtTime(T.vol,now+.4);const me=cur,go=()=>{if(me.next<ac.currentTime-.3)me.next=ac.currentTime+.1;while(me.next<ac.currentTime+1.2){T.play(ac,me.g,MUS.step,me.next);me.next+=T.bar;if(++MUS.step>=T.bars){MUS.step=0;MUS.looped=1}}};go();me.timer=setInterval(go,250)};
