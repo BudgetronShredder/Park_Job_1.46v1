@@ -49,7 +49,7 @@ function inkHatch(g, x0, y0, x1, y1, n, col, lw) {
 }
 // A Douglas fir: straight brown trunk, drooping branch tiers, sunlit left side, hatched right side.
 function inkFir(z, top, crownLow, trunkW, maxW, tiers) {
-  const [c, g] = mk(200, 340), hz = [0, .28, .55][z], C = h => css(mx(rgb(h), INKC.mist, hz)), INK = css(mx(rgb(0x4d3527), INKC.mist, hz * .8));
+  const [c, g] = mk(200, 340), hz = [0, .08, .16][z], C = h => css(mx(rgb(h), INKC.mist, hz)), INK = css(mx(rgb(0x4d3527), INKC.mist, hz * .8));
   g.lineJoin = 'round'; g.lineCap = 'round';
   // trunk
   g.fillStyle = C(0x6b4a34); g.strokeStyle = INK; g.lineWidth = 1.6;
@@ -74,7 +74,7 @@ function inkFir(z, top, crownLow, trunkW, maxW, tiers) {
 }
 // A bigleaf maple: short trunk, clumped round crown, same footprint as the v1.41 broadleaf.
 function inkMaple(z) {
-  const [c, g] = mk(200, 340), hz = [0, .28, .55][z], C = h => css(mx(rgb(h), INKC.mist, hz)), INK = css(mx(rgb(0x4d3527), INKC.mist, hz * .8));
+  const [c, g] = mk(200, 340), hz = [0, .08, .16][z], C = h => css(mx(rgb(h), INKC.mist, hz)), INK = css(mx(rgb(0x4d3527), INKC.mist, hz * .8));
   g.lineJoin = g.lineCap = 'round';
   g.fillStyle = C(0x6b4a34); g.strokeStyle = INK; g.lineWidth = 1.6;
   g.beginPath(); g.moveTo(90, 336); g.lineTo(95, 170); g.lineTo(105, 170); g.lineTo(110, 336); g.closePath(); g.fill(); g.stroke();
@@ -139,7 +139,7 @@ const FOL = { img: null, ok: false, pic: null };
 (() => { const i = new Image(); i.onload = () => { FOL.ok = true; INK_ART.park = null; INK_ART.mode = '' }; i.src = 'sprites-ink/foliage.webp'; FOL.img = i;
   const p = new Image(); p.onload = () => { FOL.pic = p; INK_ART.park = null; INK_ART.mode = '' }; p.src = 'sprites-ink/picnic.webp' })();  // blender/make_picnic.py
 function folCell(k, z, img = FOL.img) {
-  const [c, g] = mk(200, 340), hz = [0, .28, .55][z];
+  const [c, g] = mk(200, 340), hz = [0, .08, .16][z];
   g.drawImage(img, k * 200, 0, 200, 340, 0, 0, 200, 340);
   if (hz) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = css(INKC.mist, hz); g.fillRect(0, 0, 200, 340); }
   return c;
