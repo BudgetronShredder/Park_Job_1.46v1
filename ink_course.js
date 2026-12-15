@@ -200,7 +200,8 @@ function inkBand(g, V, h, s) {
   const ro = mx(mx(rgb(0x5f7a52), rgb(0x7d9468), (d - 40) / 150), rgb(0xc5cbb3), .35 * smooth(90, 300, d));
   for (const q of s.ro) V.poly(g, q, s.in_ ? C(ro) : C(fl));
   for (const [q, t] of s.un) V.poly(g, q, t == 'path' ? C(mx(rgb(0x9e7759), rgb(0xc9b08e), smooth(30, 320, d))) : t == 'river' ? css(mx(rgb(0x6d8a96), rgb(0xb9c9cf), smooth(30, 420, d))) : C(mx(rgb(0x8a8478), rgb(0xc8c2b4), smooth(30, 420, d))));
-  if (s.fw) { const f = mx(mx(rgb(0x8ea371), rgb(0xb3c194), (d - 14) / 110), rgb(0xd9dcc6), .38 * smooth(70, 260, d)); for (const q of s.fw) V.poly(g, q, C(f, s.n & 1 ? .94 : 1)); }
+  if (s.fw) { const f = mx(mx(rgb(0x8ea371), rgb(0xb3c194), (d - 14) / 110), rgb(0xd9dcc6), .38 * smooth(70, 260, d)); for (const q of s.fw) V.poly(g, q, C(f, s.n & 1 ? .94 : 1));
+    if (s.ed) { const e = mx(rgb(0x3f5236), rgb(0xc5cbb3), .45 * smooth(80, 360, d)); for (const q of s.ed) V.poly(g, q, C(e)); } }  // v1.43 mown edge
   for (const [q, c] of s.ov) V.poly(g, q, white(INK_OV[c] || c));
 }
 
