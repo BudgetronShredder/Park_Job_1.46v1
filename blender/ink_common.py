@@ -2,6 +2,8 @@
 # one shadow step, sketchy ink outlines (Freestyle) and cream paper.
 import math
 
+import numpy as np
+
 import bpy
 
 PAPER = "#f2efe4"
@@ -13,7 +15,10 @@ def hexrgb(h):
     return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)) + (1,)
 
 
-def toon(name, hexcol, shadow=0.72, plaid=False):
+# v1.43: toon() adds a warm rim light on the sunny edges (rim=False for masks)
+
+
+def toon(name, hexcol, shadow=0.72, plaid=False, rim=True):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -56,9 +61,35 @@ def toon(name, hexcol, shadow=0.72, plaid=False):
         mix.inputs["B"].default_value = (0.15, 0.08, 0.08, 1)
         nt.links.new(k.outputs[0], mix.inputs["Factor"])
         nt.links.new(ramp.outputs[0], mix.inputs["A"])
-        nt.links.new(mix.outputs["Result"], emit.inputs[0])
+        col = mix.outputs["Result"]
     else:
-        nt.links.new(ramp.outputs[0], emit.inputs[0])
+        col = ramp.outputs[0]
+    if rim:  # a thin bright edge where the surface turns away from the camera on the lit side
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.5
+        edge = nt.nodes.new("ShaderNodeMath")
+        edge.operation, edge.inputs[1].default_value = "GREATER_THAN", 0.64
+        nt.links.new(lw.outputs["Facing"], edge.inputs[0])
+        bw = nt.nodes.new("ShaderNodeRGBToBW")
+        nt.links.new(s2r.outputs[0], bw.inputs[0])
+        lit = nt.nodes.new("ShaderNodeMath")
+        lit.operation, lit.inputs[1].default_value = "GREATER_THAN", 0.35
+        nt.links.new(bw.outputs[0], lit.inputs[0])
+        both = nt.nodes.new("ShaderNodeMath")
+        both.operation = "MULTIPLY"
+        nt.links.new(edge.outputs[0], both.inputs[0])
+        nt.links.new(lit.outputs[0], both.inputs[1])
+        k = nt.nodes.new("ShaderNodeMath")
+        k.operation, k.inputs[1].default_value = "MULTIPLY", 0.85
+        nt.links.new(both.outputs[0], k.inputs[0])
+        rm = nt.nodes.new("ShaderNodeMix")
+        rm.data_type, rm.blend_type = "RGBA", "SCREEN"
+        rgba_a, rgba_b = [i for i in rm.inputs if i.type == "RGBA"][:2]  # by type: Mix has float/vector A and B too
+        rgba_b.default_value = hexrgb("#fff6dc")
+        nt.links.new(k.outputs[0], rm.inputs[0])
+        nt.links.new(col, rgba_a)
+        col = [o for o in rm.outputs if o.type == "RGBA"][0]
+    nt.links.new(col, emit.inputs[0])
     nt.links.new(emit.outputs[0], out.inputs[0])
     m.diffuse_color = base
     return m
@@ -99,3 +130,39 @@ def setup_render(scene, small=False, size=None):
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sun.rotation_euler = (math.radians(50), math.radians(10), math.radians(-35))
     scene.collection.objects.link(sun)
+
+
+# ---------------------------------------------------------------- v1.43: sharper sprites and a baked contact shadow
+SS = 2  # cells render at twice the size, then shrink: cleaner edges and ink lines
+
+
+def shrink(a, ss=SS):
+    """Average ss x ss blocks of a straight-alpha RGBA array (rows bottom-up), weighting colour by alpha."""
+    if ss == 1:
+        return a
+    h, w = a.shape[0] // ss, a.shape[1] // ss
+    b = a[:h * ss, :w * ss].reshape(h, ss, w, ss, 4)
+    al = b[..., 3:4]
+    rgb = (b[..., :3] * al).sum((1, 3))
+    asum = al.sum((1, 3))
+    out = np.zeros((h, w, 4), np.float32)
+    out[..., :3] = np.where(asum > 1e-6, rgb / np.maximum(asum, 1e-6), 0)
+    out[..., 3] = asum[..., 0] / (ss * ss)
+    return out
+
+
+def contact_shadow(cell, fx, fy, rx, ry, strength=0.42, col=(0.10, 0.07, 0.09)):
+    """Put a soft ink shadow under the feet, behind the figure. fx, fy: feet in cell pixels from the top-left."""
+    h, w = cell.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    ty = (h - 1 - yy)  # rows are stored bottom-up
+    d = ((xx - fx) / rx) ** 2 + ((ty - fy) / ry) ** 2
+    core = ((xx - fx) / (rx * 0.55)) ** 2 + ((ty - fy) / (ry * 0.6)) ** 2
+    sa = (strength * 0.55 * np.exp(-d * 2.2) + strength * 0.6 * np.exp(-core * 3.0)).clip(0, 0.6).astype(np.float32)
+    fa = cell[..., 3]
+    oa = fa + sa * (1 - fa)
+    out = cell.copy()
+    for c in range(3):
+        out[..., c] = np.where(oa > 1e-6, (cell[..., c] * fa + col[c] * sa * (1 - fa)) / np.maximum(oa, 1e-6), 0)
+    out[..., 3] = oa
+    return out

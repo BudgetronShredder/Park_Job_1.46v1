@@ -168,7 +168,9 @@ def camera(kind):
 
 
 # ---------------------------------------------------------------- render one cell, colour and disc mask
-mask_black = g["toon"]("mask_black", "#000000")
+mask_black = g["toon"]("mask_black", "#000000", rim=False)
+import ink_common  # noqa: E402  (on sys.path via golfer_test)
+SS = ink_common.SS
 mask_red = bpy.data.materials.new("mask_red")
 mask_red.use_nodes = True
 mn = mask_red.node_tree.nodes
@@ -189,13 +191,13 @@ def render_rgba(mask):
     scene.render.filepath = TMP
     bpy.ops.render.render(write_still=True)
     im = bpy.data.images.load(TMP)
-    a = np.empty(GW * GH * 4, dtype=np.float32)
+    a = np.empty(GW * GH * SS * SS * 4, dtype=np.float32)
     im.pixels.foreach_get(a)
     bpy.data.images.remove(im)
-    return a.reshape(GH, GW, 4)  # rows bottom-up
+    return ink_common.shrink(a.reshape(GH * SS, GW * SS, 4))  # rows bottom-up
 
 
-g["setup_render"](small=True)
+g["setup_render"](small=SS == 1, size=(GW * SS, GH * SS))
 scene.render.film_transparent = True
 scene.camera = g["make_camera"]("back", small=True)
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -240,6 +242,8 @@ for sheet, idx, (kind, arg), cam, show_disc, mirror in CELLS:
         disc.matrix_world = g["disc_in_hand"]()
     camera(cam)
     col, msk = render_rgba(False), render_rgba(True)
+    if cam != "face":
+        col = ink_common.contact_shadow(col, GW / 2, FOOT_Y, 30, 6.5)
     if mirror:
         col, msk = col[:, ::-1], msk[:, ::-1]
     r, c = divmod(idx, 6)

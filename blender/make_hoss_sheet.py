@@ -101,7 +101,8 @@ def aim_camera(view, g, sitting=False):
 
 
 # ---------------------------------------------------------------- render colour and disc mask
-mask_black = ink_common.toon("mask_black", "#000000")
+mask_black = ink_common.toon("mask_black", "#000000", rim=False)
+SS = ink_common.SS
 mask_red = bpy.data.materials.new("mask_red")
 mask_red.use_nodes = True
 mn = mask_red.node_tree.nodes
@@ -122,13 +123,13 @@ def render_rgba(mask):
     scene.render.filepath = TMP
     bpy.ops.render.render(write_still=True)
     im = bpy.data.images.load(TMP)
-    a = np.empty(CW * CH * 4, dtype=np.float32)
+    a = np.empty(CW * CH * SS * SS * 4, dtype=np.float32)
     im.pixels.foreach_get(a)
     bpy.data.images.remove(im)
-    return a.reshape(CH, CW, 4)  # rows bottom-up
+    return ink_common.shrink(a.reshape(CH * SS, CW * SS, 4))  # rows bottom-up
 
 
-ink_common.setup_render(scene, small=True, size=(CW, CH))
+ink_common.setup_render(scene, small=SS == 1, size=(CW * SS, CH * SS))
 scene.render.film_transparent = True
 os.makedirs(OUT_DIR, exist_ok=True)
 col_sheet = np.zeros((ROWS * CH, COLS * CW, 4), np.float32)
@@ -146,6 +147,7 @@ for idx, (pose, view, with_disc) in enumerate(CELLS):
         anchor[gname] = ground_centre()
     aim_camera(view, anchor[gname], gname.startswith("sit"))
     col, msk = render_rgba(False), render_rgba(True)
+    col = ink_common.contact_shadow(col, CW / 2, 128 if view == "back" else 131, 44 if view == "side" else 30, 7)
     r, c = divmod(idx, COLS)
     y0 = (ROWS - 1 - r) * CH
     col_sheet[y0:y0 + CH, c * CW:(c + 1) * CW] = col
