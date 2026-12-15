@@ -306,3 +306,69 @@ function inkXStep(t, idle, s, V) {
   const i = idle ? null : t < .15 ? 0 : t < .3 ? 1 : t < .45 ? 2 : t < .6 ? 3 : t < .8 ? (pull < .5 && inkSheet ? 17 : 4) : t < .88 ? 5 : t < 1 ? 6 : 7;
   return { i, dx: Math.sin(yaw) * ft, dz: Math.cos(yaw) * ft };
 }
+
+// ---------------------------------------------------------------- v1.43 weather in ink (Ink style only; the old overlay otherwise)
+// Rain and storm: slanted pen strokes of uneven weight with little splash ticks low down, and for storms an inked lightning
+// fork now and then. Snow: cream flakes with a brown ink rim, a few drawn as asterisks. Fog: drifting bands of paper mist
+// with faint horizontal hatching. Each keeps a paper-toned wash over the scene for the mood.
+{
+  const v1wx = wxDraw;
+  wxDraw = function (g, W, H, w, t) {
+    if (!INKON || ![2, 3, 4, 5].includes(w)) return v1wx(g, W, H, w, t);
+    const S = Math.min(W, H) / 420, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    g.save();
+    const wash = c => { g.globalCompositeOperation = 'multiply'; g.fillStyle = c; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; };
+    g.lineCap = 'round';
+    if (w == 2 || w == 3) {
+      wash(w == 3 ? '#9a9ea8' : '#c4c8c6');
+      const k = w == 3 ? .36 : .14, n = w == 3 ? 170 : 130;
+      for (let i = 0; i < n; i++) {
+        const z = .6 + .8 * hash(i * 5), c = t * 1.8 * z + hash(i * 3), y = (c % 1) * 1.1 * H - .05 * H,
+          x = hash(i * 11 + Math.floor(c)) * W * 1.3 - .15 * W - y * k * .4, l = 20 * S * z;
+        g.strokeStyle = `rgba(52,48,58,${.38 + .32 * hash(i * 7)})`; g.lineWidth = (.8 + 1.4 * hash(i * 13)) * S * z;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x - l * k, y + l); g.stroke();
+      }
+      // splash ticks on the ground in the lower third
+      g.strokeStyle = "rgba(52,48,58,.55)"; g.lineWidth = 1.4 * S;
+      for (let i = 0; i < (w == 3 ? 26 : 16); i++) {
+        const c = t * 2.4 + hash(i * 17), f = c % 1, x = hash(i * 23 + Math.floor(c)) * W, y = H * (.62 + .36 * hash(i * 29 + Math.floor(c))), r = (3 + 5 * f) * S;
+        if (f > .45) continue;
+        g.beginPath(); g.moveTo(x - r, y - r * .2); g.lineTo(x - r * .4, y - r * .7); g.moveTo(x + r, y - r * .2); g.lineTo(x + r * .4, y - r * .7); g.stroke();
+      }
+      if (w == 3 && !calm) {
+        const f = t % 9.3;
+        if (f < .09 || f > .16 && f < .21) { g.fillStyle = 'rgba(250,246,234,.3)'; g.fillRect(0, 0, W, H); }
+        if (f < .3) { // an inked fork from the clouds
+          const seed = Math.floor(t / 9.3); let x = W * (.2 + .6 * hash(seed * 3.3)), y = 0;
+          g.strokeStyle = 'rgba(40,30,24,.85)'; g.lineWidth = 3.2 * S; g.beginPath(); g.moveTo(x, y);
+          for (let j = 0; j < 7; j++) { x += (hash(seed + j * 5.1) - .5) * 46 * S; y += H * .05; g.lineTo(x, y); }
+          g.stroke(); g.strokeStyle = 'rgba(255,250,232,.95)'; g.lineWidth = 1.2 * S; g.stroke();
+        }
+      }
+    }
+    if (w == 4) {
+      wash('#ecece2');
+      for (let i = 0; i < 90; i++) {
+        const z = .5 + hash(i * 5), y = ((t * .16 * z + hash(i * 3)) % 1) * H * 1.04, x = (hash(i * 11) + .02 * Math.sin(t * 1.4 + i)) * W, r = 2.4 * S * z;
+        if (i % 6 == 0) { // asterisk flake
+          g.strokeStyle = 'rgba(77,53,39,.75)'; g.lineWidth = .9 * S;
+          g.beginPath(); for (let a = 0; a < 3; a++) { const q = a * Math.PI / 3 + t * .5 + i; g.moveTo(x - Math.cos(q) * r * 1.6, y - Math.sin(q) * r * 1.6); g.lineTo(x + Math.cos(q) * r * 1.6, y + Math.sin(q) * r * 1.6); } g.stroke();
+        } else {
+          g.fillStyle = '#fbf8ee'; g.strokeStyle = 'rgba(77,53,39,.55)'; g.lineWidth = .8 * S;
+          g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke();
+        }
+      }
+    }
+    if (w == 5) {
+      wash('#e6e4da');
+      for (let i = 0; i < 7; i++) {
+        const y = H * (.18 + .1 * i + .03 * Math.sin(t * .2 + i)), x = ((t * (6 + 4 * hash(i)) * S + hash(i * 9) * W) % (W * 1.6)) - W * .3, w2 = W * (.7 + .4 * hash(i * 3)), h2 = H * (.07 + .04 * hash(i * 7));
+        g.save(); g.translate(x + w2 / 2, y); g.scale(w2 / 2 / h2, 1); const q = g.createRadialGradient(0, 0, 0, 0, 0, h2); q.addColorStop(0, 'rgba(240,236,224,.6)'); q.addColorStop(.55, 'rgba(240,236,224,.35)'); q.addColorStop(1, 'rgba(240,236,224,0)');
+        g.fillStyle = q; g.fillRect(-h2, -h2, h2 * 2, h2 * 2); g.restore();
+        g.strokeStyle = 'rgba(122,98,80,.18)'; g.lineWidth = 1 * S;
+        for (let j = -2; j <= 2; j++) { const yy = y + j * h2 * .3, ww = w2 * (.42 - .07 * Math.abs(j)); g.beginPath(); g.moveTo(x + w2 / 2 - ww, yy); g.lineTo(x + w2 / 2 + ww, yy); g.stroke(); }
+      }
+    }
+    g.restore();
+  };
+}
