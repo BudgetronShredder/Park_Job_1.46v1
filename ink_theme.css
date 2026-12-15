@@ -124,3 +124,43 @@ body.ink .mcb .y, body.ink .mcf .mcx { background: var(--ink-ochre); color: var(
 body.ink .mcb .p, body.ink .mcf .mca { background: var(--ink-slate); color: #fff; }
 body.ink .mcf .mcu { background: var(--ink-sage); color: var(--ink-brown); }
 body.ink .mk em.mvp { background: var(--ink-ochre); color: var(--ink-brown); }
+
+/* ---------------------------------------------------------------- readability pass (v1.43)
+   The menus were drawn for the dark purple panel. On cream paper the pale lavender small print, the light-blue
+   headings and the dark purple cards were hard to read, so here every one of them gets dark ink. */
+body.ink { --ink-soft: #4f3b2c; --ink-text: #20160f; --hm1: rgba(241, 234, 219, .95); --hm2: rgba(241, 234, 219, .97); }
+body.ink #pan { background: rgba(40, 28, 20, .6); }
+body.ink .box { color: var(--ink-text); }
+body.ink .box :is(.ws, #rk p, .pcs, #rt i, .gbl, .lk, .rr2 small, .pl small, .clip small, #bagl .bd small, .alb small, .npl,
+  .jd summary, .rl1 small, .rl2 small, .ul small, .gdc small, .fc small, .lb small, .iv small, .sl small, #slots small,
+  .mk small, thead th, .par td, .mr summary, .tl .no, .tl .tt small, .tl .du) { color: var(--ink-soft); }
+body.ink .box .ws { font-weight: 600; }
+body.ink .box :is(.gd h4, #yhelp td:first-child) { color: var(--ink-brick); }
+body.ink .box .warn { color: #a3400f; }
+body.ink .box .sup { color: #c01828; }
+body.ink .box .ul.ok em { color: #2f7a3a; }
+body.ink .box .sl.no i { color: #8a7868; }
+/* the dark purple cards (Career, Training, Daily Shape, Weekend Tour, help panels) become cream cards */
+body.ink .wni { background: #fffaf0; border: 2px solid var(--ink-rule); color: var(--ink-text); }
+body.ink .wni b { color: var(--ink-brick); }
+body.ink .wni p, body.ink #car .wni p, body.ink #tev .wni p { color: var(--ink-text); }
+body.ink .tbt th, body.ink .tbt td { border-bottom-color: var(--ink-rule); }
+body.ink .tbt tr.me td { background: #f7e0a8; }
+body.ink .tbt tr.dv td { background: #dcebc8; }
+/* home tabs and setting switches */
+body.ink .hpn { background: var(--ink-shade); border-color: var(--ink-brown); }
+body.ink button.sw { background: #fffaf0; color: var(--ink-text); }
+body.ink button.sw::after { border-color: var(--ink-brown); background-color: #b5a58c; }
+body.ink button.sw[aria-checked=true]::after { background-color: #5f8a4a; }
+body.ink .mopt { border-color: var(--ink-brown); background: #fffaf0; }
+body.ink .mopt > summary { color: var(--ink-brick); }
+body.ink .mopt > summary small { color: var(--ink-soft); }
+body.ink #gdisc .gdc { background: #fffaf0; border-color: var(--ink-rule); }
+body.ink #gdisc .gbr > summary { color: var(--ink-brick); }
+body.ink #gdisc .gbr > summary small { color: var(--ink-soft); }
+/* hole description box on the course picker: a solid light card with black text */
+body.ink #hd { background: #fffdf6; border: 2px solid var(--ink-brown); border-radius: 12px; padding: 10px; color: #111; box-shadow: 3px 3px 0 var(--ink-brown); }
+body.ink .box #hd b, body.ink .box #hd span { color: #111; }
+/* home buttons that had no drawn icon */
+body.ink #tour::before { background-image: url('assets/icon_ribbon.webp'); }
+body.ink #res::before, body.ink #lvr::before { background-image: url('assets/icon_throw.webp'); }
