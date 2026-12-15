@@ -10,15 +10,15 @@
 
 | Use | Colour |
 |---|---|
-| Ink lines, bark | dark brown `#3b2a20` |
-| Grass, fir needles | sage green `#7d9a6a` |
-| Dirt path, khaki | tan `#a67c52` |
-| Disc yellow | ochre `#e0b040` |
-| Polo orange, red disc | brick `#d0553a` |
-| Polo navy | slate navy `#34456b` |
-| Paper and panels | cream `#f2efe4` |
+| Ink lines, bark | dark brown `#4d3527` |
+| Grass, fir needles | sage green `#92a37f` |
+| Dirt path, khaki | tan `#9e7759` |
+| Disc yellow | ochre `#e5b35c` |
+| Polo orange, red disc | brick `#c66147` |
+| Polo navy | slate navy `#46515d` |
+| Paper and panels | cream `#f1eadb` |
 
-(Exact values get sampled from the picture in step 2.)
+(Sampled from the swatches in the picture on 14 Dec. In `ink_theme.css` as `--ink-*`; the in-game outline and navy swap in `ink_assets.js`, the bright aim yellow stays.)
 
 ## What's already in the game
 

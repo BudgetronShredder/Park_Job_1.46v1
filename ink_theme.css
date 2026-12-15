@@ -1,14 +1,29 @@
-/* Park Job Disc Golf — Graphic-Novel Ink Theme & Parallax Overlays.
-   Only applies while Ink style is on (More, Ink style), which adds the "ink" class to <body>. */
+/* Park Job Disc Golf — Graphic-Novel Ink Theme.
+   Only applies while Ink style is on (More, Ink style), which adds the "ink" class to <body>.
+   Palette: the 7 swatches sampled from reference_art.png (PLAN-graphics.md, step 2). */
 :root {
-  --ink-black: #1A1A1A;
-  --ink-paper: #F5F1E6;
-  --ink-sage: #5A7D72;
-  --ink-ochre: #C87A3B;
-  --ink-slate: #4B5B66;
+  --ink-brown: #4d3527;  /* ink lines, bark, text */
+  --ink-sage: #92a37f;   /* grass, fir needles */
+  --ink-tan: #9e7759;    /* dirt path, khaki */
+  --ink-ochre: #e5b35c;  /* disc yellow, buttons */
+  --ink-brick: #c66147;  /* polo orange, red disc, headings */
+  --ink-slate: #46515d;  /* polo navy, on-course labels */
+  --ink-cream: #f1eadb;  /* paper and panels */
+  --ink-paper: #f5f1e6;  /* page behind the panels */
+  --ink-shade: #e4d9c2;  /* cream one step darker: rows, inputs, list items */
+  --ink-soft: #7a6250;   /* small print on cream */
+  --ink-rule: #c9b89a;   /* dividers on cream */
+  --ink-black: var(--ink-brown);
 }
 
+/* The game's own colour names, swapped for the palette. On-course labels keep white text on slate. */
 body.ink {
+  color-scheme: light;
+  --navy: var(--ink-slate);
+  --yel: var(--ink-ochre);
+  --ink: var(--ink-brown);
+  --pan: var(--ink-cream);
+  --line: var(--ink-tan);
   background-color: var(--ink-paper);
   background-image: url('assets/fairway_autumn.webp');
   background-size: cover;
@@ -21,6 +36,53 @@ body.ink .box, body.ink .card, body.ink .panel, body.ink .modal, body.ink .dialo
   border: 2px solid var(--ink-black) !important;
   box-shadow: 3px 3px 0px var(--ink-black) !important;
 }
+
+/* ---------------------------------------------------------------- menus: cream paper, brown ink, ochre buttons */
+body.ink #pan { background: rgba(60, 42, 30, .42); }
+body.ink #pan.side { background: none; }
+body.ink .box { color: var(--ink-brown); }
+body.ink .box h2, body.ink .box h3, body.ink h3 { color: var(--ink-brick); }
+/* ochre text on cream is too faint: headings and highlights inside panels use brick */
+body.ink .box .sh td, body.ink .box #hd b, body.ink .box .myc b, body.ink .box .rr2 i, body.ink .box .rr2 em,
+body.ink #gtoc b, body.ink .box .gw b, body.ink .box .gc b, body.ink .box h4 { color: var(--ink-brick); }
+body.ink .box h1 { color: var(--ink-ochre); -webkit-text-stroke-color: var(--ink-brown); }
+body.ink button { color: var(--ink-brown); }
+body.ink button.y { background: var(--ink-ochre); color: var(--ink-brown); }
+body.ink button.r { background: var(--ink-brick); color: #fff; }
+body.ink button.p { background: var(--ink-slate); color: #fff; }
+
+/* the dark purple rows, inputs and tiles become cream one step darker */
+body.ink .pl, body.ink .pl input, body.ink .stp input, body.ink #cs, body.ink .wxs,
+body.ink #slots button, body.ink #gx button, body.ink .mk button, body.ink .fc, body.ink .sl,
+body.ink #gtoc, body.ink .gl:empty {
+  background: var(--ink-shade); color: var(--ink-brown);
+}
+body.ink #wp, body.ink .box.hm #wp { background: var(--ink-shade); color: var(--ink-brown); border-color: var(--ink-brown); }
+body.ink #wp summary b { color: var(--ink-brick); }
+body.ink .pl.on, body.ink .fc[aria-pressed=true] { background: #f7e6bf; border-color: var(--ink-ochre); }
+body.ink .pl { border-color: var(--ink-rule); }
+body.ink .tgl { color: var(--ink-brown); box-shadow: none !important; border: 0 !important; }
+body.ink .tgl i { background: #b5a58c; }
+body.ink .tgl[aria-checked=true] i { background: #5f8a4a; }
+body.ink .ed { background: var(--ink-slate); color: #fff; }
+body.ink .rr2, body.ink #gtoc .lk { color: var(--ink-brown); }
+body.ink .dly, body.ink #pwb { background: var(--ink-brick); border-color: var(--ink-ochre); color: #fff; }
+body.ink .dly b { color: #fff3d6; }
+body.ink .dly em { background: var(--ink-ochre); color: var(--ink-brown); }
+
+/* small print and dividers */
+body.ink .pl small, body.ink .clip small, body.ink #slots small, body.ink .mk small, body.ink .fc small,
+body.ink .lb small, body.ink .sl small, body.ink .ul small, body.ink .gdc small, body.ink thead th,
+body.ink .par td, body.ink .mr summary, body.ink .jd summary {
+  color: var(--ink-soft);
+}
+body.ink td, body.ink th, body.ink .clip, body.ink .lb, body.ink .ul, body.ink .gdc, body.ink .rr2,
+body.ink .gd section, body.ink .pl:not(.on) {
+  border-bottom-color: var(--ink-rule);
+}
+body.ink .bar i, body.ink .ul u, body.ink #hb i { background: var(--ink-rule); }
+body.ink .bar u, body.ink .ul u::after { background: var(--ink-brick); }
+body.ink .go2 { background: var(--ink-cream); }
 
 /* The foreground foliage strip (assets/foreground_parallax.webp) is drawn in the course scene in step 3,
    not as a page overlay, which covered the tee pad and pull-to-throw area. */
