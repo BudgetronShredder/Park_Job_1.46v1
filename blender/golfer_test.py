@@ -30,6 +30,10 @@ LOOKS = {
                         "shoe": "#f1efe8", "sole": "#f1efe8", "disc": "#ff3040", "eye": "#2a2420",
                         "text": "#1f7a3e"},
                    sleeves="long", legs="pants", glasses=True, text="OREGON"),
+    "sk8r": dict(col={"skin": "#d8a684", "polo": "#c23a2c", "shorts": "#c9b68c", "cap": "#2f6fe0",
+                      "shoe": "#2f6fe0", "sole": "#f1efe8", "disc": "#ff3040", "eye": "#2a2420",
+                      "tee": "#26232a", "beard": "#5a3a24"},
+                 sleeves="long", legs="pants", glasses=True, text=None, plaid=True, open_front=True, beard=True),
 }
 LOOK = LOOKS[os.environ.get("PARK_LOOK", "reference")]
 COL = LOOK["col"]
@@ -94,7 +98,7 @@ slim_body(body)
 
 
 # ---------------------------------------------------------------- toon material: flat colour with one shadow step
-def toon(name, hexcol, shadow=0.72):
+def toon(name, hexcol, shadow=0.72, plaid=False):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -112,13 +116,40 @@ def toon(name, hexcol, shadow=0.72):
     cr.elements[1].position, cr.elements[1].color = 0.35, base
     nt.links.new(diff.outputs[0], s2r.inputs[0])
     nt.links.new(s2r.outputs[0], ramp.inputs[0])
-    nt.links.new(ramp.outputs[0], emit.inputs[0])
+    if plaid:  # flannel: dark bands across and down, crossing into a check
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        bands = []
+        for d in ("X", "Z"):
+            w = nt.nodes.new("ShaderNodeTexWave")
+            w.wave_type, w.bands_direction = "BANDS", d
+            w.inputs["Scale"].default_value = 7.0
+            w.inputs["Distortion"].default_value = 0
+            nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
+            gt = nt.nodes.new("ShaderNodeMath")
+            gt.operation, gt.inputs[1].default_value = "GREATER_THAN", 0.6
+            nt.links.new(w.outputs["Fac"], gt.inputs[0])
+            bands.append(gt)
+        add = nt.nodes.new("ShaderNodeMath")
+        add.operation = "ADD"
+        nt.links.new(bands[0].outputs[0], add.inputs[0])
+        nt.links.new(bands[1].outputs[0], add.inputs[1])
+        k = nt.nodes.new("ShaderNodeMath")
+        k.operation, k.inputs[1].default_value = "MULTIPLY", 0.45
+        nt.links.new(add.outputs[0], k.inputs[0])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
+        mix.inputs["B"].default_value = (0.15, 0.08, 0.08, 1)
+        nt.links.new(k.outputs[0], mix.inputs["Factor"])
+        nt.links.new(ramp.outputs[0], mix.inputs["A"])
+        nt.links.new(mix.outputs["Result"], emit.inputs[0])
+    else:
+        nt.links.new(ramp.outputs[0], emit.inputs[0])
     nt.links.new(emit.outputs[0], out.inputs[0])
     m.diffuse_color = base
     return m
 
 
-MAT = {k: toon(k, v) for k, v in COL.items()}
+MAT = {k: toon(k, v, plaid=(k == "polo" and LOOK.get("plaid", False))) for k, v in COL.items()}
 
 for o in scene.objects:
     if o.type == "MESH":
@@ -163,7 +194,7 @@ sleeve_x = shoulder_l.x + (elbow_l.x - shoulder_l.x) * 0.55  # sleeves end a bit
 ankle_z = rest_pos("foot_l").z
 LONG = LOOK["sleeves"] == "long"
 
-garment(
+polo = garment(
     "polo",
     {"spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"},
     MAT["polo"], 0.022,
@@ -180,6 +211,22 @@ garment(
     or (LOOK["legs"] == "pants" and b in ("calf_l", "calf_r") and v.co.z > ankle_z + 0.05),
 )
 garment("shoes", {"foot_l", "foot_r", "ball_l", "ball_r", "ball_leaf_l", "ball_leaf_r"}, MAT["shoe"], 0.009)
+
+if LOOK.get("open_front"):  # shirt worn open: a strip of T-shirt shows down the chest
+    polo.data.materials.append(MAT["tee"])
+    for f in polo.data.polygons:
+        c = f.center
+        if abs(c.x) < 0.065 and c.y < 0 and c.z > rest_pos("pelvis").z - 0.05:
+            f.material_index = 1
+
+if LOOK.get("beard"):  # full beard: the lower front of the head, pushed out a little
+    hv = [(v.co, b) for v, b in zip(body.data.vertices, dominant_bone(body)) if b == "Head"]
+    hz = [c.z for c, _ in hv]
+    mid = (min(hz) + max(hz)) / 2
+    lo = min(hz)
+    garment("beard", set(), MAT["beard"], 0.007,
+            extra=lambda v, b: (b == "Head" and v.co.z < lo + (mid - lo) * 0.62 and v.co.y < 0.03)
+            or (b == "neck_01" and v.co.y < 0 and v.co.z > rest_pos("neck_01").z + 0.03))
 
 # ---------------------------------------------------------------- cap, built around the head and tied to the Head bone
 head_vs = [body.matrix_world @ v.co for v, b in zip(body.data.vertices, dominant_bone(body)) if b == "Head"]

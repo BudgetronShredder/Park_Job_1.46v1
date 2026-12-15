@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Golfer sheets: v1.41 and ink</title>
+<style>body{margin:0;padding:8px;background:#f2efe4;color:#3b2a20;font:14px system-ui,sans-serif}
+h2{font-size:15px;margin:12px 0 4px}.row{display:grid;gap:6px}
+img{width:100%;display:block;background:#fff;border:1px solid #c9c2ad}p{margin:2px 0 0;font-size:12px}</style></head>
+<body><div id="out"></div><script>
+// ?l=1 picks the look (0 Oregon, 1 Sk8r)
+const l = new URLSearchParams(location.search).get('l') || '1', names = {0: 'Oregon', 1: 'Sk8r'};
+document.title = (names[l] || 'Look ' + l) + ': v1.41 and ink';
+for (const [k, what] of [['g', 'Game camera: throw, putt, cheer, face'], ['s', 'Side view: putt and walk'], ['f', 'Forehand']])
+  out.insertAdjacentHTML('beforeend', `<h2>${names[l] || ''} ${what}</h2><div class="row">
+   <div><img src="../sprites/${k}${l}.webp"><p>v1.41</p></div>
+   <div><img src="sprites-ink/${k}${l}.webp?${Date.now()}"><p>New ink</p></div></div>`);
+</script></body></html>
