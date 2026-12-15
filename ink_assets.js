@@ -41,8 +41,10 @@ window.INK_ASSETS = {
 // In-game colours: the outline (PAL.ink) and navy swap to the reference palette's dark brown and
 // slate; the bright yellow stays so the aim line reads on grass (chosen 14 Dec).
 const INK_PAL = { ink: '#4d3527', navy: '#46515d' }, V1_PAL = {};
+let INKON = false;  // read by scene.js and ink_course.js while drawing
 function inkStyle(on) {
   document.body.classList.toggle('ink', !!on);
+  INKON = !!on;
   if (typeof PAL === 'object') for (const k in INK_PAL) { V1_PAL[k] ??= PAL[k]; PAL[k] = on ? INK_PAL[k] : V1_PAL[k]; }
   if (typeof inkSprites === 'function') inkSprites(!!on);
 }
