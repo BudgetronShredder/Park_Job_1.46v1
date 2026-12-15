@@ -131,6 +131,28 @@ function inkMute(src) {
 }
 const deepMap = (a, f) => Array.isArray(a) ? a.map(x => deepMap(x, f)) : a && a.getContext ? f(a) : a;
 
+
+// ---------------------------------------------------------------- v1.43: Blender-rendered trees (blender/make_foliage.py)
+// sprites-ink/foliage.webp: six 200x340 cells: pine A, pine B, maple A, maple B, tall fir, bush. Until it loads, or if it
+// fails, the hand-drawn trees above are used. Each cell gets the same three haze levels the drawn trees have.
+const FOL = { img: null, ok: false };
+(() => { const i = new Image(); i.onload = () => { FOL.ok = true; INK_ART.park = null; INK_ART.mode = '' }; i.src = 'sprites-ink/foliage.webp'; FOL.img = i })();
+function folCell(k, z) {
+  const [c, g] = mk(200, 340), hz = [0, .28, .55][z];
+  g.drawImage(FOL.img, k * 200, 0, 200, 340, 0, 0, 200, 340);
+  if (hz) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = css(INKC.mist, hz); g.fillRect(0, 0, 200, 340); }
+  return c;
+}
+function folPark() {
+  const Z = [0, 1, 2];
+  return {
+    TREES: [Z.map(z => folCell(z == 1 ? 1 : 0, z)), Z.map(z => folCell(z == 1 ? 3 : 2, z))],
+    FIRS: Z.map(z => folCell(4, z)),
+    TUFT: [inkFern(0), TUFT[1], inkFern(2)],
+    BUSH: INK_ART.orig.BUSH && [Z.map(z => folCell(5, z)), ...INK_ART.orig.BUSH.slice(1).map(a => deepMap(a, c => inkOutline(inkMute(c))))],
+  };
+}
+
 // ---------------------------------------------------------------- per frame: pick the art for this hole
 const ARTS = () => ({ TREES, FIRS, OAKS: typeof OAKS != 'undefined' ? OAKS : null, INDS: typeof INDS != 'undefined' ? INDS : null,
   BUSH: typeof BUSH != 'undefined' ? BUSH : null, PALMS: typeof PALMS != 'undefined' ? PALMS : null, TUFT });
@@ -146,7 +168,7 @@ function inkFrame(h) {
   if (typeof EPANO != 'undefined' && V1_PANO) EPANO = want == 'park' ? INK_PANO : V1_PANO;
   if (want == INK_ART.mode) return;
   INK_ART.mode = want;
-  if (want == 'park' && !INK_ART.park) INK_ART.park = {
+  if (want == 'park' && !INK_ART.park) INK_ART.park = FOL.ok ? folPark() : {
     TREES: [[0, 1, 2].map(z => inkFir(z, 6, 262, 7, 70, 12)), [0, 1, 2].map(z => inkMaple(z))],
     FIRS: [0, 1, 2].map(z => inkFir(z, 20, 206, 9, 44, 11)),
     TUFT: [inkFern(0), TUFT[1], inkFern(2)],
