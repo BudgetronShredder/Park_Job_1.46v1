@@ -84,5 +84,14 @@ body.ink .bar i, body.ink .ul u, body.ink #hb i { background: var(--ink-rule); }
 body.ink .bar u, body.ink .ul u::after { background: var(--ink-brick); }
 body.ink .go2 { background: var(--ink-cream); }
 
+/* Music menu: track list on cream (album line, now playing, track rows) */
+body.ink .alb b { color: var(--ink-brick); }
+body.ink .alb small, body.ink .npl, body.ink .tl .no, body.ink .tl .tt small, body.ink .tl .du { color: var(--ink-soft); }
+body.ink .tl, body.ink .tl li { border-color: var(--ink-rule); }
+body.ink .tl .tr { color: var(--ink-brown); border: 0 !important; box-shadow: none !important; }
+body.ink .tl .tr:hover { background: var(--ink-shade); }
+body.ink .tl .tr.on { background: var(--ink-shade); box-shadow: inset 4px 0 0 var(--ink-brick) !important; }
+body.ink .tl .tr.on b { color: var(--ink-brick); }
+
 /* The foreground foliage strip (assets/foreground_parallax.webp) is drawn in the course scene in step 3,
    not as a page overlay, which covered the tee pad and pull-to-throw area. */
