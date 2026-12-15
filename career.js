@@ -3,8 +3,15 @@
 // rounds, so they count for stats and ratings like any other round. Progress is saved in S.car.
 // tee: 0 Blue, 1 White, 2 Red. wx: index into WEATHER. pd: PDGA rules (mandos, casual relief). t: target, strokes vs par.
 // hole: a one-hole event (played as a single-hole round that does not touch ratings or bests).
-// reaching a tier also opens a disc category (see the m1-m4 challenges in fun.js): Am putters, Advanced midranges, Pro fairways, Champion drivers
-const CARUL=['','the locked putters','the locked midranges','Zoomies and the locked fairways','Big Dawg and the locked drivers'];
+// reaching a tier also opens discs (see the m1-m4 challenges in fun.js) and courses (CTIER below)
+const CARUL=['','Tug and the MVP putters','Zoomies and the MVP midranges','the MVP fairways and drivers up to speed 11','Big Dawg and the fastest MVP drivers'];
+// the course ladder (v1.43): each course opens at a Career tier. A course anyone on this device has already played stays open.
+// Daily challenges, events, duels and challenge links play any course.
+const CTIER={meadows:0,wml:0,steel:0,barfield:0,west:1,cse:1,isle:1,abk:1,east:2,pier:2,brw:2,long:2,whb:3,dex:3,fox:3,moon:3,tmb:4,champ:4,hhh:4,farm:4},
+ carT=()=>(S.car?.tier||0)+(S.car?.done?1:0),crsTier=i=>CTIER[COURSES[i]?.id]??0,
+ crsPlayed=i=>S.pl.some(q=>Object.keys(q.st||{}).some(k=>{const m=/^best(\d*)(t\d)?$/.exec(k);return m&&+(m[1]||0)==i})),
+ crsOpen=i=>crsTier(i)<=carT()||crsPlayed(i),
+ crsBadge=i=>`<span class="tbadge t${crsTier(i)}">${CAREER[crsTier(i)].n}</span>`;
 const CAREER=[
  {n:'Rec',say:'Short tees, nice weather. Just get round.',ev:[{c:'meadows',tee:2,wx:0,pd:0,t:5},{c:'wml',tee:2,wx:0,pd:0,t:5},{c:'steel',tee:2,wx:0,pd:0,t:6}]},
  {n:'Am',say:'White tees and some wind.',ev:[{c:'west',tee:1,wx:1,pd:0,t:6},{c:'cse',tee:1,wx:0,pd:0,t:3},{c:'isle',tee:1,wx:0,pd:0,t:5}]},
@@ -18,7 +25,7 @@ const carC=e=>COURSES.findIndex(c=>c.id==e.c),carS=()=>S.car||(S.car={tier:0,bes
 // the career screen
 function career(){const c=carS(),p=pan(`<h2>Career</h2><p class="ws">Win 2 of a tier's events to move up. Each event is a solo round, or a single hole. Beat the target score to win it.</p><div id="car"></div><div class="row"></div>`),W=p.querySelector('#car');
  CAREER.forEach((T,ti)=>{const open=ti<=c.tier,d=document.createElement('details');d.className='mk car';if(ti==Math.min(c.tier,CAREER.length-1))d.open=true;
-  d.innerHTML=`<summary>${open?'':'🔒 '}${T.n} <small>${carWins(ti)} of ${T.ev.length} won${ti<c.tier?', done':''}</small></summary><p class="ws">${T.say}${CARUL[ti]?` Getting here opens ${CARUL[ti]}.`:''}</p><div class="cev"></div>`;
+  d.innerHTML=`<summary>${open?'':'🔒 '}${T.n} <small>${carWins(ti)} of ${T.ev.length} won${ti<c.tier?', done':''}</small></summary><p class="ws">${T.say}${CARUL[ti]?` Getting here opens ${CARUL[ti]}${ti?` and ${COURSES.filter(c=>CTIER[c.id]==ti).map(c=>c.name).join(', ')}`:''}.`:''}</p><div class="cev"></div>`;
   T.ev.forEach((e,ei)=>{const ci=carC(e),b=c.best[carKey(ti,ei)],x=document.createElement('div');x.className='wni';if(ci<0)return;
    x.innerHTML=`<b></b><p></p><button class="${carWon(ti,ei)?'p':'y'}"></button>`;x.querySelector('b').textContent=`${carWon(ti,ei)?'✓ ':''}${COURSES[ci].name}${e.hole!=null?`: ${COURSES[ci].holes[e.hole].name}`:''}`;
    x.querySelector('p').textContent=`${e.hole!=null?`Hole ${e.hole+1} only (par ${carPar(e)})`:`${COURSES[ci].holes.length} holes`}, ${TEES[e.tee].n} tees, ${WEATHER[e.wx].n.toLowerCase()}${e.pd?', PDGA rules':''}. Target: ${carRel(e.t)} (${carPar(e)+e.t} or better).${b!=null?` Your best: ${carRel(b)}.`:''}`;
