@@ -37,7 +37,7 @@ window.INK_ASSETS = {
   }
 };
 
-// Ink style switch (More, Ink style). Off unless the saved setting S.ink is 1.
+// Ink style switch (More, Ink style). On for everyone from v1.42 unless the saved setting S.ink is 0.
 // In-game colours: the outline (PAL.ink) and navy swap to the reference palette's dark brown and
 // slate; the bright yellow stays so the aim line reads on grass (chosen 14 Dec).
 const INK_PAL = { ink: '#4d3527', navy: '#46515d' }, V1_PAL = {};
@@ -56,4 +56,4 @@ function inkStyle(on) {
   if (typeof PAL === 'object') for (const k in INK_PAL) { V1_PAL[k] ??= PAL[k]; PAL[k] = on ? INK_PAL[k] : V1_PAL[k]; }
   if (typeof inkSprites === 'function') inkSprites(!!on);
 }
-addEventListener('DOMContentLoaded', () => inkStyle(typeof S !== 'undefined' && S.ink === 1));
+addEventListener('DOMContentLoaded', () => inkStyle(typeof S === 'undefined' || S.ink !== 0));

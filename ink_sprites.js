@@ -14,4 +14,4 @@ function inkSprites(on) {
     }
   }
 }
-try { inkSprites(JSON.parse(localStorage.getItem('parkjob'))?.ink === 1); } catch { }
+try { inkSprites(JSON.parse(localStorage.getItem('parkjob'))?.ink !== 0); } catch { inkSprites(true); }  // on unless switched off (v1.42)

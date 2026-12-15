@@ -1,7 +1,7 @@
 // CHALLENGES: "see this, you can't beat it". A great throw becomes a link. Whoever opens it gets the same hole, the same spot,
 // the same weather and wind, a replay of the throw, and three tries. No database needed: everything travels in the link.
 const CHT={far:'drive',close:'closest to the pin',putt:'putt',ace:'ace'},CHN=3,
- siteURL=()=>/(^|\.)netlify\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?location.origin+location.pathname:'https://frabjous-tulumba-10abbc.netlify.app/';
+ siteURL=()=>/(^|\.)github\.io$|(^|\.)netlify\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?location.origin+location.pathname:'https://budgetronshredder.github.io/Park_Job_1.42v1/'; // the game's home from v1.42 (GitHub Pages)
 // is this throw worth a challenge? start = where it was thrown from
 function chalOf(o,h,tee,D0,start){if(o.ob||o.mm||!R||R.live||R.day||R.chal||R.tut!=null||R.les!=null||h.isl)return null;const D1=o.made?0:toB(h,o),dist=ft(o.dist);let k=null,v=0;
  if(tee&&o.made)k='ace';else if(tee&&D1<=60&&D0>120){k='close';v=ft(D1)}else if(tee&&dist>=250){k='far';v=dist}else if(o.made&&o.putt&&D0>=25){k='putt';v=ft(D0)}
