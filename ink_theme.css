@@ -2,14 +2,14 @@
    Only applies while Ink style is on (More, Ink style), which adds the "ink" class to <body>.
    Palette: the 7 swatches sampled from reference_art.png (PLAN-graphics.md, step 2). */
 :root {
-  --ink-brown: #4d3527;  /* ink lines, bark, text */
+  --ink-brown: #2b2b2b;  /* charcoal ink: lines, text (v1.43; was #4d3527 brown) */
   --ink-sage: #92a37f;   /* grass, fir needles */
   --ink-tan: #9e7759;    /* dirt path, khaki */
   --ink-ochre: #e5b35c;  /* disc yellow, buttons */
-  --ink-brick: #c66147;  /* polo orange, red disc, headings */
+  --ink-brick: #c8642a;  /* burnt orange: headings, accents (v1.43; was #c66147) */
   --ink-slate: #46515d;  /* polo navy, on-course labels */
-  --ink-cream: #f1eadb;  /* paper and panels */
-  --ink-paper: #f5f1e6;  /* page behind the panels */
+  --ink-cream: #f2e6cf;  /* warm parchment: paper and panels (v1.43; was #f1eadb) */
+  --ink-paper: #f6eddb;  /* page behind the panels (v1.43; was #f5f1e6) */
   --ink-shade: #e4d9c2;  /* cream one step darker: rows, inputs, list items */
   --ink-soft: #7a6250;   /* small print on cream */
   --ink-rule: #c9b89a;   /* dividers on cream */
