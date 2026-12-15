@@ -5,7 +5,7 @@
 #
 # Sheet layout (200x220 cells, 6 per row), as the game reads it:
 #   g (game camera, behind):  0-4 X-step wind-up, 5 release, 6-7 follow-through, 8-11 putt,
-#                             12-15 cheer (facing us), 16 face portrait, 17 empty.
+#                             12-15 cheer (facing us), 16 face portrait, 17 plant with a short reachback (short pulls).
 #   s (side view, basket right): 0 stand, 1-2 pull back, 3 push, 4 release, 5 follow-through, 6-9 walk.
 #   f (forehand, game camera):   0-2 reach back, 3 pull, 4 release, 5 follow-through.
 # g and f are drawn for a left-hander; the game mirrors them for right-handers. Our golfer throws
