@@ -181,7 +181,33 @@ const MUS={on:0,trk:0,step:0,TR:[]};
       if((drop||P==7)&&!rw)for(const[x,...c]of STAB[n&1])c.forEach(m=>voice(ac,out,at(x),m,s*1.2,.035,{ft:'bandpass',type:'square',a:900+600*(x%4),b:2400,q:7,pluck:1}));
       // pads in the break, hook in drop B
       if(brk&&n%2==0)[57,60,64,67].forEach(m=>voice(ac,out,t,m,s*31,.016,{a:600,b:1600,q:.7,at:.8,det:[-10,10]}));
-      if(P==6||(P==3&&n%2))for(const[x,m,l,to]of HK)if(play(x))tone(ac,out,at(x),m,s*l*.9,.055,{duty:.125,vib:8,to:to??null})})}}}
+      if(P==6||(P==3&&n%2))for(const[x,m,l,to]of HK)if(play(x))tone(ac,out,at(x),m,s*l*.9,.055,{duty:.125,vib:8,to:to??null})});
+    // 14 Skip Shot: UK garage / 2-step bass, 134 bpm, G minor. Swung shuffle, formant "vocal" chops, wobbling reese bass.
+    // Its transitions: noise washes, a chop riser that speeds up from quarters to 32nds, and a beat-repeat stutter.
+    {const VOW=[[730,1090],[300,2300],[570,840],[440,1020]],
+      chop=(ac,o,t,m,d,v,w=0)=>VOW[w%4].forEach((f,i)=>voice(ac,o,t,m,d,v*(i?.6:1),{ft:'bandpass',type:'sawtooth',a:f,b:f*.92,q:9,pluck:1,det:[-6,6]})),
+      wash=(ac,o,t,d,v=.1)=>fx(ac,o,t,d,v,1200,1200,.3,1),
+      RT=[43,43,39,41],BR=[[0,0,1.5],[3,0,.8],[5,12,1],[7,0,1.5],[10,3,1],[12,7,1.5],[14,5,1.8]],
+      CHP=[[[2,74,1,0],[5,74,1,1],[7,77,2,0],[11,70,1,2]],[[2,79,1,3],[4,77,1,0],[7,74,2,1],[12,72,2,2]]];
+     TK('Skip Shot',134,64,.42,({ac,out,n,t,s,at,P,k})=>{const r=RT[(n>>1)%4],brk=P==4,drop=P==2||P==3||P==5||P==6,last=k==7,rep=last&&(P==2||P==5||P==7),sw=x=>at(x+(x%2?.33:0)),
+      cut=x=>rep&&x>=8;
+      // transitions
+      if(k==0&&n>0&&drop)impact(ac,out,t,.75);
+      if(last&&(P==1||P==3||P==6))wash(ac,out,t,s*16,.11);
+      if(brk&&k>=4){const st=[4,2,1,.5][k-4];for(let x=0;x<16;x+=st)chop(ac,out,at(x),74+(k>5?(x/16*5|0):0),s*Math.min(st,1)*.8,.018+.003*x,x/st|0)}
+      if(rep)for(const[x,l]of[[8,2],[10,2],[12,1],[13,1],[14,.5],[14.5,.5],[15,.25],[15.25,.25],[15.5,.25],[15.75,.25]]){boom(ac,out,at(x),.6,44,.08);chop(ac,out,at(x),74,s*l*.7,.02,0)}
+      if(P==0&&last)zap(ac,out,at(14),.04);
+      // drums: 2-step, kick 0 and 10 (and 7 on odd bars), snare 4 and 12, swung hats
+      if(!brk&&(P>0||k>3)){for(const x of n%2?[0,7,10]:[0,10])if(!cut(x))boom(ac,out,at(x),1,46,.26);for(const x of[4,12])if(!cut(x))clap(ac,out,at(x),.2)}
+      for(let x=0;x<16;x++)if(!cut(x)&&(x%2||drop))hat(ac,out,sw(x),x%4==2?.06:x%2?.05:.025);
+      if(P>0&&!brk)for(const x of[6,14])if(!cut(x))open(ac,out,sw(x),.05);
+      if(brk&&k<4)for(const x of[0,8])boom(ac,out,at(x),.6,46,.3);
+      // reese bass, wobbling in the drops; sub under it
+      if(P>0&&!(brk&&k<6))for(const[x,o,l]of BR){if(cut(x))continue;const wob=drop?[2400,700,1600,500][(x*2|0)%4]:600+100*k;voice(ac,out,sw(x),r+o-12,s*l,drop?.12:.08,{det:[-16,-4,8],a:wob,b:180,q:7,sw:s*l*.7});tone(ac,out,sw(x),r+o-24,s*l*.9,.24,{type:'sine'})}
+      // vocal chops: intro, drops and the hook sections
+      if((P==0&&k>1)||drop||P==7)for(const[x,m,l,w]of CHP[n&1])if(!cut(x))chop(ac,out,sw(x),m+(r-43),s*l,P==3||P==6?.03:.022,w);
+      // pads
+      if((brk||P==0)&&n%2==0)[r+19,r+22,r+26].forEach(m=>voice(ac,out,t,m,s*31,.014,{a:700,b:1500,q:.7,at:.7,det:[-9,9]}))})}}}}
  const chain=(ac,dest)=>{const g=ac.createGain(),lp=ac.createBiquadFilter(),c=ac.createDynamicsCompressor();lp.type='lowpass';lp.frequency.value=MUS.q?520:9500;lp.Q.value=.5;c.threshold.value=-14;c.ratio.value=4;g.connect(lp);lp.connect(c);c.connect(dest);return{g,lp,c}};
  let cur=null;
  MUS.start=ac=>{if(MUS.on||!ac)return;MUS.on=1;const K=MUS.over??MUS.trk,T=MUS.TR[K]||MUS.TR[0],C=chain(ac,ac.destination),now=ac.currentTime;cur={ac,T,...C,next:now+.12};MUS.lp=C.lp;MUS.ac=ac;if(MUS.was!=K){MUS.step=0;MUS.looped=0;MUS.was=K}C.g.gain.setValueAtTime(.0001,now);C.g.gain.linearRampToValueAtTime(T.vol,now+.4);const me=cur,go=()=>{if(me.next<ac.currentTime-.3)me.next=ac.currentTime+.1;while(me.next<ac.currentTime+1.2){T.play(ac,me.g,MUS.step,me.next);me.next+=T.bar;if(++MUS.step>=T.bars){MUS.step=0;MUS.looped=1}}};go();me.timer=setInterval(go,250)};
