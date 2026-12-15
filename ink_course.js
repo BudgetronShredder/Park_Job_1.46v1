@@ -136,6 +136,7 @@ const ARTS = () => ({ TREES, FIRS, OAKS: typeof OAKS != 'undefined' ? OAKS : nul
   BUSH: typeof BUSH != 'undefined' ? BUSH : null, PALMS: typeof PALMS != 'undefined' ? PALMS : null, TUFT });
 const INK_ART = { orig: {}, outl: {}, park: null, mode: '', parkNow: false };
 function inkFrame(h) {
+  inkWind();
   const A = ARTS(), want = !INKON ? 'v1' : inkPark(h) ? 'park' : 'outl';
   INK_ART.parkNow = want == 'park';  // hatched shadows only on the forest courses
   // remember the v1.41 art the first time each set appears (palms are painted on first use)
@@ -265,4 +266,20 @@ function inkBasket(g, V, h, shake, num) {
   E(5.25, 1.15, .16, '#f1eadb', INK);
   if (u > 7 && num) { g.fillStyle = INK; g.font = `700 ${u * .48}px Poppins,sans-serif`; g.textAlign = 'center'; g.fillText(num, x, y - 4.77 * u); }
   g.restore();
+}
+
+// ---------------------------------------------------------------- X-step throw (PLAN step 7), Ink style only
+// The g sheet's throw cells were rendered at these times of the 1.00 s X-step (blender/make_sheets.py):
+// 0 0.00, 1 0.15, 2 0.30, 3 0.45, 4 plant 0.60 (17: the same plant with a short reachback), 5 release 0.80,
+// 6 0.88, 7 1.00. The golfer slides up the pad as in blender/throw_anim.py KEYS (metres along the throw),
+// arriving on the lie at the release, so the disc still leaves from the usual spot.
+const XSTEP = [[0, -1.30], [.2, -.85], [.4, -.4], [.6, 0], [.75, .05], [.8, .1], [1, .35]];
+function inkXStep(t, idle, s, V) {
+  const T = idle ? 0 : Math.min(t, 1);
+  let m = XSTEP[XSTEP.length - 1][1];
+  for (let j = 1; j < XSTEP.length; j++) if (T <= XSTEP[j][0]) { const [t0, a] = XSTEP[j - 1], [t1, b] = XSTEP[j], u = (T - t0) / (t1 - t0); m = a + (b - a) * (u * u * (3 - 2 * u)); break; }
+  const ft = (m - .1) * 3.28, yaw = idle ? (s.xyaw = V.yaw) : (s.xyaw ??= V.yaw);  // feet; the heading follows the aim, then holds during the throw
+  const pull = s.pull ?? 1, inkSheet = lk(s.look) <= 2 && /sprites-ink/.test(SPR['g' + lk(s.look)] || '');
+  const i = idle ? null : t < .15 ? 0 : t < .3 ? 1 : t < .45 ? 2 : t < .6 ? 3 : t < .8 ? (pull < .5 && inkSheet ? 17 : 4) : t < .88 ? 5 : t < 1 ? 6 : 7;
+  return { i, dx: Math.sin(yaw) * ft, dz: Math.cos(yaw) * ft };
 }

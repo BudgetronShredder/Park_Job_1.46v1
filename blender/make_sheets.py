@@ -97,6 +97,13 @@ def stand():
         aim("upperarm_" + s, (0, side * 0.22, -1)); aim("lowerarm_" + s, (-0.15, side * 0.15, -1))
 
 
+def short_reach(_):
+    """The plant (0.60 s) with a shorter reachback: for short, accurate throws (g17). Elbow bent, disc at the back hip."""
+    T["p4_launch"]()
+    aim("upperarm_r", (-0.55, -0.7, -0.35)); aim("lowerarm_r", (0.05, -1, -0.05)); aim("hand_r", (0.05, -1, -0.05))
+    g["roll_hand"](90)
+
+
 def forehand(stage):
     """0-2 reach back, 3 pull, 4 release, 5 follow-through. Chest mostly toward the target."""
     turn("pelvis", UP, -55 - 10 * max(0, stage - 2))
@@ -122,6 +129,7 @@ for i, st in enumerate([0, 2, 4, 5]):
 for i in range(4):
     CELLS.append(("g", 12 + i, ("cheer", i), "front", False, False))
 CELLS.append(("g", 16, ("stand", 0), "face", False, False))
+CELLS.append(("g", 17, ("short", 0), "back", True, True))
 for i in range(6):
     CELLS.append(("s", i, ("putt", i), "side", i < 4, False))
 for i in range(4):
@@ -193,6 +201,22 @@ scene.camera = g["make_camera"]("back", small=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 
 sheets = {k: (np.zeros((ROWS[k] * GH, 6 * GW, 4), np.float32), np.zeros((ROWS[k] * GH, 6 * GW, 4), np.float32)) for k in ROWS}
+
+
+def load_sheet(path, shape):
+    """An existing sheet, so rendering a few cells keeps the rest (rows bottom-up, as Blender stores them)."""
+    im = bpy.data.images.load(path)
+    a = np.empty(shape[0] * shape[1] * 4, np.float32)
+    im.pixels.foreach_get(a)
+    bpy.data.images.remove(im)
+    return a.reshape(shape[0], shape[1], 4)
+
+
+if ONLY:
+    for k in ONLY:
+        col_p, msk_p = os.path.join(OUT_DIR, f"{k}{N}.webp"), os.path.join(OUT_DIR, f"{k}{N}m.png")
+        if os.path.exists(col_p) and os.path.exists(msk_p):
+            sheets[k] = (load_sheet(col_p, sheets[k][0].shape), load_sheet(msk_p, sheets[k][1].shape))
 T["key_all"](100, travel=False)
 anim_on = True
 for sheet, idx, (kind, arg), cam, show_disc, mirror in CELLS:
@@ -203,8 +227,8 @@ for sheet, idx, (kind, arg), cam, show_disc, mirror in CELLS:
             arm.animation_data_clear()
             anim_on = False
         reset_pose()
-        {"putt": putt, "walk": walk, "cheer": cheer, "stand": lambda _: stand(), "forehand": forehand}[kind](arg)
-        if kind in ("putt", "forehand"):
+        {"putt": putt, "walk": walk, "cheer": cheer, "stand": lambda _: stand(), "forehand": forehand, "short": short_reach}[kind](arg)
+        if kind in ("putt", "forehand", "short"):
             hang_left()
         if kind in ("cheer", "stand"):
             curl("r", (10, 12, 8), (3, 3, 3)); curl("l", (10, 12, 8), (3, 3, 3))  # open, relaxed hands

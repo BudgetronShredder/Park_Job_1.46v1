@@ -42,9 +42,17 @@ window.INK_ASSETS = {
 // slate; the bright yellow stays so the aim line reads on grass (chosen 14 Dec).
 const INK_PAL = { ink: '#4d3527', navy: '#46515d' }, V1_PAL = {};
 let INKON = false;  // read by scene.js and ink_course.js while drawing
+// Release time: 0.80 s for the X-step throw with Ink style on; putts keep the v1.41 0.62 s (chosen 14 Dec).
+// Set when a shot starts (game.js) and every course frame (ink_course.js), from the shot or aim on hand.
+function inkWind() {
+  if (typeof WIND === 'undefined') return;
+  const s = typeof shot !== 'undefined' && shot ? shot : null, putt = s ? !!s.putt : typeof aim !== 'undefined' && !!aim?.putt;
+  WIND = INKON && !putt ? 0.8 : 0.62;
+}
 function inkStyle(on) {
   document.body.classList.toggle('ink', !!on);
   INKON = !!on;
+  inkWind();
   if (typeof PAL === 'object') for (const k in INK_PAL) { V1_PAL[k] ??= PAL[k]; PAL[k] = on ? INK_PAL[k] : V1_PAL[k]; }
   if (typeof inkSprites === 'function') inkSprites(!!on);
 }
