@@ -221,3 +221,48 @@ function inkFore(g, V, h) {
   g.drawImage(FG.R, V.W - dw * .9 + sl, V.H - dh, dw, dh);
 }
 { const v1World = world; world = function (g, V, h, ex) { v1World(g, V, h, ex); inkFore(g, V, h); }; }
+
+// ---------------------------------------------------------------- basket (PLAN step 4): galvanised two-tier chain basket,
+// cream band and tray rim, brown ink. Same size and anchor as the v1.41 basket(), on every course (chosen 14 Dec).
+function inkBasket(g, V, h, shake, num) {
+  const a = V.p(h.bx, h.by || 0, h.len); if (!a) return;
+  const k = a[2] * (1 + 1.1 * smooth(50, 320, a[3])), x = a[0], y = a[1], u = k, ln = Math.max(1, u * .09), INK = INKC.ink;
+  dab(g, x + u * 1.1, y, u * 2.2, u * .4, 0, 'rgba(20,70,60,.5)');
+  g.save(); g.lineJoin = g.lineCap = 'round';
+  const E = (cy, rx, ry, fill, stroke = INK, lw = ln) => { g.beginPath(); g.ellipse(x, y - cy * u, rx * u, Math.max(.5, ry * u), 0, 0, 7); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.lineWidth = lw; g.strokeStyle = stroke; g.stroke(); } };
+  // pole
+  g.fillStyle = '#a9adb0'; g.fillRect(x - .1 * u, y - 5.3 * u, .2 * u, 5.3 * u); g.fillStyle = '#d6d9da'; g.fillRect(x - .07 * u, y - 5.3 * u, .05 * u, 5.3 * u);
+  g.lineWidth = ln; g.strokeStyle = INK; g.strokeRect(x - .1 * u, y - 5.3 * u, .2 * u, 5.3 * u);
+  // tray: wire cage from the rim (2.75) down to the floor (1.95)
+  E(1.95, .95, .17, '#9da2a6');
+  if (u > 3) { g.strokeStyle = '#7d8286'; g.lineWidth = Math.max(.6, u * .04); g.beginPath(); for (let i = -5; i <= 5; i++) { const s = i / 5; g.moveTo(x + s * 1.1 * u, y - 2.75 * u); g.lineTo(x + s * .95 * u, y - 1.95 * u); } g.stroke();
+    E(2.35, 1.03, .18, null, '#7d8286', Math.max(.6, u * .04)); }
+  g.strokeStyle = INK; g.lineWidth = ln; g.beginPath(); g.moveTo(x - 1.1 * u, y - 2.75 * u); g.lineTo(x - .95 * u, y - 1.95 * u); g.moveTo(x + 1.1 * u, y - 2.75 * u); g.lineTo(x + .95 * u, y - 1.95 * u); g.stroke();
+  E(2.75, 1.1, .2, 'rgba(120,124,128,.55)', INK);  // inside of the tray, seen over the rim
+  // chains: inner ring behind, outer ring in front; a made putt rattles them (bigger sway plus a quick jingle)
+  const chain = (n, x0, x1, top, bot, col, hi, back) => {
+    for (let i = -n; i <= n; i++) {
+      if (back != !!(i & 1)) continue;
+      const s = shake * (Math.sin(i * 2.1 + shake * 30) * .72 + Math.sin(i * 5.3 + shake * 90) * .22);
+      const P = [[x + i * x0 * u, y - top * u], [x + (i * (x0 + x1) * .55 + s) * u, y - (top + bot) * .5 * u + .3 * u], [x + (i * x1 + s * .4) * u, y - bot * u]];
+      g.setLineDash([Math.max(1.2, u * .14), Math.max(.8, u * .07)]);
+      for (const [c, w] of [[INK, Math.max(1.4, u * .09)], [col, Math.max(.8, u * .055)]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...P[0]); g.quadraticCurveTo(...P[1], ...P[2]); g.stroke(); }
+      if (u > 5) { g.setLineDash([]); g.strokeStyle = hi; g.lineWidth = Math.max(.5, u * .02); g.beginPath(); g.moveTo(P[0][0] - u * .02, P[0][1]); g.quadraticCurveTo(P[1][0] - u * .02, P[1][1], P[2][0] - u * .02, P[2][1]); g.stroke(); }
+    }
+    g.setLineDash([]);
+  };
+  chain(3, .14, .04, 4.55, 2.85, '#8f9498', '#c9cdd0', true);
+  chain(5, .2, .06, 4.68, 2.8, '#a6abaf', '#e2e5e6', true);
+  chain(3, .14, .04, 4.55, 2.85, '#8f9498', '#c9cdd0', false);
+  chain(5, .2, .06, 4.68, 2.8, '#a6abaf', '#e2e5e6', false);
+  // tray rim, front half
+  g.beginPath(); g.ellipse(x, y - 2.75 * u, 1.1 * u, Math.max(.5, .2 * u), 0, 0, Math.PI); g.lineWidth = Math.max(2, u * .2); g.strokeStyle = INK; g.stroke(); g.lineWidth = Math.max(1, u * .12); g.strokeStyle = '#e4dac3'; g.stroke();
+  // cream band on top
+  g.fillStyle = '#e4dac3'; g.fillRect(x - 1.15 * u, y - 5.25 * u, 2.3 * u, .6 * u);
+  g.fillStyle = 'rgba(77,53,39,.14)'; g.fillRect(x + .55 * u, y - 5.25 * u, .6 * u, .6 * u);
+  g.strokeStyle = INK; g.lineWidth = ln; g.beginPath(); g.moveTo(x - 1.15 * u, y - 5.25 * u); g.lineTo(x - 1.15 * u, y - 4.65 * u); g.moveTo(x + 1.15 * u, y - 5.25 * u); g.lineTo(x + 1.15 * u, y - 4.65 * u); g.stroke();
+  g.beginPath(); g.ellipse(x, y - 4.65 * u, 1.15 * u, Math.max(.5, .16 * u), 0, 0, Math.PI); g.stroke();
+  E(5.25, 1.15, .16, '#f1eadb', INK);
+  if (u > 7 && num) { g.fillStyle = INK; g.font = `700 ${u * .48}px Poppins,sans-serif`; g.textAlign = 'center'; g.fillText(num, x, y - 4.77 * u); }
+  g.restore();
+}
