@@ -135,11 +135,12 @@ const deepMap = (a, f) => Array.isArray(a) ? a.map(x => deepMap(x, f)) : a && a.
 // ---------------------------------------------------------------- v1.43: Blender-rendered trees (blender/make_foliage.py)
 // sprites-ink/foliage.webp: six 200x340 cells: pine A, pine B, maple A, maple B, tall fir, bush. Until it loads, or if it
 // fails, the hand-drawn trees above are used. Each cell gets the same three haze levels the drawn trees have.
-const FOL = { img: null, ok: false };
-(() => { const i = new Image(); i.onload = () => { FOL.ok = true; INK_ART.park = null; INK_ART.mode = '' }; i.src = 'sprites-ink/foliage.webp'; FOL.img = i })();
-function folCell(k, z) {
+const FOL = { img: null, ok: false, pic: null };
+(() => { const i = new Image(); i.onload = () => { FOL.ok = true; INK_ART.park = null; INK_ART.mode = '' }; i.src = 'sprites-ink/foliage.webp'; FOL.img = i;
+  const p = new Image(); p.onload = () => { FOL.pic = p; INK_ART.park = null; INK_ART.mode = '' }; p.src = 'sprites-ink/picnic.webp' })();  // blender/make_picnic.py
+function folCell(k, z, img = FOL.img) {
   const [c, g] = mk(200, 340), hz = [0, .28, .55][z];
-  g.drawImage(FOL.img, k * 200, 0, 200, 340, 0, 0, 200, 340);
+  g.drawImage(img, k * 200, 0, 200, 340, 0, 0, 200, 340);
   if (hz) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = css(INKC.mist, hz); g.fillRect(0, 0, 200, 340); }
   return c;
 }
@@ -149,13 +150,14 @@ function folPark() {
     TREES: [Z.map(z => folCell(z == 1 ? 1 : 0, z)), Z.map(z => folCell(z == 1 ? 3 : 2, z))],
     FIRS: Z.map(z => folCell(4, z)),
     TUFT: [inkFern(0), TUFT[1], inkFern(2)],
+    ...(FOL.pic ? { PICNIC: Z.map(z => folCell(0, z, FOL.pic)) } : {}),
     BUSH: INK_ART.orig.BUSH && [Z.map(z => folCell(5, z)), ...INK_ART.orig.BUSH.slice(1).map(a => deepMap(a, c => inkOutline(inkMute(c))))],
   };
 }
 
 // ---------------------------------------------------------------- per frame: pick the art for this hole
 const ARTS = () => ({ TREES, FIRS, OAKS: typeof OAKS != 'undefined' ? OAKS : null, INDS: typeof INDS != 'undefined' ? INDS : null,
-  BUSH: typeof BUSH != 'undefined' ? BUSH : null, PALMS: typeof PALMS != 'undefined' ? PALMS : null, TUFT });
+  BUSH: typeof BUSH != 'undefined' ? BUSH : null, PALMS: typeof PALMS != 'undefined' ? PALMS : null, PICNIC: typeof PICNIC != 'undefined' ? PICNIC : null, TUFT });
 const INK_ART = { orig: {}, outl: {}, park: null, mode: '', parkNow: false };
 function inkFrame(h) {
   inkWind();
