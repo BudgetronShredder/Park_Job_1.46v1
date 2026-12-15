@@ -95,3 +95,31 @@ body.ink .tl .tr.on b { color: var(--ink-brick); }
 
 /* The foreground foliage strip (assets/foreground_parallax.webp) is drawn in the course scene in step 3,
    not as a page overlay, which covered the tee pad and pull-to-throw area. */
+
+/* Home panel: cream paper over the picture, lightly see-through (PLAN step 9) */
+body.ink { --hm1: rgba(241, 234, 219, .8); --hm2: rgba(241, 234, 219, .86); }
+
+/* Home buttons: a drawn ink icon on each (assets/icon_*.webp) */
+body.ink .hgrid > button { position: relative; padding-left: 56px; padding-right: 14px; }
+body.ink .hgrid > button::before { content: ''; position: absolute; left: 8px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%;
+  background: var(--ink-cream) center 62% / 165% no-repeat; border: 2px solid var(--ink-brown); box-sizing: border-box; }
+body.ink .hgrid > button.bigb::before { width: 46px; height: 46px; margin-top: -23px; }
+body.ink #go::before { background-image: url('assets/icon_throw.webp'); }
+body.ink #car::before { background-image: url('assets/icon_trophy.webp'); }
+body.ink #lv::before { background-image: url('assets/icon_pin.webp'); }
+body.ink #evs::before { background-image: url('assets/icon_ribbon.webp'); }
+body.ink #rnk::before { background-image: url('assets/icon_star.webp'); }
+body.ink #plg::before { background-image: url('assets/icon_target.webp'); }
+body.ink #lkr::before { background-image: url('assets/icon_bag.webp'); }
+body.ink #how2::before { background-image: url('assets/icon_teesign.webp'); }
+
+/* Hole rules card (mando, drop zone): cream ink card */
+body.ink .mcard { background: var(--ink-cream); color: var(--ink-brown); border: 3px solid var(--ink-brown); box-shadow: 0 5px 0 var(--ink-brown), 0 10px 24px rgba(0, 0, 0, .3); }
+body.ink .mcard b, body.ink .mcard em { color: var(--ink-brick); }
+body.ink .mch { background: var(--ink-shade); color: var(--ink-brown); border: 2px solid var(--ink-rule); }
+body.ink .mcd, body.ink .mcw { color: var(--ink-soft); }
+body.ink .mcd b { color: var(--ink-brick); }
+body.ink .mcb button, body.ink .mcf button { border-color: var(--ink-brown); }
+body.ink .mcb .y, body.ink .mcf .mcx { background: var(--ink-ochre); color: var(--ink-brown); }
+body.ink .mcb .p, body.ink .mcf .mca { background: var(--ink-slate); color: #fff; }
+body.ink .mcf .mcu { background: var(--ink-sage); color: var(--ink-brown); }
