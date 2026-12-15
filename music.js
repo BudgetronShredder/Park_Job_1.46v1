@@ -126,7 +126,7 @@ const MUS={on:0,trk:0,step:0,TR:[]};
      RIFF=[[0,0,2],[3,0,1],[4,12,1],[6,0,1.5],[8,0,1],[10,3,1],[11,0,1],[12,7,1],[14,5,1.5]],
      HOOK=[[[0,77,2],[2,80,2],[4,84,1],[6,82,2],[8,80,3],[12,77,4]],[[0,75,2],[2,77,2],[4,80,2],[6,82,1],[8,84,4,85],[12,80,4]]],
      ARP=[0,7,12,15,19,15,12,7];
-    TK('Hyzer Flip',140,64,.48,({ac,out,n,t,s,at,P,k})=>{const r=PR[(n>>1)%4],brk=P==4,drop=P==2||P==3||P==5||P==6,last=k==7,stop=P==3&&last,cut=x=>stop&&x>=8;
+    TK('Hyzer Flip',140,64,.4,({ac,out,n,t,s,at,P,k})=>{const r=PR[(n>>1)%4],brk=P==4,drop=P==2||P==3||P==5||P==6,last=k==7,stop=P==3&&last,cut=x=>stop&&x>=8;
      // transitions
      if(k==0&&n>0&&!brk)impact(ac,out,t,drop?1:.6);
      if(k==0&&brk)fx(ac,out,t,s*16,.12,5000,200,1.2);
@@ -150,7 +150,38 @@ const MUS={on:0,trk:0,step:0,TR:[]};
      // arp in the build, break and drops
      if((P==1&&k>3)||brk||P==2||P==5)for(let x=0;x<16;x++)if(!cut(x))voice(ac,out,at(x),CH[r][0]+ARP[x%8]-(x>7?12:0),s*.9,brk?.05:.035,{type:'square',a:brk?1200+300*k:3000,b:500,q:4,pluck:1});
      // the hook
-     if(P==3||P==6)for(const[x,m,l,to]of HOOK[n&1])if(!cut(x))tone(ac,out,at(x),m,s*l*.95,.06,{duty:.25,vib:10,at:.01,to:to??null})})}}
+     if(P==3||P==6)for(const[x,m,l,to]of HOOK[n&1])if(!cut(x))tone(ac,out,at(x),m,s*l*.95,.06,{duty:.25,vib:10,at:.01,to:to??null})});
+    // 13 Turnover: electro breaks, 150 bpm, A minor. Broken kick, gliding 808 bass, robot chord stabs. Its transitions:
+    // gated stutter builds, a rewind, sub drops and reverse cymbals. Sections: intro, groove, drop A, drop B, break, drop A, drop B+hook, groove.
+    {const snare=(ac,o,t,v=.25)=>{noise(ac,o,t,.13,v,1800,.8);tone(ac,o,t,55,.07,v*.5,{type:'triangle'})},
+      subdrop=(ac,o,t,d)=>tone(ac,o,t,45,d,.35,{type:'sine',to:21}),
+      rewind=(ac,o,t,d)=>{fx(ac,o,t,d,.14,7000,150,1.5);tone(ac,o,t,88,d,.06,{type:'sawtooth',to:40})},
+      cym=(ac,o,t,d)=>fx(ac,o,t,d,.09,9000,9000,.5,1),
+      RT=[33,33,36,31],KICK=[0,6,10],BL=[[0,0,3],[3,0,1],[6,12,2,0],[10,0,2],[13,3,1],[14,5,2,7]],
+      STAB=[[[0,57,60,64],[3,57,60,64],[8,55,60,64],[11,57,60,64]],[[0,53,57,60],[3,53,57,60],[6,55,59,62],[12,57,60,64]]],
+      HK=[[0,81,3],[4,79,1],[6,76,2],[8,79,2],[10,81,4,83],[14,76,2]];
+     TK('Turnover',150,64,.42,({ac,out,n,t,s,at,P,k})=>{const r=RT[(n>>1)%4],brk=P==4,drop=P==2||P==3||P==5||P==6,last=k==7,gate=last&&(P==0||brk),rw=last&&(P==3||P==7);
+      // transitions
+      if(k==0&&n>0&&(drop||P==1))subdrop(ac,out,t,s*8);
+      if(k==0&&drop)impact(ac,out,t,.8);
+      if(brk&&k%2==1)cym(ac,out,at(8),s*8);
+      if(rw)rewind(ac,out,at(8),s*8);
+      if(gate)for(let x=0;x<16;x+=.5)voice(ac,out,at(x),r+(x>=8?12:0),s*.4,.04+.008*x,{type:'square',a:500+250*x,b:300,q:8,pluck:1});
+      if(drop&&k==3)for(let x=8;x<16;x+=.5)snare(ac,out,at(x),.05+.015*(x-8));
+      // drums: broken electro pattern, half time in the break
+      const play=x=>!(rw&&x>=8)&&!gate;
+      if(!brk&&(P>0||k>3))for(const x of KICK)if(play(x))boom(ac,out,at(x),1.05,44,.3);if(n%2&&!brk&&P>0&&play(13))boom(ac,out,at(13),.8,44,.2);
+      if(P>0&&!brk)for(const x of[4,12])if(play(x))snare(ac,out,at(x));
+      if(brk&&k<6){boom(ac,out,at(0),.8,44,.3);snare(ac,out,at(8),.18)}
+      for(let x=0;x<16;x+=2)if(play(x))hat(ac,out,at(x),x%4?.06:.03);if(drop)for(const x of[3,7,11,15])if(play(x))hat(ac,out,at(x),.035);
+      if(P==0&&!gate)for(const x of[4,12])noise(ac,out,at(x),.03,.10,3000,6);
+      // 808 bass: gliding sine with a growl on top in the drops
+      if(!(brk&&k<6)&&P>0)for(const[x,o,l,from]of BL){if(!play(x))continue;tone(ac,out,at(x),r+o-12,s*l*.95,.30,{type:'sine',from:from!=null?r+from-12:null});if(drop)voice(ac,out,at(x),r+o,s*l*.9,.06,{type:'sawtooth',a:1800,b:250,q:10,sw:s*l})}
+      // robot chord stabs
+      if((drop||P==7)&&!rw)for(const[x,...c]of STAB[n&1])c.forEach(m=>voice(ac,out,at(x),m,s*1.2,.035,{ft:'bandpass',type:'square',a:900+600*(x%4),b:2400,q:7,pluck:1}));
+      // pads in the break, hook in drop B
+      if(brk&&n%2==0)[57,60,64,67].forEach(m=>voice(ac,out,t,m,s*31,.016,{a:600,b:1600,q:.7,at:.8,det:[-10,10]}));
+      if(P==6||(P==3&&n%2))for(const[x,m,l,to]of HK)if(play(x))tone(ac,out,at(x),m,s*l*.9,.055,{duty:.125,vib:8,to:to??null})})}}}
  const chain=(ac,dest)=>{const g=ac.createGain(),lp=ac.createBiquadFilter(),c=ac.createDynamicsCompressor();lp.type='lowpass';lp.frequency.value=MUS.q?520:9500;lp.Q.value=.5;c.threshold.value=-14;c.ratio.value=4;g.connect(lp);lp.connect(c);c.connect(dest);return{g,lp,c}};
  let cur=null;
  MUS.start=ac=>{if(MUS.on||!ac)return;MUS.on=1;const K=MUS.over??MUS.trk,T=MUS.TR[K]||MUS.TR[0],C=chain(ac,ac.destination),now=ac.currentTime;cur={ac,T,...C,next:now+.12};MUS.lp=C.lp;MUS.ac=ac;if(MUS.was!=K){MUS.step=0;MUS.looped=0;MUS.was=K}C.g.gain.setValueAtTime(.0001,now);C.g.gain.linearRampToValueAtTime(T.vol,now+.4);const me=cur,go=()=>{if(me.next<ac.currentTime-.3)me.next=ac.currentTime+.1;while(me.next<ac.currentTime+1.2){T.play(ac,me.g,MUS.step,me.next);me.next+=T.bar;if(++MUS.step>=T.bars){MUS.step=0;MUS.looped=1}}};go();me.timer=setInterval(go,250)};
