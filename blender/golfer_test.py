@@ -34,6 +34,11 @@ LOOKS = {
                       "shoe": "#2f6fe0", "sole": "#f1efe8", "disc": "#ff3040", "eye": "#2a2420",
                       "tee": "#26232a", "beard": "#5a3a24"},
                  sleeves="long", legs="pants", glasses=True, text=None, plaid=True, open_front=True, beard=True),
+    # Ace: use the female base model (Superhero_Female_FullBody.gltf)
+    "ace": dict(col={"skin": "#b9805a", "polo": "#e0307a", "shorts": "#2a2f62", "cap": "#2ec4b6",
+                     "shoe": "#f1efe8", "sole": "#f1efe8", "disc": "#ff3040", "eye": "#2a2420",
+                     "hair": "#9a4626"},
+                sleeves="long", legs="pants", glasses=False, text=None, head="visor", hair="ponytail"),
 }
 LOOK = LOOKS[os.environ.get("PARK_LOOK", "reference")]
 COL = LOOK["col"]
@@ -46,7 +51,7 @@ bpy.ops.import_scene.gltf(filepath=MODEL)
 scene = bpy.context.scene
 
 arm = next(o for o in scene.objects if o.type == "ARMATURE")
-body = next(o for o in scene.objects if o.type == "MESH" and o.name.startswith("SuperHero"))
+body = next(o for o in scene.objects if o.type == "MESH" and o.name.lower().startswith("superhero"))
 for o in list(scene.objects):
     if o.type == "MESH" and not o.material_slots:
         bpy.data.objects.remove(o)  # helper sphere shipped in the file
@@ -235,9 +240,10 @@ hhi = Vector((max(p.x for p in head_vs), max(p.y for p in head_vs), max(p.z for 
 hc = (hlo + hhi) / 2
 hw, hd = (hhi.x - hlo.x) / 2, (hhi.y - hlo.y) / 2
 
+VISOR = LOOK.get("head") == "visor"
 bm = bmesh.new()
 bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1.0)
-bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.05], context="VERTS")
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.05 or (VISOR and v.co.z > 0.32)], context="VERTS")  # visor: band only
 bmesh.ops.scale(bm, vec=(hw * 1.12, hd * 1.12, (hhi.z - hc.z) * 0.95), verts=bm.verts)
 brim = bmesh.new()
 bmesh.ops.create_circle(brim, cap_ends=True, segments=24, radius=1.0)
@@ -263,6 +269,31 @@ for nm, me, th in (("cap", cap_mesh, 0.01), ("brim", brim_mesh, 0.012)):
     o.parent_type = "BONE"
     o.parent_bone = "Head"
     o.matrix_parent_inverse = (arm.matrix_world @ Matrix.Translation(bones["Head"].tail_local) @ bones["Head"].matrix_local.to_3x3().to_4x4()).inverted()
+
+if LOOK.get("hair"):  # hair over the top and back of the head, and a ponytail
+    hb = bmesh.new()
+    bmesh.ops.create_uvsphere(hb, u_segments=32, v_segments=16, radius=1.0)
+    bmesh.ops.delete(hb, geom=[v for v in hb.verts if v.co.z < -0.1 and not (v.co.y > 0.15 and v.co.z > -0.8)], context="VERTS")
+    bmesh.ops.scale(hb, vec=(hw * 1.12, hd * 1.12, (hhi.z - hc.z) * 1.05), verts=hb.verts)
+    pt = bmesh.new()
+    bmesh.ops.create_uvsphere(pt, u_segments=16, v_segments=10, radius=1.0)
+    bmesh.ops.scale(pt, vec=(0.055, 0.06, 0.16), verts=pt.verts)
+    for nm, me_bm, loc, rot in (("hair", hb, (hc.x, hc.y + 0.005, hc.z + 0.01), (0, 0, 0)),
+                                ("ponytail", pt, (hc.x, hhi.y + 0.045, hc.z - 0.08), (math.radians(-25), 0, 0))):
+        me = bpy.data.meshes.new(nm)
+        me_bm.to_mesh(me)
+        me_bm.free()
+        o = bpy.data.objects.new(nm, me)
+        scene.collection.objects.link(o)
+        o.location, o.rotation_euler = loc, rot
+        MAT["hair"] = MAT.get("hair") or toon("hair", COL["hair"])
+        o.data.materials.append(MAT["hair"])
+        for poly in o.data.polygons:
+            poly.use_smooth = True
+        o.parent = arm
+        o.parent_type = "BONE"
+        o.parent_bone = "Head"
+        o.matrix_parent_inverse = (arm.matrix_world @ Matrix.Translation(bones["Head"].tail_local) @ bones["Head"].matrix_local.to_3x3().to_4x4()).inverted()
 
 # ---------------------------------------------------------------- small details: no ink outline (they would blot at game size)
 NOINK = bpy.data.collections.new("noink")
