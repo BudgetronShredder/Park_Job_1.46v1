@@ -7,7 +7,7 @@
 const CARUL=['','Tug and the MVP putters','Zoomies and the MVP midranges','the MVP fairways and drivers up to speed 11','Big Dawg and the fastest MVP drivers'];
 // the course ladder (v1.43): each course opens at a Career tier. A course anyone on this device has already played stays open.
 // Daily challenges, events, duels and challenge links play any course.
-const CTIER={meadows:0,wml:0,steel:0,barfield:0,west:1,cse:1,isle:1,abk:1,east:2,pier:2,brw:2,long:2,whb:3,dex:3,fox:3,moon:3,tmb:4,champ:4,hhh:4,farm:4},
+const CTIER={meadows:0,wml:0,steel:0,barfield:0,west:1,cse:1,isle:1,abk:1,east:2,pier:2,brw:2,long:2,whb:3,dex:3,fox:3,moon:3,tmb:4,champ:4,hhh:4,farm:4,bch1:0,bch2:2,bch3:4},
  carT=()=>(S.car?.tier||0)+(S.car?.done?1:0),crsTier=i=>CTIER[COURSES[i]?.id]??0,
  crsPlayed=i=>S.pl.some(q=>Object.keys(q.st||{}).some(k=>{const m=/^best(\d*)(t\d)?$/.exec(k);return m&&+(m[1]||0)==i})),
  crsOpen=i=>crsTier(i)<=carT()||crsPlayed(i),

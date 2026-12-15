@@ -5,7 +5,7 @@
 // look and only get ink outlines on their trees.
 // Hooks: scene.js calls inkFrame(), inkBand(), hatch(); this file wraps world() for the corner ferns.
 const INKC = { ink: '#4d3527', sage: '#92a37f', tan: '#9e7759', mist: [200, 208, 196] };
-const inkPark = h => !h.moon && !h.ind && !h.sea && !h.farm;
+const inkPark = h => !h.moon && !h.ind && !h.sea && !h.farm && !h.beach;
 
 // ---------------------------------------------------------------- sky: pale daylight, two misty fir ridges
 let INK_PANO = null, V1_PANO = null;

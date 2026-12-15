@@ -4,7 +4,7 @@
 const SANDP=.82; // power you keep when throwing out of sand
 const inSand=(h,x,z)=>!!h.sand&&h.sand.some(p=>((x-mid(h,p[1])-p[0])/p[2])**2+((z-p[1])/p[3])**2<1);
 // runs before the hole's own trees: lakes and sand
-function dressGround(h,seed){h.sand=[];h.cas=[];if(h.range||h.isl||h.real||h.sea)return;const r=n=>hash(seed*3.77+n*5.91+h.len*.013),L=h.len,tee0=h===HOLES[0],tz=TEES.map(t=>teeZ(h,t.f)),
+function dressGround(h,seed){h.sand=[];h.cas=[];if(h.range||h.isl||h.real||h.sea||h.beach)return;const r=n=>hash(seed*3.77+n*5.91+h.len*.013),L=h.len,tee0=h===HOLES[0],tz=TEES.map(t=>teeZ(h,t.f)),
  // straight legs a good shot needs kept dry: tee to bank panel to basket
  leg=h.at?[[0,0],h.at,[h.bo||0,L]]:null,nearLeg=(x,z,d)=>leg&&leg.slice(1).some((b,i)=>{const a=leg[i],dx=b[0]-a[0],dz=b[1]-a[1],u=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);return Math.hypot(a[0]+dx*u-x,a[1]+dz*u-z)<d}),
  free=(x,z,rx,rz)=>{const X=mid(h,z)+x;return tz.every(t=>Math.hypot(X-mid(h,t),z-t)>Math.max(rx,rz)+26)&&!nearLeg(X,z,Math.max(rx,rz)+9)&&!h.pond.some(p=>Math.abs(p[0]-x)<p[2]+rx+6&&Math.abs(p[1]-z)<p[3]+rz+6)&&!(h.lz||[]).some(o=>Math.hypot((X-o[0])/(o[2]+rx),(z-o[1])/(o[3]+rz))<1)&&!(h.obz||[]).some(o=>X>o[0]-rx&&X<o[1]+rx&&z>o[2]-rz&&z<o[3]+rz)&&!(h.walls||[]).some(o=>Math.hypot(o.x-X,o.z-z)<o.w+rx)&&!h.sand.some(p=>Math.hypot(p[0]-x,p[1]-z)<p[2]+rx+8)},
@@ -17,7 +17,7 @@ function dressGround(h,seed){h.sand=[];h.cas=[];if(h.range||h.isl||h.real||h.sea
  // puddles: small, in the fairway, on some holes
  if(!h.ind&&!tee0&&L>210&&r(200)<.42){const keep=h.sand.slice();add(210,n=>[(r(n)-.5)*h.w*1.3,90+(L-150)*r(n+1),7+4*r(n+2),6+4*r(n+.5)]);h.cas=h.sand.filter(q=>!keep.includes(q));h.sand=keep}}
 // runs with the hole's trees: extra trees and bushes
-function dressTrees(h,seed){if(h.range||h.isl||h.sea)return;const r=n=>hash(seed*6.13+n*2.71+h.len*.017),L=h.len,tee0=h===HOLES[0],bx=mid(h,L)+(h.bo||0),tz=TEES.map(t=>teeZ(h,t.f)),
+function dressTrees(h,seed){if(h.range||h.isl||h.sea||h.beach)return;const r=n=>hash(seed*6.13+n*2.71+h.len*.017),L=h.len,tee0=h===HOLES[0],bx=mid(h,L)+(h.bo||0),tz=TEES.map(t=>teeZ(h,t.f)),
  ok=(x,z,m,b)=>tz.every(t=>Math.hypot(x-mid(h,t),z-t)>(b?17:48))&&Math.hypot(x-bx,z-L)>m&&!(tee0&&Math.hypot(x-bx,z-L)<75)&&!h.pond.some(p=>((x-mid(h,p[1])-p[0])/(p[2]+4))**2+((z-p[1])/(p[3]+4))**2<1)&&!inSand(h,x,z)&&!inCas(h,x,z)&&!(h.lz||[]).some(o=>((x-o[0])/(o[2]+6))**2+((z-o[1])/(o[3]+8))**2<1)&&!(h.obz||[]).some(o=>x>o[0]-4&&x<o[1]+4&&z>o[2]-4&&z<o[3]+4)&&!(h.walls||[]).some(o=>{const c=Math.cos(o.a),s=Math.sin(o.a),X=x-o.x,Z=z-o.z;return o.k=='silo'||o.k=='rock'||o.k=='hay'?Math.hypot(X,Z)<o.w+6:Math.abs(X*c+Z*s)<o.w+6&&Math.abs(Z*c-X*s)<o.d+6})&&!h.trees.some(t=>Math.hypot(t.x-x,t.z-z)<(b||t.b?5:12))&&(b||!feature(h,x,z)),
  put=(x,z,s,k,m)=>{if(ok(x,z,m))h.trees.push({x,z,s,k,hz:1})},bush=(x,z,s)=>{if(ok(x,z,13,1))h.trees.push({x,z,s,k:1,b:1})},kind=q=>q<.45?0:1;
  if(h.ind!=1){ // trees: one near the middle, the rest working both sides of the fairway, two guarding the green
@@ -55,6 +55,6 @@ const PICNIC=[];function paintPicnic(){if(PICNIC.length)return;for(let z=0;z<3;z
  g.lineWidth=6;g.strokeStyle=ink;g.fillStyle=C(0xc98a3c);g.beginPath();g.roundRect(86,286,28,20,5);g.fill();g.stroke();g.beginPath();g.arc(100,288,11,Math.PI,0);g.stroke();g.fillStyle=C(0xe9b765);g.beginPath();g.ellipse(106,282,4,11,.5,0,7);g.fill();g.lineWidth=3;g.stroke();
  PICNIC[z]=c}}
 // one picnic per hole: the fairway bush nearest the middle of the fairway, away from tee and basket
-function picnicPlace(h){if(h.sea||h.range||h.moon||h.isl||h.yd||!h.trees)return;const L=h.len,B=h.trees.slice(0,h.nHit).filter(t=>t.b&&t.z>L*.22&&t.z<L*.85);if(!B.length)return;
+function picnicPlace(h){if(h.sea||h.beach||h.range||h.moon||h.isl||h.yd||!h.trees)return;const L=h.len,B=h.trees.slice(0,h.nHit).filter(t=>t.b&&t.z>L*.22&&t.z<L*.85);if(!B.length)return;
  const t=B.map(t=>[Math.abs(t.x-mid(h,t.z))-h.w,t]).sort((a,b)=>a[0]-b[0])[0];if(t[0]>30)return;t[1].pic=1;t[1].s=1;h.pic=t[1]}
-const treeArt=(h,t)=>t.fm?(paintFarmer(),t.dir<0?FARMERL:FARMER):t.pic?(paintPicnic(),PICNIC):h.sea&&!t.b?(paintPalms(),PALMS):t.b?BUSH[h.ind==1?1:h.moon?2:0]:t.f?FIRS:h.moon?OAKS:(h.ind==1?INDS:TREES)[t.k],treeFt=t=>t.fm?26:t.pic?24:t.b?17*t.s:t.f?112:(t.k?32:36)*t.s;
+const treeArt=(h,t)=>t.fm?(paintFarmer(),t.dir<0?FARMERL:FARMER):t.pic?(paintPicnic(),PICNIC):(h.sea||h.beach)&&!t.b?(paintPalms(),PALMS):t.b?BUSH[h.ind==1?1:h.moon?2:0]:t.f?FIRS:h.moon?OAKS:(h.ind==1?INDS:TREES)[t.k],treeFt=t=>t.fm?26:t.pic?24:t.b?17*t.s:t.f?112:(t.k?32:36)*t.s;

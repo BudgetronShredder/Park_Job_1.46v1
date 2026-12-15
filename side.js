@@ -10,6 +10,7 @@ const along=(s,p)=>{const dx=s.h.bx-s.lie.x,dz=s.h.len-s.lie.z,D=Math.hypot(dx,d
 const PTH=h=>{const G=['#58b048','#93d257','#50a644','#88c850'],gray=['#8a8494','#a8a0ae','#827c8c','#9e96a6'],moon=['#9a9aa6','#b4b4be','#90909c','#aaaab4'];
  if(h.moon)return{art:h.moon==2?(i,z)=>OAKS[z]:null,sc:.62,mix:.5,far:['#9a9aa6','#74747f'],mid:'#6c6c78',near:'#5c5c68',gr:moon,tuft:0,crater:1};
  if(h.ind)return{art:(i,z)=>INDS[i][z],sc:1.05,far:['#e0b48c','#6a6078'],mid:'#5a5468',near:'#4c4656',gr:gray,tuft:0};
+ if(h.beach)return{art:(i,z)=>(paintPalms(),PALMS[z]),sc:1,far:['#bff3ff','#1fa6c4'],mid:'#2fb7d0',near:'#1fa6c4',gr:['#f2dca0','#e8cc88','#f6e2b0','#ead09a'],tuft:0,water:1};
  if(h.sea)return{art:(i,z)=>(paintPalms(),PALMS[z]),sc:1,far:['#bff3ff','#1fa6c4'],mid:'#2fb7d0',near:'#1fa6c4',gr:G,tuft:0,water:1};
  if(h.fir)return{art:(i,z)=>i?TREES[1][z]:FIRS[z],sc:1,big:2.5,mix:.75,far:['#c89a60','#2f6a44'],mid:'#2a6640',near:'#1f5a3c',gr:G,tuft:1};
  return{art:(i,z)=>TREES[i][z],sc:1,far:['#d9a860','#4a9a50'],mid:'#3c8a50',near:'#2a7a4c',gr:G,tuft:1,water:!!h.isl}};

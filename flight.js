@@ -116,7 +116,7 @@ function fly(h,lie,th){const TR=th.putt?nearT(h,lie):h.trees,nT=th.putt?TR.lengt
    if(ob=='pond'||ob=='river')break;if(inSand(h,x,z)){vx*=.9;vz*=.9}if(Math.abs(ln)>1.12||n<7){roll=0;ro=ln>0?.3:-.3;vx*=.4;vz*=.4}
   }else{const sx=(elev(h,x+2,z)-elev(h,x-2,z))/4,sz=(elev(h,x,z+2)-elev(h,x,z-2))/4;vx-=sx*70*dt;vz-=sz*70*dt;const v=Math.hypot(vx,vz),n=Math.max(0,v-(inSand(h,x,z)?120:30)/(th.putt?1:Q.slide)*dt);if(n<.4)break;vx*=n/v;vz*=n/v;x+=vx*dt;z+=vz*dt;y=elev(h,x,z)+.12;ro*=.95}
   if(h.yd&&y-elev(h,x,z)<FENCE&&inYard(h,x,z)!=inYard(h,px,pz)){vx*=-.25;vz*=-.25;vy=Math.min(vy,0);x=px;z=pz;ro*=.5;if(!air&&!roll)break;if(bk.length<4)bk.push([path.length,'fence'])}
-  if(h.walls){const W=wallHit(h,px,py,pz,x,y,z,vx,vy,vz);if(W&&th.q)break;if(W){vx=W.vx;vy=W.vy;vz=W.vz;x=px;y=W.top?Math.max(py,elev(h,px,pz)+.12):py;z=pz;ro*=.6;if(!W.top&&(!bk.length||path.length-bk[bk.length-1][0]>5))bk.push([path.length,W.o.k])}}
+  if(h.walls){WALLT=(th.t0||0)+i*dt;const W=wallHit(h,px,py,pz,x,y,z,vx,vy,vz);if(W&&th.q)break;if(W){vx=W.vx;vy=W.vy;vz=W.vz;x=px;y=W.top?Math.max(py,elev(h,px,pz)+.12):py;z=pz;ro*=.6;if(!W.top&&(!bk.length||path.length-bk[bk.length-1][0]>5))bk.push([path.length,W.o.k])}}
   // basket
   const bx=h.bx,bz=h.len,ex=x-px,ez=z-pz,u=clamp(((bx-px)*ex+(bz-pz)*ez)/(ex*ex+ez*ez+1e-9),0,1),qd=Math.hypot(px+ex*u-bx,pz+ez*u-bz),qy=py+(y-py)*u-h.by,v=Math.hypot(vx,vy,vz);
   if(qd<1.35&&qy>2.5&&qy<5.1&&v<72&&!h.range){res='in';path.push([bx+(px-bx)*.3,qy+h.by,bz+(pz-bz)*.3,ro]);for(let k=1;k<=16;k++)path.push([bx+.25,h.by+qy+(2.35-qy)*(k/16)**2,bz-.35,.25*k/16]);x=bx;z=bz;break}
