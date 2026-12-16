@@ -39,7 +39,7 @@ const frCode=u=>{let a=2166136261;for(const c of u)a=Math.imul(a^c.charCodeAt(),
 const myU=u=>S.pl.some(q=>q.uid==u),friends=()=>Object.keys(LG.d).filter(u=>!myU(u)&&LG.d[u].p.n).sort((a,b)=>((S.fr||[]).includes(b)-(S.fr||[]).includes(a))||LG.d[b].p.t-LG.d[a].p.t).slice(0,40);
 // share a player's name and face so friends can find them
 const pubMe=q=>{if(!FB||!S.named)return;const u=uidOf(q),p=profOf(q),k=p.n+JSON.stringify(p.l);if(q.pk===k)return;LG.merge(u,p,{});fbPut(`players/${u}/p`,JSON.stringify(p)).then(()=>{q.pk=k;save()}).catch(()=>{})};
-const faceEl=look=>{const f=document.createElement('span');f.className='f';if(!isA(look))f.style.cssText=face(look).replace(/576px/,'430px').replace(/-402px -222px/,'-300px -166px');faceIn(f,look);return f};
+const faceEl=look=>{const f=document.createElement('span');f.className='f';f.style.cssText=face(look).replace(/576px/,'430px').replace(/-402px -222px/,'-300px -166px');return f};
 const chip=(n,sub,look,on,fn)=>{const b=document.createElement('button');b.className='fc';b.setAttribute('aria-pressed',!!on);b.append(faceEl(look));const s=document.createElement('span'),t=document.createElement('b'),m=document.createElement('small');t.textContent=n;m.textContent=sub;s.append(t,m);b.append(s);b.onclick=fn;return b};
 let CD={f:[],c:null};
 function buildCard(err=''){who(()=>{const me=()=>S.pl.filter(q=>q.on);if(!me().length)S.pl[0].on=1;CD.f=LIVEON?CD.f.filter(u=>LG.d[u]):[];CD.c=CD.c??S.course??8;const my=me()[0];inbox();save();
