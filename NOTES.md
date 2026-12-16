@@ -8,7 +8,10 @@ Read this first each session instead of the long README.
 - Test copy: build in `test.html`, never `index.html`, until SHIP IT.
 
 ## Only in test (test.html)
-- Nothing. All items below shipped in 1.45; test.html = index.html.
+- avatar.js (shared, NOT test-only, not pushed), 16 Dec 2026 BUG fix: `lk()` now draws any old custom look (from a save link/code, resumed round, clip, online player) as its closest Blender preset (`presetOf`). Before, the old chibi sheet finished drawing in the background and replaced the ink golfer mid-round (putting, celebration dance). NOTYET on 16 Dec 2026.
+
+- DEV ONLY F1 dev chat (16 Dec 2026): devchat.js (loaded by test.html only, runs only on localhost) + devserve.py (run `python devserve.py`, serves http://localhost:8642/test.html, no-cache). F1 = canvas screenshot + note box; Enter sends, Esc closes, game input blocked while open. Saves .devnotes/<time>.png + .json (gitignored). Process with DEVNOTES (/devnotes): fix, mark processed, one commit per note. Limit: screenshot is the canvas only, not HTML panels. Committed 1cc289f.
+- DEVNOTE commit 34a365c: old cartoon faces on boards, home list, profile card, scorecard now use the ink preset. Needs the avatar.js lk() change above.
 
 ## Shipped in 1.45
 - Home screen bottom row (Stats/Clips/Help/Settings): padding 6px 4px, font 14px so "Settings" fits at phone width. NOTYET on 15 Dec 2026.
