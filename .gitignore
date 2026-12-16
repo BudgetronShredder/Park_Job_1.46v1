@@ -7,3 +7,7 @@ sprites-ink/*_preview.png
 upload-moved-to-netlify.cmd
 .claude/
 test.html
+
+# DEV ONLY: F1 notes to Claude (devchat.js, devserve.py)
+.devnotes/
+__pycache__/
