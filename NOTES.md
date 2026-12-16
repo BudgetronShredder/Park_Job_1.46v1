@@ -3,14 +3,26 @@
 Read this first each session instead of the long README.
 
 ## Status (15 Dec 2026)
-- Live: v1.44 (new soundtrack, 12 tracks). Shipped from `../github-site/` to GitHub Pages.
+- Live: v1.45 (shipped 15 Dec 2026, site commit bd625cb; park-job commit 80fa582). Shipped from `../github-site/` to GitHub Pages.
 - Old Netlify site runs v1.41; `upload-moved-to-netlify.cmd` uploads the "Park Job has moved" zip there.
 - Test copy: build in `test.html`, never `index.html`, until SHIP IT.
 
 ## Only in test (test.html)
+- Nothing. All items below shipped in 1.45; test.html = index.html.
+
+## Shipped in 1.45
 - Home screen bottom row (Stats/Clips/Help/Settings): padding 6px 4px, font 14px so "Settings" fits at phone width. NOTYET on 15 Dec 2026.
+- Weekend Tour leaderboard (#tbd): scroll box 345px tall (header + 10 rows), header stays on top while scrolling.
+- Rankings list (#rk): scroll box 450px tall (about 6 rows) on all six tabs, so tabs + list + Home fit on a phone screen.
+- How to play links (#pan.gd .lk): no bubble box (ink theme put a border + shadow on every button), plain black, full opacity. All 534 links.
+- How to play pictures (shared files guide.js + guide/*.webp, NOT test-only): home.webp retaken in ink look (v1.44 home), dots moved, items 5/6 swapped to match layout, item 11 now "Stats, Clips, Help, Settings". tee.webp retaken (Career Rec round, hole 1): dots moved, 12th dot for Caddie lines, text adds Pause, tomahawk, tee stripe. drive.webp retaken (scripted 85% pull); dots and text unchanged, still match. bag.webp retaken (in-round bag, Park Job discs; old one showed Innova discs); no dots, text still matches. card.webp retaken (ink scorecard, Hoss Meadows, example scores 3/2/4/5 with 1 penalty); legend text now matches the card (two circles = eagle, two boxes = double bogey). Then 7 menu pictures retaken (setup, career, build, league, design, plastic, duel); no dots, text still matches; design caption now 'The disc designer' (no brand switch). 12 of 20 done; 8 hard ones still old (after, caddie, picnic, hunt, yard, relief, farm, party).
+- In-round bag (test.html CSS): flight chart moved under the disc icon so name + description get the full width; names no longer cut off, Close fits on screen.
+- Caddie card (test.html CSS): centered on screen (was pinned bottom-left by .mcard.ccd). Timing: keep as is, once per hole on the tee shot (decided 15 Dec 2026).
+- How to play search box #gq: cream background, black text, ink border (was dark purple #2a1f4a). Capture: Edge headless loading .claude/frame.html#<name> (gitignored; iframe 375 wide scaled 1.56, taps scripted per picture).
+- banner.js (shared, NOT test-only): scorecard BANNER list now includes Dexter Park, Horning's Highland, Timber Park, Alton Baker, so their scorecards get their own banners. Not pushed.
 
 ## Waiting on you
+- Token-budget keyword: answer the 5 questions (name BUDGET/FUEL, which reset to plan around, where the queue lives, when to bring it up, what each idea shows). Facts: Pro plan, no monthly refresh; a 5-hour limit and a weekly limit (resets Mondays ~22:00 UTC). On 15 Dec: 5-hour 66%, weekly 65%.
 - Firebase rules: 1.43 says the Putting League score limit must allow up to 99. The rules are not in the repo, so only the console can confirm it.
 
 ## File map (rough, from file names and the README)
