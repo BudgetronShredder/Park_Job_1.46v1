@@ -1,0 +1,42 @@
+PARK JOB PLAYTEST LIST (v1.43 + v1.44)
+Tick each one on your phone. Anything wrong: type BUG and what happened.
+
+CAREER AND UNLOCKS
+[ ] New career starts at Rec with 4 courses open
+[ ] Moving up a tier opens 4 more courses and the next discs
+[ ] Tier-up message shows
+
+PLAY MODES
+[ ] Weekend Tour shows on Saturday/Sunday with three courses and a computer field
+[ ] Daily Shape gives three training stages and saves the result
+[ ] Training tab: backhand, forehand, roller and tomahawk each throw the right shape
+[ ] Tomahawk throw works in a normal round
+[ ] Beach obstacle courses (all three) load and finish
+[ ] Duel link from a solo round still opens for a friend
+
+PUTTING LEAGUE
+[ ] Raised and sunken baskets, slopes and ponds show
+[ ] Tricky baskets add +1
+[ ] A very high score (in the 90s) saves to the leaderboard   <- also needs the Firebase 99 rule
+
+DISCS AND GOLFERS
+[ ] Only Park Job and MVP discs in the bag editor
+[ ] An old bag with a retired brand got the closest flyer, no blank slots
+[ ] Golfer presets Oregon, Sk8r and Ace all show and throw
+
+COURSES AND LOOK
+[ ] Pick a course: postcard tiles, course page, pinned Play works
+[ ] Postcards collect in the Locker
+[ ] Banners show on Dexter, Horning's, Timber and Alton Baker
+[ ] Horning's hole 8: pond long of the basket
+[ ] Chains sway on a near miss
+[ ] Resume a saved round with no wind (was a crash in 1.42)
+
+MUSIC (1.44)
+[ ] Track list shows 12 tracks
+[ ] Hyzer Flip, Turnover and Skip Shot play without clipping
+[ ] Someone who had G-Funk saved now gets Drum & Bass; Zef Tee Box now gets Hyzer Flip
+
+PHONE
+[ ] Home screen loads in a few seconds on mobile data
+[ ] No buttons cut off at phone size

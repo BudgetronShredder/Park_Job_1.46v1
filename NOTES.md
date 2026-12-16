@@ -7,6 +7,9 @@ Read this first each session instead of the long README.
 - Old Netlify site runs v1.41; `upload-moved-to-netlify.cmd` uploads the "Park Job has moved" zip there.
 - Test copy: build in `test.html`, never `index.html`, until SHIP IT.
 
+## Only in test (test.html)
+- Home screen bottom row (Stats/Clips/Help/Settings): padding 6px 4px, font 14px so "Settings" fits at phone width. NOTYET on 15 Dec 2026.
+
 ## Waiting on you
 - Firebase rules: 1.43 says the Putting League score limit must allow up to 99. The rules are not in the repo, so only the console can confirm it.
 
@@ -20,5 +23,6 @@ Read this first each session instead of the long README.
 - Art tools (never commit): `blender/`, `ink-drafts/`, reference images, `PLAN-graphics.md`
 
 ## Next steps
+- Bundle small fixes (Settings button + anything from QA_NOTES.txt) and ship them together as 1.45, not one at a time.
 - Confirm the 99 rule in Firebase.
 - LOOK at phone size after 1.43/1.44 (about 60 script files load).
