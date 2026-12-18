@@ -9,7 +9,6 @@ const QUIPS={
  bomb:['That one had a passport.','Send it! And it sent.','Big arm today.','The birds are filing a complaint.'],
  ob:['I will go get it. Again.','Out of bounds, but full marks for distance.','That disc wanted to explore.','Let us call that a scouting throw.'],
  water:['It wanted a swim.','Fish say thanks.','Splash. I am not going in there.','Water hazard, meet disc.'],
- tree:['That tree had it coming.','The trees are winning this one.','Timber! No, wait, that was the disc.','Tree: 1. Us: we will see.'],
  sand:['Beach day.','It wanted a sandcastle.','Sand in the disc again.'],
  miss:['Rattled out. Rude.','The chains were not home.','So close I could taste it.','Next one drops.'],
  picnic:['Sorry, folks!','Can we at least get a sandwich out of this?','Wrong kind of lunch break.'],
@@ -17,6 +16,9 @@ const QUIPS={
 let QLAST='';
 function quipKind(o,h,s,D0,D1){if(o.made)return s.thr==1&&!aim.putt?'ace':D0>40?'longputt':s.thr+s.pen<h.par?'birdie':'';
  if(o.ob)return o.ob=='pond'||o.ob=='river'||h.sea||h.isl?'water':'ob';if(o.pic)return'picnic';if(aim.putt)return D0<=33&&D1<=11?'miss':'';
- if(D1<=11&&D0>66)return'park';if(o.dist>350)return'bomb';if(o.tree)return'tree';if(inSand(h,o.x,o.z))return'sand';return''}
+ if(D1<=11&&D0>66)return'park';if(o.dist>350)return'bomb';if(o.tree)return'';if(inSand(h,o.x,o.z))return'sand';return''}
 function quip(k,p){if(!k||S.cq===0||lab||!QUIPS[k])return;if(k!='ace'&&Math.random()>1/6)return;const L=QUIPS[k].filter(x=>x!=QLAST),t=L[Math.random()*L.length|0];QLAST=t;
- setTimeout(()=>{$('#quip')?.remove();const d=document.createElement('div');d.id='quip';d.setAttribute('role','status');const b=document.createElement('b');b.textContent=cadOf(p).n;d.append(b,document.createTextNode(t));document.body.append(d);setTimeout(()=>d.classList.add('out'),2900);setTimeout(()=>d.remove(),3400)},1100)}
+ setTimeout(()=>qPop(cadOf(p).n,t),1100)}
+function qPop(n,t){$('#quip')?.remove();const d=document.createElement('div');d.id='quip';d.setAttribute('role','status');const b=document.createElement('b');b.textContent=n;d.append(b,document.createTextNode(t));document.body.append(d);setTimeout(()=>d.classList.add('out'),2900);setTimeout(()=>d.remove(),3400)}
+// the golfer grumbles the moment the disc first hits a tree (live throws only; the caddie stays quiet on trees). Called from field.js.
+function treeSay(name){qPop(name||'You','Those Darn Trees!')}
