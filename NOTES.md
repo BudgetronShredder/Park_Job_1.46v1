@@ -2,16 +2,18 @@
 
 Read this first each session instead of the long README.
 
-## Status (15 Dec 2026)
-- Live: v1.45 (shipped 15 Dec 2026, site commit bd625cb; park-job commit 80fa582). Shipped from `../github-site/` to GitHub Pages.
+## Status (17 Dec 2026)
+- Live: v1.46 (shipped 17 Dec 2026, site commit a896f22; park-job commit 3e927ce). Shipped from `../github-site/` to GitHub Pages (https://budgetronshredder.github.io/Park_Job_1.42v1/).
+- Git commits here need `-c user.name="Park Job" -c user.email=parkjob@localhost` (no global git identity on this PC).
 - Old Netlify site runs v1.41; `upload-moved-to-netlify.cmd` uploads the "Park Job has moved" zip there.
 - Test copy: build in `test.html`, never `index.html`, until SHIP IT.
 
 ## Only in test (test.html)
-- avatar.js (shared, NOT test-only, not pushed), 16 Dec 2026 BUG fix: `lk()` now draws any old custom look (from a save link/code, resumed round, clip, online player) as its closest Blender preset (`presetOf`). Before, the old chibi sheet finished drawing in the background and replaced the ink golfer mid-round (putting, celebration dance). NOTYET on 16 Dec 2026.
-
 - DEV ONLY F1 dev chat (16 Dec 2026): devchat.js (loaded by test.html only, runs only on localhost) + devserve.py (run `python devserve.py`, serves http://localhost:8642/test.html, no-cache). F1 = canvas screenshot + note box; Enter sends, Esc closes, game input blocked while open. Saves .devnotes/<time>.png + .json (gitignored). Process with DEVNOTES (/devnotes): fix, mark processed, one commit per note. Limit: screenshot is the canvas only, not HTML panels. Committed 1cc289f.
-- DEVNOTE commit 34a365c: old cartoon faces on boards, home list, profile card, scorecard now use the ink preset. Needs the avatar.js lk() change above.
+
+## Shipped in 1.46 (17 Dec 2026)
+- "Those Darn Trees!" (flight.js, quips.js, field.js): the moment a live throw first hits a tree or bush, the golfer says it in the comic pop-up (bottom-left, golfer's name on top). Every tree hit, once per throw. The caddie's tree lines were removed (caddie quiet on trees). Not in replays, GIFs, practice (lab) or when watching an online player. flight.js returns `tt` (path index of the first tree hit). Not tested with a real tree hit before ship: check on phone.
+- Old custom looks (avatar.js, card.js, compete.js, live.js, screens.js): `lk()` draws any old custom look as its closest ink preset (`presetOf`) mid-round, on boards, home list, profile card and scorecard (was NOTYET 16 Dec, shipped on request).
 
 ## Shipped in 1.45
 - Home screen bottom row (Stats/Clips/Help/Settings): padding 6px 4px, font 14px so "Settings" fits at phone width. NOTYET on 15 Dec 2026.
