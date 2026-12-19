@@ -38,7 +38,7 @@ body.ink .box, body.ink .card, body.ink .panel, body.ink .modal, body.ink .dialo
 }
 
 /* ---------------------------------------------------------------- menus: cream paper, brown ink, ochre buttons */
-body.ink #pan { background: rgba(60, 42, 30, .42); }
+body.ink #pan { background: rgba(34, 23, 16, .78); }
 body.ink #pan.side { background: none; }
 body.ink .box { color: var(--ink-brown); }
 body.ink .box h2, body.ink .box h3, body.ink h3 { color: var(--ink-brick); }
@@ -128,8 +128,8 @@ body.ink .mk em.mvp { background: var(--ink-ochre); color: var(--ink-brown); }
 /* ---------------------------------------------------------------- readability pass (v1.43)
    The menus were drawn for the dark purple panel. On cream paper the pale lavender small print, the light-blue
    headings and the dark purple cards were hard to read, so here every one of them gets dark ink. */
-body.ink { --ink-soft: #4f3b2c; --ink-text: #20160f; --hm1: rgba(241, 234, 219, .95); --hm2: rgba(241, 234, 219, .97); }
-body.ink #pan { background: rgba(40, 28, 20, .6); }
+body.ink { --ink-soft: #36261b; --ink-text: #180f08; --hm1: rgba(241, 234, 219, .95); --hm2: rgba(241, 234, 219, .97); }
+body.ink #pan { background: rgba(34, 23, 16, .78); }
 body.ink .box { color: var(--ink-text); }
 body.ink .box :is(.ws, #rk p, .pcs, #rt i, .gbl, .lk, .rr2 small, .pl small, .clip small, #bagl .bd small, .alb small, .npl,
   .jd summary, .rl1 small, .rl2 small, .ul small, .gdc small, .fc small, .lb small, .iv small, .sl small, #slots small,
@@ -148,7 +148,7 @@ body.ink .tbt th, body.ink .tbt td { border-bottom-color: var(--ink-rule); }
 body.ink .tbt tr.me td { background: #f7e0a8; }
 body.ink .tbt tr.dv td { background: #dcebc8; }
 /* home tabs and setting switches */
-body.ink .hpn { background: var(--ink-shade); border-color: var(--ink-brown); }
+body.ink .hpn { background: #f3ead6; border-color: var(--ink-brown); }
 body.ink button.sw { background: #fffaf0; color: var(--ink-text); }
 body.ink button.sw::after { border-color: var(--ink-brown); background-color: #b5a58c; }
 body.ink button.sw[aria-checked=true]::after { background-color: #5f8a4a; }
@@ -164,3 +164,10 @@ body.ink .box #hd b, body.ink .box #hd span { color: #111; }
 /* home buttons that had no drawn icon */
 body.ink #tour::before { background-image: url('assets/icon_ribbon.webp'); }
 body.ink #res::before, body.ink #lvr::before { background-image: url('assets/icon_throw.webp'); }
+
+/* Thumb-friendly button tap targets & cohesive .mcard readability */
+body.ink .mcb button, body.ink .mcf button { min-height: 40px; padding: 8px 6px; font-size: 13px; line-height: 1.15; }
+body.ink .mcard .mdw { background: var(--ink-shade); border: 1.5px solid var(--ink-rule); color: var(--ink-text); }
+body.ink .mcard .mch { background: #f3ead6; border: 1.5px solid var(--ink-rule); color: var(--ink-text); }
+body.ink .mcard .mcd { color: var(--ink-brick); font-weight: 700; }
+body.ink button.y, body.ink button.r, body.ink button.p { min-height: 42px; font-size: 15px; }
