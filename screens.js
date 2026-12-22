@@ -1641,7 +1641,7 @@ const vN = v => {
     [
       '1.43',
       'Career opens courses, plus Training',
-      'Career now opens courses and discs as you move up: 4 courses at Rec and 4 more per tier (ones you have finished stay open). The new Training tab teaches backhand, forehand, roller and tomahawk shapes, and three beach obstacle courses join the ladder.',
+      'Career now opens courses and discs as you move up: 5 courses at Rec and 4 or 5 more per tier (ones you have finished stay open). The new Training tab teaches backhand, forehand, roller and tomahawk shapes, and three beach obstacle courses join the ladder.',
       'See my career',
       () => career()
     ],

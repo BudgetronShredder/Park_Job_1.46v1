@@ -2,8 +2,8 @@ PARK JOB PLAYTEST LIST (v1.43 + v1.44)
 Tick each one on your phone. Anything wrong: type BUG and what happened.
 
 CAREER AND UNLOCKS
-[ ] New career starts at Rec with 4 courses open
-[ ] Moving up a tier opens 4 more courses and the next discs
+[ ] New career starts at Rec with 5 courses open
+[ ] Moving up a tier opens 4 or 5 more courses and the next discs
 [ ] Tier-up message shows
 
 PLAY MODES
