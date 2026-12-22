@@ -14,6 +14,34 @@ Read this first each session instead of the long README.
 ## Dev tools (localhost only)
 - DEV ONLY F1 dev chat (16 Dec 2026): devchat.js (added to the page by devserve.py, runs only on localhost) + devserve.py (run `python devserve.py`, serves http://localhost:8642/, no-cache). F1 = canvas screenshot + note box; Enter sends, Esc closes, game input blocked while open. Saves .devnotes/<time>.png + .json (gitignored). Process with DEVNOTES (/devnotes): fix, mark processed, one commit per note. Limit: screenshot is the canvas only, not HTML panels. Committed 1cc289f.
 
+## Code map (look here before searching; names in brackets are functions to grep)
+How to search: `screens.js`, `game.js`, `index.html`, `guide.js` have short lines (21 Dec 2026): grep, then read about 60 lines around the hit. Every other .js is still packed on long lines: use `grep -oE ".{0,80}word.{0,120}"`, never plain grep or a whole read.
+NEVER read whole: `avatar.js` (164,000-character data line), `real2.js`, `udisc.js`, `champ.js`, `courses.js`, `pier.js` (map numbers), `music.js` (notes), `fonts.css`.
+Edited most:
+- `game.js`: saves, sound, turns, throws, putts, scoring, HUD (newRound, startHole, turn, flyover, replay, go, puttTick, landed, holeDone, btns, hud)
+- `screens.js`: panels, home, How to play version list, scorecard, cards, course picker, golfer and caddie pickers (pan, home, songs, card, share, cards, courses, courseList, avatar, caddie, who)
+- `index.html`: all main CSS, HUD elements, the script list. `ink_theme.css`: ink look on top of it
+- `guide.js`: How to play text (guide, gScene); pictures in `guide/`
+Playing:
+- `field.js`: bag, stats, clips, Throw Lab, touch and key input, frame loop (bag, stats, clips, labGo, frame)
+- `flight.js`: disc physics, no drawing (setup, isOB, fly, puttSolve). `side.js`: side-view putt. `hazard.js`: trees and trouble
+- `rules.js`: PDGA rules, mandos, caddie card (caddieCard, cadLines). `board.js`: meter board. `cams.js`: flyover and replay cameras
+- `extras.js`: tips, daily hole, party powers, locker. `fun.js`: skins, tags, unlocks, lost discs, night. `quips.js`: caddie lines
+Drawing:
+- `scene.js`: the 3D world, wind, basket, golfer (backdrop, wxDraw, basket, disc, world). `fx.js`: landing effects
+- `ink_course.js`: ink course look. `ink_assets.js`, `ink_sprites.js`, `sprites.js`: picture loading
+- `avatar.js`, `avworker.js`: custom golfers. `card.js`: scorecard picture and text (cardPic, cardText). `banner.js`: scorecard banners
+- `postcards.js`: course cards. `gif.js`: clip to GIF. `qr.js`: QR codes
+Courses:
+- Real: `courses.js` (Riverbend), `real2.js` (Oregon), `udisc.js` (from GPS), `pier.js` (Pier Park)
+- Invented: `farm.js`, `isle.js`, `steel.js`, `long.js`, `beach.js`, `champ.js` (Champoeg on the Moon). `maps2.js`: their maps
+Modes:
+- `career.js`, `training.js` (Shot Shape), `dshape.js` (Daily Shape), `tour.js` (Weekend Tour), `duel.js`, `chal.js` (challenge links)
+- `compete.js`: rankings, profiles, events, codes, putting lessons. `range.js`: Putting League. `hunt.js`, `yard.js`: disc search and dog yards
+Online: `online.js` (database address), `league.js` (shared board, cleans other people's data), `live.js` (live rounds, shot clock, relief), `discord.js`
+Other: `music.js`, `crash.js` (error bar). Dev only: `devchat.js`, `devserve.py`, `.claude/checks.html`
+Art tools (never commit): `blender/`, `ink-drafts/`, reference images, `PLAN-graphics.md`
+
 ## Shipped in 1.46 (17 Dec 2026)
 - "Those Darn Trees!" (flight.js, quips.js, field.js): the moment a live throw first hits a tree or bush, the golfer says it in the comic pop-up (bottom-left, golfer's name on top). Every tree hit, once per throw. The caddie's tree lines were removed (caddie quiet on trees). Not in replays, GIFs, practice (lab) or when watching an online player. flight.js returns `tt` (path index of the first tree hit). Not tested with a real tree hit before ship: check on phone.
 - Old custom looks (avatar.js, card.js, compete.js, live.js, screens.js): `lk()` draws any old custom look as its closest ink preset (`presetOf`) mid-round, on boards, home list, profile card and scorecard (was NOTYET 16 Dec, shipped on request).
@@ -33,16 +61,8 @@ Read this first each session instead of the long README.
 - Token-budget keyword: answer the 5 questions (name BUDGET/FUEL, which reset to plan around, where the queue lives, when to bring it up, what each idea shows). Facts: Pro plan, no monthly refresh; a 5-hour limit and a weekly limit (resets Mondays ~22:00 UTC). On 15 Dec: 5-hour 66%, weekly 65%.
 - Firebase rules: 1.43 says the Putting League score limit must allow up to 99. The rules are not in the repo, so only the console can confirm it.
 
-## File map (rough, from file names and the README)
-- Core: `index.html`, `game.js`, `flight.js`, `field.js`, `scene.js`, `screens.js`, `fx.js`
-- Courses: `courses.js`, `real2.js`, `maps2.js`, `udisc.js`, `pier.js`, `farm.js`, `isle.js`, `beach.js`, `steel.js`, `long.js`, `range.js`
-- Modes: `career.js`, `tour.js`, `league.js`, `duel.js`, `chal.js`, `champ.js`, `compete.js`, `training.js`, `dshape.js`, `hunt.js`, `yard.js`, `side.js`
-- Online and saves: `online.js`, `live.js`, `board.js`, `discord.js`, `qr.js`
-- Look: `ink_*.js`, `ink_theme.css`, `sprites*.js`, `sprites/`, `sprites-ink/`, `avatar.js`, `banner.js`, `postcards*`, `card.js`
-- Other: `music.js`, `quips.js`, `guide.js` + `guide/`, `rules.js`, `hazard.js`, `gif.js`, `cams.js`, `extras.js`, `fun.js`
-- Art tools (never commit): `blender/`, `ink-drafts/`, reference images, `PLAN-graphics.md`
-
 ## Next steps
+- WAITING FOR SHIP IT: token-light layout cleanup (Otto ticket 28, 21 Dec 2026). Ship it alone, no other changes with it. Layout only, one commit each: screens.js 741662d, game.js 09ad40b, index.html 8f7f8a7, guide.js 560268e. Same 5 searches return 59% less text (15,199 to 6,187 characters; the goal was 70%, long text strings are what is left). Checked old against new at phone and desktop size: same positions, same throw result, no errors. Not checked: other modes, a real phone.
 - Bundle small fixes (Settings button + anything from QA_NOTES.txt) and ship them together as 1.45, not one at a time.
 - Confirm the 99 rule in Firebase.
 - LOOK at phone size after 1.43/1.44 (about 60 script files load).
