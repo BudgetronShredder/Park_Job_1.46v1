@@ -3,7 +3,7 @@
 Read this first each session instead of the long README.
 
 ## Status (17 Dec 2026)
-- Live: v1.46 plus the 19 Dec UI fixes and 21 Dec link and Play a round fixes (commit 20717ef), at https://budgetronshredder.github.io/Park_Job_1.46v1/ (GitHub Pages serves this repo's `master`).
+- Live: v1.46 plus the 19 Dec UI fixes and 21 Dec fixes and layout cleanup (commit 71cff48), at https://budgetronshredder.github.io/Park_Job_1.46v1/ (GitHub Pages serves this repo's `master`).
 - The old site https://budgetronshredder.github.io/Park_Job_1.42v1/ (repo Park_Job_1.42v1; its local folder github-site went to the Recycle Bin 21 Dec 2026, clone from GitHub if ever needed) is retired: since 21 Dec 2026 it only shows a "Park Job has moved" page (site commit 2525b7a). It forwards shared links; saves carry over because both sites share one address.
 - Git commits here need `-c user.name="Park Job" -c user.email=parkjob@localhost` (no global git identity on this PC).
 - Old Netlify site runs v1.41; `upload-moved-to-netlify.cmd` uploads the "Park Job has moved" zip there.
@@ -62,7 +62,7 @@ Art tools (never commit): `blender/`, `ink-drafts/`, reference images, `PLAN-gra
 - Firebase rules: 1.43 says the Putting League score limit must allow up to 99. The rules are not in the repo, so only the console can confirm it.
 
 ## Next steps
-- WAITING FOR SHIP IT: token-light layout cleanup (Otto ticket 28, 21 Dec 2026). Ship it alone, no other changes with it. Layout only, one commit each: screens.js 741662d, game.js 09ad40b, index.html 8f7f8a7, guide.js 560268e. Same 5 searches return 59% less text (15,199 to 6,187 characters; the goal was 70%, long text strings are what is left). Checked old against new at phone and desktop size: same positions, same throw result, no errors. Not checked: other modes, a real phone.
+- SHIPPED 21 Dec 2026 (71cff48), checked live: token-light layout cleanup (Otto ticket 28). Layout only, one commit each: screens.js 741662d, game.js 09ad40b, index.html 8f7f8a7, guide.js 560268e. Same 5 searches return 59% less text (15,199 to 6,187 characters; the goal was 70%, long text strings are what is left). Checked old against new at phone and desktop size: same positions, same throw result, no errors. Not checked: other modes, a real phone.
 - Bundle small fixes (Settings button + anything from QA_NOTES.txt) and ship them together as 1.45, not one at a time.
 - Confirm the 99 rule in Firebase.
 - LOOK at phone size after 1.43/1.44 (about 60 script files load).
