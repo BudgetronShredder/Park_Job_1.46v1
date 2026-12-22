@@ -25,7 +25,7 @@ Read this first each session instead of the long README.
 - How to play links (#pan.gd .lk): no bubble box (ink theme put a border + shadow on every button), plain black, full opacity. All 534 links.
 - How to play pictures (shared files guide.js + guide/*.webp, NOT test-only): home.webp retaken in ink look (v1.44 home), dots moved, items 5/6 swapped to match layout, item 11 now "Stats, Clips, Help, Settings". tee.webp retaken (Career Rec round, hole 1): dots moved, 12th dot for Caddie lines, text adds Pause, tomahawk, tee stripe. drive.webp retaken (scripted 85% pull); dots and text unchanged, still match. bag.webp retaken (in-round bag, Park Job discs; old one showed Innova discs); no dots, text still matches. card.webp retaken (ink scorecard, Hoss Meadows, example scores 3/2/4/5 with 1 penalty); legend text now matches the card (two circles = eagle, two boxes = double bogey). Then 7 menu pictures retaken (setup, career, build, league, design, plastic, duel); no dots, text still matches; design caption now 'The disc designer' (no brand switch). 12 of 20 done; 8 hard ones still old (after, caddie, picnic, hunt, yard, relief, farm, party).
 - In-round bag (test.html CSS): flight chart moved under the disc icon so name + description get the full width; names no longer cut off, Close fits on screen.
-- Caddie card (index.html CSS): centered on screen. Commit 86109c6 had moved it back to lower left; re-fixed 21 Dec 2026, on test, not live yet. Also: smaller map on screens under 800px tall, Use/Throw row pinned to the card bottom, no sideways scroll. Timing: keep as is, once per hole on the tee shot (decided 15 Dec 2026).
+- Caddie card (index.html CSS): centered on screen. Commit 86109c6 had moved it back to lower left; re-fixed and shipped 21 Dec 2026 (9641aef), checked live. Also: smaller map on screens under 800px tall, Use/Throw row pinned to the card bottom, no sideways scroll. Timing: keep as is, once per hole on the tee shot (decided 15 Dec 2026).
 - How to play search box #gq: cream background, black text, ink border (was dark purple #2a1f4a). Capture: Edge headless loading .claude/frame.html#<name> (gitignored; iframe 375 wide scaled 1.56, taps scripted per picture).
 - banner.js (shared, NOT test-only): scorecard BANNER list now includes Dexter Park, Horning's Highland, Timber Park, Alton Baker, so their scorecards get their own banners. Not pushed.
 
@@ -47,7 +47,7 @@ Read this first each session instead of the long README.
 - Confirm the 99 rule in Firebase.
 - LOOK at phone size after 1.43/1.44 (about 60 script files load).
 
-## Ideas list (21 Dec 2026, none started; Marc picks one, build in test)
+## Ideas list (21 Dec 2026, 1 done; Marc picks one, build in test)
 1. DONE 21 Dec 2026 (small version): ship check page, `.claude/checks.html` (local only, gitignored, never ships). Run before every SHIP IT: `python devserve.py`, then open http://localhost:8642/.claude/checks.html. Checks home, course list, one round start. Throwaway save, online blocked. Not covered: every course, throws, scorecard, other modes.
 2. Player crash note: "Copy error" button when the game breaks, to paste on Discord. Light.
 3. Phone share button: phone share menu for challenge links and scorecards. Light. Most visible to players.
