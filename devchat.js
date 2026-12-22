@@ -1,4 +1,4 @@
-// DEV ONLY: F1 note to Claude. Loaded by test.html only (never index.html), and only runs on localhost.
+// DEV ONLY: F1 note to Claude. devserve.py adds it to the page (never put it in index.html), and it only runs on localhost.
 // F1: snapshot the game canvas, then open a note box. Send/Enter posts to devserve.py, which writes .devnotes/<time>.png + .json.
 // Esc closes. While open, every key, tap and click outside the box is kept from the game. Process the notes with DEVNOTES.
 (() => {

@@ -3,13 +3,16 @@
 Read this first each session instead of the long README.
 
 ## Status (17 Dec 2026)
-- Live: v1.46 (shipped 17 Dec 2026, site commit a896f22; park-job commit 3e927ce). Shipped from `../github-site/` to GitHub Pages (https://budgetronshredder.github.io/Park_Job_1.42v1/).
+- Live: v1.46 plus the 19 Dec UI fixes (commit 86109c6), at https://budgetronshredder.github.io/Park_Job_1.46v1/ (GitHub Pages serves this repo's `master`).
+- The old site https://budgetronshredder.github.io/Park_Job_1.42v1/ (`../github-site/`) is still up but retired: don't ship there.
 - Git commits here need `-c user.name="Park Job" -c user.email=parkjob@localhost` (no global git identity on this PC).
 - Old Netlify site runs v1.41; `upload-moved-to-netlify.cmd` uploads the "Park Job has moved" zip there.
-- Test copy: build in `test.html`, never `index.html`, until SHIP IT.
+- Testing (21 Dec 2026): work on the `test` branch and edit index.html there. Play it with `python devserve.py` at http://localhost:8642/. test.html is no longer used.
+- SHIP IT = `git switch master; git merge --ff-only test; git push origin master; git switch test`, then check the live site.
+- Restore point: tag `before-token-lite` in this repo and in `../github-site/` (on this PC only).
 
-## Only in test (test.html)
-- DEV ONLY F1 dev chat (16 Dec 2026): devchat.js (loaded by test.html only, runs only on localhost) + devserve.py (run `python devserve.py`, serves http://localhost:8642/test.html, no-cache). F1 = canvas screenshot + note box; Enter sends, Esc closes, game input blocked while open. Saves .devnotes/<time>.png + .json (gitignored). Process with DEVNOTES (/devnotes): fix, mark processed, one commit per note. Limit: screenshot is the canvas only, not HTML panels. Committed 1cc289f.
+## Dev tools (localhost only)
+- DEV ONLY F1 dev chat (16 Dec 2026): devchat.js (added to the page by devserve.py, runs only on localhost) + devserve.py (run `python devserve.py`, serves http://localhost:8642/, no-cache). F1 = canvas screenshot + note box; Enter sends, Esc closes, game input blocked while open. Saves .devnotes/<time>.png + .json (gitignored). Process with DEVNOTES (/devnotes): fix, mark processed, one commit per note. Limit: screenshot is the canvas only, not HTML panels. Committed 1cc289f.
 
 ## Shipped in 1.46 (17 Dec 2026)
 - "Those Darn Trees!" (flight.js, quips.js, field.js): the moment a live throw first hits a tree or bush, the golfer says it in the comic pop-up (bottom-left, golfer's name on top). Every tree hit, once per throw. The caddie's tree lines were removed (caddie quiet on trees). Not in replays, GIFs, practice (lab) or when watching an online player. flight.js returns `tt` (path index of the first tree hit). Not tested with a real tree hit before ship: check on phone.

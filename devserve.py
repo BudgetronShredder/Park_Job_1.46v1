@@ -1,4 +1,5 @@
 # DEV ONLY: serves park-job on http://localhost:8642 (like python -m http.server) and saves F1 notes from devchat.js.
+# Adds devchat.js to index.html as it is served, so the file itself never contains it.
 # POST /devnote -> .devnotes/<time>.png + .devnotes/<time>.json. Process them with DEVNOTES. Run: python devserve.py
 import base64, datetime, http.server, json, os
 
@@ -14,6 +15,17 @@ class H(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')  # always load the latest edits while testing
         super().end_headers()
+
+    def do_GET(self):
+        if self.path.split('?')[0] not in ('/', '/index.html'):
+            return super().do_GET()
+        with open(os.path.join(ROOT, 'index.html'), 'rb') as f:
+            page = f.read().replace(b'</body>', b'<script src="devchat.js"></script></body>')
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(page)))
+        self.end_headers()
+        self.wfile.write(page)
 
     def do_POST(self):
         if self.path != '/devnote':
@@ -51,5 +63,5 @@ class H(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    print('Park Job dev server: http://localhost:8642/test.html  (F1 in game = note to Claude)')
+    print('Park Job dev server: http://localhost:8642/  (F1 in game = note to Claude)')
     http.server.ThreadingHTTPServer(('127.0.0.1', 8642), H).serve_forever()
