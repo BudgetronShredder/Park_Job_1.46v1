@@ -3,8 +3,8 @@
 Read this first each session instead of the long README.
 
 ## Status (17 Dec 2026)
-- Live: v1.46 plus the 19 Dec UI fixes (commit 86109c6), at https://budgetronshredder.github.io/Park_Job_1.46v1/ (GitHub Pages serves this repo's `master`).
-- The old site https://budgetronshredder.github.io/Park_Job_1.42v1/ (`../github-site/`) is still up but retired: don't ship there. Waiting for SHIP IT: a "Park Job has moved" page on its local `moved` branch (`git switch main; git merge --ff-only moved; git push origin main` there). It forwards shared links; saves carry over because both sites share one address.
+- Live: v1.46 plus the 19 Dec UI fixes and 21 Dec link fixes (commit cb19f07), at https://budgetronshredder.github.io/Park_Job_1.46v1/ (GitHub Pages serves this repo's `master`).
+- The old site https://budgetronshredder.github.io/Park_Job_1.42v1/ (`../github-site/`) is retired: since 21 Dec 2026 it only shows a "Park Job has moved" page (site commit 2525b7a). It forwards shared links; saves carry over because both sites share one address.
 - Git commits here need `-c user.name="Park Job" -c user.email=parkjob@localhost` (no global git identity on this PC).
 - Old Netlify site runs v1.41; `upload-moved-to-netlify.cmd` uploads the "Park Job has moved" zip there.
 - Testing (21 Dec 2026): work on the `test` branch and edit index.html there. Play it with `python devserve.py` at http://localhost:8642/. test.html is no longer used.
