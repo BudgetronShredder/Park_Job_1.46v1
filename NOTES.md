@@ -63,7 +63,8 @@ Art tools (never commit): `blender/`, `ink-drafts/`, reference images, `PLAN-gra
 
 ## Next steps
 - SHIPPED 21 Dec 2026 (71cff48), checked live: token-light layout cleanup (Otto ticket 28). Layout only, one commit each: screens.js 741662d, game.js 09ad40b, index.html 8f7f8a7, guide.js 560268e. Same 5 searches return 59% less text (15,199 to 6,187 characters; the goal was 70%, long text strings are what is left). Checked old against new at phone and desktop size: same positions, same throw result, no errors. Not checked: other modes, a real phone.
-- Bundle small fixes (Settings button + anything from QA_NOTES.txt) and ship them together as 1.45, not one at a time.
+- SHIPPED 21 Dec 2026 (2ae779b), checked live: home bottom row text really 13px now (ink_theme.css forces 15px, so the rule needs `body.ink .htabs button[role=tab]`), and version notes say 5 courses at Rec (tiers hold 5, 4, 5, 4, 5; list is CTIER in career.js).
+- PLAYTEST 21 Dec 2026: no errors. To watch: one Oregon backhand on Hoss Meadows hole 1 (80% power) stayed in "fly" over 14 s, the next 3 landed in 5 to 7 s. Not reproduced. Not played: tier-up, duel link, beach courses to the end, training and Daily Shape stages, Putting League slopes and +1, tree hit, a real phone.
 - Confirm the 99 rule in Firebase.
 - LOOK at phone size after 1.43/1.44 (about 60 script files load).
 
