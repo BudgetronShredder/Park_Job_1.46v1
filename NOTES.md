@@ -3,12 +3,12 @@
 Read this first each session instead of the long README.
 
 ## Status (17 Dec 2026)
-- Live: v1.46 plus the 19 Dec UI fixes and 21 Dec link fixes (commit cb19f07), at https://budgetronshredder.github.io/Park_Job_1.46v1/ (GitHub Pages serves this repo's `master`).
+- Live: v1.46 plus the 19 Dec UI fixes and 21 Dec link and Play a round fixes (commit 20717ef), at https://budgetronshredder.github.io/Park_Job_1.46v1/ (GitHub Pages serves this repo's `master`).
 - The old site https://budgetronshredder.github.io/Park_Job_1.42v1/ (`../github-site/`) is retired: since 21 Dec 2026 it only shows a "Park Job has moved" page (site commit 2525b7a). It forwards shared links; saves carry over because both sites share one address.
 - Git commits here need `-c user.name="Park Job" -c user.email=parkjob@localhost` (no global git identity on this PC).
 - Old Netlify site runs v1.41; `upload-moved-to-netlify.cmd` uploads the "Park Job has moved" zip there.
 - Testing (21 Dec 2026): work on the `test` branch and edit index.html there. Play it with `python devserve.py` at http://localhost:8642/. test.html is no longer used.
-- SHIP IT = `git switch master; git merge --ff-only test; git push origin master; git switch test`, then check the live site.
+- SHIP IT = `git switch master; git merge --ff-only test; git push origin master; git switch test`, then on the live site tap Play a round and start a round (the home screen alone missed a crash on 21 Dec).
 - Restore point: tag `before-token-lite` in this repo and in `../github-site/` (on this PC only).
 
 ## Dev tools (localhost only)
