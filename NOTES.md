@@ -47,9 +47,9 @@ Read this first each session instead of the long README.
 - Confirm the 99 rule in Firebase.
 - LOOK at phone size after 1.43/1.44 (about 60 script files load).
 
-## Ideas list (21 Dec 2026, 1 done; Marc picks one, build in test)
+## Ideas list (21 Dec 2026, 1 and 2 done; Marc picks one, build in test)
 1. DONE 21 Dec 2026 (small version): ship check page, `.claude/checks.html` (local only, gitignored, never ships). Run before every SHIP IT: `python devserve.py`, then open http://localhost:8642/.claude/checks.html. Checks home, course list, one round start. Throwaway save, online blocked. Not covered: every course, throws, scorecard, other modes.
-2. Player crash note: "Copy error" button when the game breaks, to paste on Discord. Light.
+2. DONE, shipped 21 Dec 2026: player crash note (`crash.js`, loads first in index.html). When the game breaks, a bar at the top offers Copy error (error, file:line, version, device) and Close. Once per visit; ignores offline and blocked-sound errors; nothing is sent.
 3. Phone share button: phone share menu for challenge links and scorecards. Light. Most visible to players.
 4. Add to home screen: own icon, opens full screen. Light.
 5. Phone buzz on chains, trees, aces, with an off switch (Android; iPhone browsers mostly do not support it). Light.
