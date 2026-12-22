@@ -1,8 +1,8 @@
 # Park Job Disc Golf
 
 ## Where to post updates
-1. **Game (from v1.42):** the code is on GitHub at https://github.com/BudgetronShredder/Park_Job_1.42v1 and GitHub Pages serves it. Pushing to the `main` branch updates the game within a minute or two.
-2. **Game link for players:** https://budgetronshredder.github.io/Park_Job_1.42v1/
+1. **Game (from v1.42):** the code is on GitHub at https://github.com/BudgetronShredder/Park_Job_1.46v1 and GitHub Pages serves it. Pushing to the `master` branch updates the game within a minute or two.
+2. **Game link for players:** https://budgetronshredder.github.io/Park_Job_1.46v1/
 3. **Old link (v1.41 and earlier):** https://frabjous-tulumba-10abbc.netlify.app still runs v1.41. Scores, rankings and seasons are in Firebase, so both sites share them (live rounds need everyone on the same version, so move everyone to the new link). A player's own save (bag, career, unlocks) is stored in their browser per site: to move it, open the old site, tap "Get your save link" on the home screen, copy it, then on the new site use Load my player and paste the link.
 4. **Database rules (only when an update says so):** https://console.firebase.google.com/project/park-job/database/park-job-default-rtdb/rules . The 1.2 rules are in place as of 8 Dec 2026.
 5. Claude test copy, updated by Claude: https://claude.ai/artifact/6mf8TjwLKDDT59AaUwhKd7
