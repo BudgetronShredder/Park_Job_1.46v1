@@ -290,6 +290,16 @@ function inkBasket(g, V, h, shake, num) {
   g.beginPath(); g.ellipse(x, y - 4.65 * u, 1.15 * u, Math.max(.5, .16 * u), 0, 0, Math.PI); g.stroke();
   E(5.25, 1.15, .16, '#f1eadb', INK);
   if (u > 7 && num) { g.fillStyle = INK; g.font = `700 ${u * .48}px Poppins,sans-serif`; g.textAlign = 'center'; g.fillText(num, x, y - 4.77 * u); }
+  // spark burst: a make starts at shake 1, a chain brush at .7, so a brush comes out smaller by itself
+  const b = (shake - .2) / .8;
+  if (b > 0) {
+    g.globalAlpha *= Math.min(1, b * 2); g.beginPath();
+    for (let i = 0; i < 11; i++) {
+      const an = i * .571 + Math.sin(i * 7.3) * .16, r0 = 1.5 + (1 - b) * 1.3, r1 = r0 + (.8 + .5 * Math.sin(i * 4.7)) * b * 1.5, cy = y - 3.7 * u;
+      g.moveTo(x + Math.cos(an) * r0 * u, cy + Math.sin(an) * r0 * u); g.lineTo(x + Math.cos(an) * r1 * u, cy + Math.sin(an) * r1 * u);
+    }
+    for (const [c, w] of [[INK, Math.max(2.4, u * .2)], [PAL.yel, Math.max(1.2, u * .1)]]) { g.strokeStyle = c; g.lineWidth = w; g.stroke(); }
+  }
   g.restore();
 }
 

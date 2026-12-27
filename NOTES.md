@@ -76,3 +76,6 @@ Art tools (never commit): `blender/`, `ink-drafts/`, reference images, `PLAN-gra
 5. Phone buzz on chains, trees, aces, with an off switch (Android; iPhone browsers mostly do not support it). Light.
 - Not worth it for now: full offline play, shrinking the code, mulligans, more courses or modes, app store version.
 - Also open: PLAYTEST of QA_NOTES.txt (plus a real tree hit), 8 old How to play pictures, Firebase 99 rule.
+
+## Chain burst (2026-12-26, on `test`, waiting for OK)
+- `inkBasket` in ink_course.js: yellow ink spark lines off the basket on a make, smaller on a chain brush. Driven by the existing `shake` value; no physics change. Threshold `.2` sets how long it lasts. Ink style only; a missed putt gets none (the chains do not shake there).
