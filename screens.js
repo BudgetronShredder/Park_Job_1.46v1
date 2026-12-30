@@ -8,6 +8,7 @@ function pan(html, cls) {
   p.className = cls || '';
   if (html) {
     $('#pwb').hidden = true;
+    $('#fnd')?.remove();
     $('#pwx')?.remove();
   }
   if (html) p.innerHTML = `<div class="box">${html}</div>`;
@@ -111,7 +112,7 @@ function home() {
   demo = 0;
   hud();
   const p = pan(
-    `<h1>Park Job</h1><p style="text-align:center;margin:6px 0 10px">Pull back, tilt, let it rip. Your caddie fetches the bad ones.<br><small id="ver" style="opacity:.75">Version ${VER}</small></p><div id="inv"></div><details id="wp" ${home.o ? 'open' : ''}><summary><span>Who's playing</span><b></b></summary><div id="pls"></div><div class="row"><button class="y" id="add">New player</button>${FB ? '<button class="p" id="pcu">Load my player</button>' : ''}</div></details><button class="dly" id="dly"></button>${FB && S.named && !(S.pl.find(q => q.on) || S.pl[0]).seen ? '<button class="lk" id="pcs">Get your save link so you never lose your player</button>' : ''}<div class="hgrid">${R ? `<button class="r wide" id="res">Resume ${course(R.course).name}, hole ${R.hole + 1}</button>` : ''}${FB && typeof LIVEON != 'undefined' && LIVEON && S.live && Date.now() - S.live.t < 432e5 ? `<button class="r wide" id="lvr">Rejoin live round ${esc(S.live.c)}</button>` : ''}<button class="y bigb" id="go">${R ? 'New round' : 'Play a round'}</button><button class="y bigb" id="car">Career<small>${typeof carTitle == 'function' ? carTitle() : ''}</small></button><button class="y" id="tour">Weekend Tour<small>${typeof tourOpen == 'function' ? (tourOpen(tourToday()) ? 'Open now' : 'Opens Saturday') : ''}</small></button><button class="y" id="lv">Play with friends</button><button class="y" id="rnk">Rankings</button><button class="y" id="plg">Putting League</button><button class="y" id="lkr">Locker</button><button class="y" id="how2">How to play</button></div><div class="htabs" role="tablist"><button data-t="st" role="tab">Stats</button><button data-t="cl" role="tab">Clips</button><button data-t="hp" role="tab">Help</button><button data-t="se" role="tab">Settings</button></div><div class="hpn" data-t="st" hidden><div class="row"><button class="p" id="st">Stats</button><button class="p" id="cds">Cards</button></div></div><div class="hpn" data-t="cl" hidden><div class="row"><button class="p" id="cl">Clips</button><button class="p" id="lb">Throw Lab</button></div></div><div class="hpn" data-t="hp" hidden><div class="row"><button class="p" id="how">How to play</button><button class="p" id="rul">Rules</button><button class="p" id="wnb">What's new</button></div></div><div class="hpn" data-t="se" hidden><div class="sws"><button class="sw" id="hdr" role="switch">Flyover ${S.dr === 0 ? 'off' : 'on'}</button><button class="sw" id="har" role="switch">Auto replays ${S.ar === 0 ? 'off' : 'on'}</button><button class="sw" id="hcq" role="switch">Caddie quips ${S.cq === 0 ? 'off' : 'on'}</button><button class="sw" id="hink" role="switch">Ink style ${S.ink === 0 ? 'off' : 'on'}</button></div><div class="row"><button class="p" id="hmu">Music: ${S.mus === 0 ? 'off' : S.shuf ? 'shuffle' : MUS.TR[MUS.trk].name}</button></div></div>`
+    `<h1>Park Job</h1><p style="text-align:center;margin:6px 0 10px">Pull back, tilt, let it rip. Your caddie fetches the bad ones.<br><small id="ver" style="opacity:.75">Version ${VER}</small></p><div id="inv"></div><details id="wp" ${home.o ? 'open' : ''}><summary><span>Who's playing</span><b></b></summary><div id="pls"></div><div class="row"><button class="y" id="add">New player</button>${FB ? '<button class="p" id="pcu">Load my player</button>' : ''}</div></details><button class="dly" id="dly"></button>${FB && S.named && !(S.pl.find(q => q.on) || S.pl[0]).seen ? '<button class="lk" id="pcs">Get your save link so you never lose your player</button>' : ''}<div class="hgrid">${R ? `<button class="r wide" id="res">Resume ${course(R.course).name}, hole ${R.hole + 1}</button>` : ''}<button class="y bigb" id="go">${R ? 'New round' : 'Play a round'}</button><button class="y bigb" id="car">Career<small>${typeof carTitle == 'function' ? carTitle() : ''}</small></button><button class="y" id="tour">Weekend Tour<small>${typeof tourOpen == 'function' ? (tourOpen(tourToday()) ? 'Open now' : 'Opens Saturday') : ''}</small></button><button class="y" id="rnk">Rankings</button><button class="y" id="lkr">Locker</button><button class="y" id="how2">How to play</button></div><div class="htabs" role="tablist"><button data-t="st" role="tab">Stats</button><button data-t="cl" role="tab">Clips</button><button data-t="hp" role="tab">Help</button><button data-t="se" role="tab">Settings</button></div><div class="hpn" data-t="st" hidden><div class="row"><button class="p" id="st">Stats</button><button class="p" id="cds">Cards</button></div></div><div class="hpn" data-t="cl" hidden><div class="row"><button class="p" id="cl">Clips</button><button class="p" id="lb">Throw Lab</button></div></div><div class="hpn" data-t="hp" hidden><div class="row"><button class="p" id="how">How to play</button><button class="p" id="rul">Rules</button><button class="p" id="wnb">What's new</button></div></div><div class="hpn" data-t="se" hidden><div class="sws"><button class="sw" id="hdr" role="switch">Flyover ${S.dr === 0 ? 'off' : 'on'}</button><button class="sw" id="har" role="switch">Auto replays ${S.ar === 0 ? 'off' : 'on'}</button><button class="sw" id="hcq" role="switch">Caddie quips ${S.cq === 0 ? 'off' : 'on'}</button><button class="sw" id="hink" role="switch">Ink style ${S.ink === 0 ? 'off' : 'on'}</button></div><div class="row"><button class="p" id="hmu">Music: ${S.mus === 0 ? 'off' : S.shuf ? 'shuffle' : MUS.TR[MUS.trk].name}</button></div></div>`
   );
   {
     const bx = p.querySelector('.box'),
@@ -161,7 +162,7 @@ function home() {
       u = FB && S.named ? uidOf(q) : q.uid,
       op = home.e == q.id;
     d.className = 'pl' + (q.on ? ' on' : '');
-    d.innerHTML = `<button class="f" style="${face(q.look)}" aria-label="Change character"></button><div class="pn"><b></b><small>${u ? rtTxt(u) : 'Not rated yet'}${TG[u] ? `, bag tag ${TG[u]}` : ''}</small><small>${teeOf(q).n} tees, ${q.hand > 0 ? 'righty' : 'lefty'}</small></div><button class="tgl" role="switch" aria-checked="${!!q.on}"><i></i><span>${q.on ? 'Playing' : 'Sitting out'}</span></button><button class="ed" aria-expanded="${op}">${op ? 'Done' : 'Edit'}</button><div class="lks" ${op ? '' : 'hidden'}><label>Name <input maxlength="14"></label><div class="eg"><button class="p av">Character</button><button class="p cd"></button><button class="p bg">Disc bag</button><button class="p te">${teeOf(q).n} tees</button><button class="p h">${q.hand > 0 ? 'Right' : 'Left'}-handed</button>${FB ? `${typeof LIVEON != 'undefined' && LIVEON ? `<button class="p fk">Friend code<small>${u ? frCode(u) : 'Name yourself first'}</small></button>` : ''}<button class="p pc">Save link</button>` : ''}${S.pl.length > 1 ? '<button class="r x">Remove</button>' : ''}</div></div>`;
+    d.innerHTML = `<button class="f" style="${face(q.look)}" aria-label="Change golfer"></button><div class="pn"><b></b><small>${u ? rtTxt(u) : 'Not rated yet'}${TG[u] ? `, bag tag ${TG[u]}` : ''}</small><small>${teeOf(q).n} tees, ${q.hand > 0 ? 'righty' : 'lefty'}</small></div><button class="tgl" role="switch" aria-checked="${!!q.on}"><i></i><span>${q.on ? 'Playing' : 'Sitting out'}</span></button><button class="ed" aria-expanded="${op}">${op ? 'Done' : 'Edit'}</button><div class="lks" ${op ? '' : 'hidden'}><label>Name <input maxlength="14"></label><div class="eg"><button class="p av">Golfer: ${GOLF[gOf(q)].n}</button><button class="p cd"></button><button class="p bg">Disc bag</button><button class="p te">${teeOf(q).n} tees</button><button class="p h">${q.hand > 0 ? 'Right' : 'Left'}-handed</button>${FB ? `${typeof LIVEON != 'undefined' && LIVEON ? `<button class="p fk">Friend code<small>${u ? frCode(u) : 'Name yourself first'}</small></button>` : ''}<button class="p pc">Save link</button>` : ''}${S.pl.length > 1 ? '<button class="r x">Remove</button>' : ''}</div></div>`;
     d.querySelector('.pn b').textContent = q.name;
     d.querySelector('.cd').textContent = 'Caddie: ' + cadOf(q).n;
     const n = d.querySelector('input[maxlength]');
@@ -242,19 +243,13 @@ function home() {
       courseList();
     });
   p.querySelector('#rnk').onclick = () => ranks(0);
-  p.querySelector('#lv').onclick = () => buildCard();
-  for (const v of invs().slice(0, 2)) p.querySelector('#inv').append(invCard(v));
-  inbox();
   p.querySelector('#car').onclick = () => career();
   p.querySelector('#tour').onclick = () => tourPan();
   p.querySelector('#how2').onclick = () => how();
-  p.querySelector('#plg').onclick = () => plPan();
   if (FB) {
     p.querySelector('#pcu').onclick = pcUse;
     const k = p.querySelector('#pcs');
     if (k) k.onclick = () => pcPan(S.pl.find(q => q.on) || S.pl[0]);
-    const j = p.querySelector('#lvr');
-    if (j) j.onclick = () => liveOpen(S.live.c);
   }
   if (R)
     p.querySelector('#res').onclick = () => {
@@ -265,7 +260,8 @@ function home() {
     const q = {
       id: 'p' + Date.now(),
       name: nickR(),
-      look: S.pl.length % 3,
+      g: 0,
+      look: 0,
       hand: 1,
       on: 1,
       st: {}
@@ -308,7 +304,7 @@ function home() {
 const TINFO = [
     ['Drum and bass', 'D minor'],
     ['Trap, half time', 'E minor'],
-    ['Acid techno', 'A minor'],
+    ['Squelch techno', 'A minor'],
     ['Detroit techno', 'C minor'],
     ['Minimal techno', 'F# minor'],
     ['Warehouse techno', 'D minor'],
@@ -452,7 +448,7 @@ function how(to) {
     if (s) {
       const [alt, w, h, T] = GSHOT[s];
       f.className = 'gs';
-      f.innerHTML = `<img loading="lazy" width="${w}" height="${h}" src="guide/${s}.webp">`;
+      f.innerHTML = `<img loading="lazy" width="${w}" height="${h}" src="guide/${s}.webp?v=1.50">`;
       f.firstChild.alt = alt;
       for (const [n, x, y] of T) {
         const b = document.createElement('b');
@@ -568,12 +564,7 @@ function how(to) {
       d.firstChild
         .getContext('2d')
         .drawImage(
-          artOf({
-            c: COLS[MOLDS.indexOf(m) % 10],
-            g: GFX[1 + (MOLDS.indexOf(m) % 11)],
-            gc: '#2a1a2e',
-            t: ''
-          }),
+          artOf({ m: m.id }),
           0,
           0
         );
@@ -622,6 +613,7 @@ function how(to) {
     );
   });
   COURSES.forEach((c, i) => {
+    if (!KEPT(i)) return;
     const d = document.createElement('button');
     d.className = 'gc';
     d.innerHTML = '<canvas width="900" height="160"></canvas><b></b><span></span>';
@@ -948,7 +940,8 @@ function cards() {
   back(p);
 }
 // ---------- pick a course, look at any hole, practice it
-function courses(c = 1, k = 0) {
+function courses(c = 0, k = 0) {
+  if (!KEPT(c)) return courseList();
   const C = course(c),
     n = C.holes.length,
     LK = typeof crsOpen == 'function',
@@ -1109,7 +1102,7 @@ function courseList(flt = window._cFlt || 'all') {
       Q.append(b);
     };
   const lc = S.course ?? 1;
-  if (COURSES[lc])
+  if (KEPT(lc))
     qc('Last played', COURSES[lc].name, `postcards/${COURSES[lc].id}.webp`, () => courses(lc));
   if (typeof dayPan == 'function' && typeof today == 'function') {
     const D = today();
@@ -1145,6 +1138,7 @@ function courseList(flt = window._cFlt || 'all') {
     const open = !LK || crsOpen(i),
       best = crsBest(i);
     if (
+      !KEPT(i) ||
       (flt == 'open' && !open) ||
       (flt == 'unplayed' && (!open || best != null)) ||
       (flt == 'played' && best == null)
@@ -1170,7 +1164,45 @@ function courseList(flt = window._cFlt || 'all') {
 }
 // ---------- characters: roll a random one, then tweak anything
 
+function golfers(q) {
+  const p = pan(
+    `<h2>${esc(q.name)}: pick a golfer</h2><p>All four golfers are ready.</p><div class="row gl"></div><div class="row bk"></div>`
+  );
+  for (const [i, G] of GOLF.entries()) {
+    const b = document.createElement('button');
+    b.className = gOf(q) == i ? 'y' : 'p';
+    b.disabled = !!G.soon;
+    b.style.opacity = G.soon ? 0.6 : 1;
+    b.innerHTML = `${G.n}<small style="display:block">${G.soon ? 'Coming later. ' : ''}${G.s}</small>`;
+    b.style.width = '100%';
+    b.onclick = () => {
+      pickGolfer(q, i);
+      save();
+      pubMe(q);
+      home();
+    };
+    p.querySelector('.gl').append(b);
+  }
+  btns(p.querySelector('.bk'), [['Back', home]]);
+}
+function dogs(q) {
+  const p = pan(
+    `<h2>${esc(q.name)}'s caddie</h2><div class="row dg"></div><div class="row bk"></div>`
+  );
+  const pick = (l, n) => () => {
+    q.cad = { l, n, v: 'bark' };
+    ensureCad(l);
+    save();
+    home();
+  };
+  btns(p.querySelector('.dg'), [
+    ['Hoss, chocolate lab', pick('C0', 'Hoss'), cadOf(q).l == 'C0' ? 'y' : 'p'],
+    ['Bleu, blue Boston terrier', pick(cadLook(CADS[1][1]), 'Bleu'), cadOf(q).l != 'C0' ? 'y' : 'p']
+  ]);
+  btns(p.querySelector('.bk'), [['Back', home]]);
+}
 function avatar(q, tmp) {
+  return golfers(q);
   let r = null,
     tab = avatar.tab || 0; // v1.43: presets only (the Blender golfers); the builder below is kept but unreachable
   const step = (k, L) => ['s', k, L],
@@ -1430,105 +1462,8 @@ function avatar(q, tmp) {
   show();
 }
 // ---------- caddie generator
-function caddie(q, t) {
-  const c = t || { ...cadOf(q) };
-  let r = isC(c.l) ? parseC(c.l) : { ...CADS[0][1] };
-  const set = (x, n, v) => caddie(q, { l: cadLook(x), n: n ?? c.n, v: v ?? c.v }),
-    p = pan(
-      `<h2>${esc(q.name)}'s caddie</h2><div class="avp"><canvas id="a1" width="200" height="220" aria-label="Caddie, front"></canvas><canvas id="a2" width="200" height="220" aria-label="Caddie, carrying the bag"></canvas></div><div class="row rr"></div><label class="stp">Name <input maxlength="14"></label><h3>Pick one</h3><div id="cg"></div><h3>Backpack</h3><div class="ar"><span>Bag color</span><div class="cw" id="k1"></div></div><div class="ar"><span>Trim color</span><div class="cw" id="k2"></div></div><div class="ar"><span>${r.q ? 'Coat' : 'Fur or skin'}</span><div class="cw" id="k3"></div></div><div class="row en"></div>`
-    );
-  if (AV.bad)
-    p.querySelector('.avp').insertAdjacentHTML(
-      'afterend',
-      '<p class="warn">This browser can not draw new caddies, so Hoss is on the job.</p>'
-    );
-  const n = p.querySelector('.stp input');
-  n.value = c.n;
-  n.oninput = () => (c.n = n.value);
-  btns(p.querySelector('.rr'), [
-    [
-      'Random caddie',
-      () => {
-        const x = rollCad();
-        set(x.r, x.n, x.v);
-      },
-      'y'
-    ],
-    [
-      'Random name',
-      () => {
-        c.n = n.value = nickR();
-      },
-      'p'
-    ]
-  ]);
-  btns(
-    p.querySelector('#cg'),
-    CADS.map(([l, x, nm, v]) => [l, () => set({ ...x }, nm, v), 'p'])
-  );
-  for (const [id, k, L] of [
-    ['#k1', 'pk', PK],
-    ['#k2', 'p2', PK],
-    [
-      '#k3',
-      r.q ? 'c' : 'sk',
-      [
-        '#7a4426',
-        '#3d4a66',
-        '#e0a04a',
-        '#f6f3ea',
-        '#27232f',
-        '#9a94a0',
-        '#6b4428',
-        '#7fd06a',
-        '#8ab4f0',
-        '#e08ad0',
-        '#e07a2e',
-        '#9a7ae0'
-      ]
-    ]
-  ])
-    for (const x of L) {
-      const b = document.createElement('button');
-      b.style.background = x;
-      b.setAttribute('aria-label', k + ' ' + x);
-      b.setAttribute('aria-pressed', r[k] == x);
-      b.onclick = () => set({ ...r, [k]: x });
-      p.querySelector(id).append(b);
-    }
-  const w = avWorker(),
-    m = (caddie.n = (caddie.n || 0) + 1);
-  w?.postMessage({ drop: 'cv' });
-  for (const [id, i] of [
-    ['#a1', 10],
-    ['#a2', 20]
-  ])
-    cadFrame(
-      r,
-      i,
-      k => {
-        if (caddie.n != m) return;
-        const G = p.querySelector(id)?.getContext('2d');
-        if (G) {
-          G.clearRect(0, 0, 200, 220);
-          G.drawImage(k, (200 - k.width) / 2, 220 - k.height - (k.height < 200 ? 6 : 0));
-        }
-      },
-      'cv'
-    );
-  btns(p.querySelector('.en'), [
-    [
-      'Use this caddie',
-      () => {
-        q.cad = { l: cadLook(r), n: (c.n || '').trim() || 'Caddie', v: c.v };
-        ensureCad(q.cad.l);
-        save();
-        home();
-      },
-      'y'
-    ],
-    ['Cancel', home]
-  ]);
+function caddie(q) {
+  return dogs(q);
 }
 // ---------- who are you (asked once, so the board is not full of Oregons)
 function who(then) {
@@ -1538,7 +1473,7 @@ function who(then) {
       `<h2>What should the rankings call you?</h2><label class="stp">Name <input maxlength="14"></label><div class="row"></div>`
     ),
     n = p.querySelector('input');
-  n.value = ['Oregon', 'Sk8r', 'Ace'].includes(q.name) ? '' : q.name;
+  n.value = ['Oregon', 'Sk8r', 'Ace', ...GOLF.map(G => G.n)].includes(q.name) ? '' : q.name;
   n.placeholder = q.name;
   btns(p.querySelector('.row'), [
     [
@@ -1600,6 +1535,11 @@ const vN = v => {
   },
   NEWS = [
     [
+      '1.50',
+      'Four new golfers',
+      'Max Fade, Theo Dialed, Tess Scramble and June Tapin, each with one small strength, plus Hoss and Bleu as caddies. A new disc line, found discs and stamps, harder Alton Baker holes, hole goals and a new home screen. Fewer courses; play with friends and Putting League are gone.'
+    ],
+    [
       '1.46',
       'Those Darn Trees!',
       'Hit a tree and your golfer lets you know about it. Golfers with an old custom look now show as their closest ink golfer everywhere: on boards, the scorecard, the profile card and mid-round.'
@@ -1653,20 +1593,6 @@ const vN = v => {
       () => tourPan()
     ],
     [
-      '1.43',
-      'Putting League gets hills',
-      'Some weekly stations now have raised or sunken baskets, slopes that break your putt and ponds behind the basket. Tricky baskets are worth 1 extra point.',
-      'Putting League',
-      () => plPan()
-    ],
-    [
-      '1.43',
-      'A simpler game',
-      'Park Job is single player first: live rounds and invites are hidden, but cards on one device and duel links still work. Discs are Park Job and MVP only (a retired disc in your bag became the closest one left), golfers are Oregon, Sk8r and Ace, and Events and Shaky hands are gone. Your caddie now chimes in now and then.',
-      '',
-      null
-    ],
-    [
       '1.42',
       'Ink style',
       'A new hand-inked look, on for everyone: golfers and Hoss drawn in Blender, a misty Pacific Northwest forest of firs and maples on the park courses, a galvanised chain basket, hatched shadows, and cream-paper menus with icons. Backhands are now a full X-step: you walk up the tee pad and release at 0.8 s, and short pulls show a shorter reachback. Putts are as quick as before. Prefer the old look? Switch Ink style off under More.',
@@ -1679,32 +1605,11 @@ const vN = v => {
       }
     ],
     [
-      '1.41',
-      "Old McDonald's Farm",
-      "A new 9-hole farm course with barns, silos, hay bales and fences. Old McDonald drives his red tractor beside every hole and has a 30% chance to blow up any disc that flies near him: take 1 and throw again from the same spot. Hide behind the barn. Once a round, tap Hoss: bark and he looks away. The farm's last hole is a Champion career event.",
-      'Play it',
-      () => courses(COURSES.findIndex(c => c.id == 'farm'))
-    ],
-    [
-      '1.40',
-      'Watch out for picnics',
-      'Most holes now have two people picnicking in the fairway. Hit them and it costs a throw, and they will let you know. Hit 10 to earn the Party Crasher picnic trail.',
-      'How to play',
-      () => how('trees')
-    ],
-    [
       '1.40',
       'A new home screen, and faster',
       'Even two-column buttons over a washed-out Pier Park picture, Career next to Play a round with your tier on it, and How to play one tap away. The game also loads sooner on slow connections and How to Play opens about 5 times faster.',
       '',
       null
-    ],
-    [
-      '1.39',
-      'Career opens discs',
-      'Moving up in Career now opens locked discs: Am the putters, Advanced the midranges, Pro the fairways, Champion the drivers. The shot challenges got easier too, so there are two ways in.',
-      'See my career',
-      () => career()
     ],
     [
       '1.39',
@@ -1722,66 +1627,10 @@ const vN = v => {
     ],
     [
       '1.38',
-      'Duel a friend',
-      'After a solo round, send a duel link. Your friend plays the same course, tees, weather and wind on every hole against your score, then can send it back.',
-      '',
-      null
-    ],
-    [
-      '1.38',
       'A full bag and wind advice',
       'Your bag now holds 8 discs. The caddie card reads the wind: in a headwind it picks a more stable disc and tells you how long the hole plays.',
       'Open my bag',
       () => bag(S.pl[0], 0)
-    ],
-    [
-      '1.37',
-      'Five brands in your bag',
-      "MVP, Kastaplast, Innova, Discraft and Discmania: 252 real discs with their published flight numbers. Pick a brand in your bag, or load that brand's ready-made bag.",
-      'Open my bag',
-      () => bag(S.pl[0], 0)
-    ],
-    [
-      '1.37',
-      'Unlock the top discs',
-      'About 1 in 5 discs per category starts locked. Drivers open with 350 ft drives, fairways with S-curves, midranges with parked doglegs, putters with 25 putts from 11 to 33 ft.',
-      'See the challenges',
-      () => how('locker')
-    ],
-    [
-      '1.37',
-      'Clear plastic and blank stamps',
-      'Slide your plastic from solid to clear, and pick Blank stamp for a foil label with your stamp inside it.',
-      'Design a disc',
-      () => bag(S.pl[0], 0)
-    ],
-    [
-      '1.36',
-      'Palm Isles',
-      'A new 9-hole island course of par 4s and 5s. Throw island to island over the sea. Land in the water and it costs one throw, then you play from the drop zone on the last island you were on.',
-      'Play it',
-      () => courses(COURSES.findIndex(c => c.id == 'isle'))
-    ],
-    [
-      '1.36',
-      'Three real courses',
-      "Westmoreland in Eugene, plus Brewster Ridge and Fox Run Meadows at Smugglers' Notch, Vermont, placed from real GPS and real elevation.",
-      'See the courses',
-      () => courses(16)
-    ],
-    [
-      '1.36',
-      'MVP discs',
-      'All 51 MVP discs with their real flight numbers. Open your bag, tap MVP discs, or Load an MVP bag. Every disc now flies to its numbers at every speed.',
-      'Open my bag',
-      () => bag(S.pl[0], 0)
-    ],
-    [
-      '1.36',
-      'Earn your bombers',
-      'Big Dawg, Zoomies, Tug and the 14.5 speed MVP drivers start locked. Unlock them with challenges: 350 ft drives, S-curves and parked doglegs.',
-      'See the challenges',
-      () => how('locker')
     ],
     [
       '1.36',
@@ -1810,13 +1659,6 @@ const vN = v => {
       "Before each drive your caddie shows the hole from above with three lines to pick from: Big drive, Around trouble and the Local's line, each with a flying disc. In PDGA rounds it also warns you about the mando. Tap Caddie lines to open it again.",
       'How it works',
       () => how('g-mando')
-    ],
-    [
-      '1.34',
-      'Real course data from UDisc',
-      'Timber Park now has its real mandos and OB notes. Barfield and Camp Serene hole lengths match UDisc. Real courses no longer get made-up mandos.',
-      'See the courses',
-      () => courses(12)
     ],
     [
       '1.33',
@@ -1854,13 +1696,6 @@ const vN = v => {
       () => songs()
     ],
     [
-      '1.30',
-      'Challenge a friend',
-      'Throw a long drive, stick one near the pin, ace it or drain a long putt, then tap Challenge a friend. Your friends get the same hole and wind, a replay, and three tries to beat it.',
-      'How it works',
-      () => how('g-chal')
-    ],
-    [
       '1.29',
       'Seasons and the Group tab',
       'Four-week seasons on the course of the week, with points, trophies and a Copy for Discord button. The Group tab shows what everyone plays.',
@@ -1880,13 +1715,6 @@ const vN = v => {
       'Night Glow Slap and Zef Tee Box, and the Music screen now reads like an album.',
       'Open music',
       () => songs()
-    ],
-    [
-      '1.27',
-      'Four real Oregon courses',
-      "Whistler's Bend, Dexter Park, Horning's Highland and Timber Park, traced from the real course maps.",
-      'See the courses',
-      () => courses(9)
     ],
     [
       '1.26',

@@ -6,18 +6,17 @@ const GSHOT = {
     585,
     1050,
     [
-      [1, 42, 3],
-      [2, 53, 3],
-      [3, 81, 15],
-      [4, 1, 22],
-      [5, 1, 31],
-      [6, 72, 31],
-      [7, 53, 30],
-      [8, 46, 47],
-      [9, 44, 57],
-      [10, 51, 73],
-      [11, 84, 69],
-      [12, 69, 89]
+      [1, 3, 1],
+      [2, 55, 1],
+      [3, 84, 1],
+      [4, 3, 9],
+      [5, 72, 35],
+      [6, 16, 29],
+      [7, 42, 40],
+      [8, 29, 57],
+      [9, 2, 91],
+      [10, 56, 73],
+      [11, 2, 84]
     ]
   ],
   drive: [
@@ -25,10 +24,10 @@ const GSHOT = {
     585,
     1050,
     [
-      [1, 4, 74],
-      [2, 86, 78],
-      [3, 55, 85],
-      [4, 95, 82]
+      [1, 3, 75],
+      [2, 24, 73],
+      [3, 46, 85],
+      [4, 72, 83]
     ]
   ],
   bag: ['The open disc bag', 585, 1050, []],
@@ -47,10 +46,10 @@ const GSHOT = {
     585,
     1050,
     [
-      [1, 6, 27],
-      [2, 91, 27],
-      [3, 76, 31],
-      [4, 76, 90]
+      [1, 3, 21],
+      [2, 93, 18],
+      [3, 72, 45],
+      [4, 32, 92]
     ]
   ],
   relief: ['The relief question on a tough lie', 585, 1050, []],
@@ -58,19 +57,18 @@ const GSHOT = {
   home: [
     'The home screen',
     585,
-    1140,
+    1170,
     [
-      [1, 6, 27],
-      [2, 6, 40],
-      [3, 6, 52],
-      [4, 50, 52],
-      [5, 6, 63],
-      [6, 50, 63],
-      [7, 6, 74],
-      [8, 50, 74],
-      [9, 6, 82],
-      [10, 50, 82],
-      [11, 6, 91]
+      [1, 6, 14],
+      [2, 6, 33],
+      [3, 6, 43],
+      [4, 6, 57],
+      [5, 50, 57],
+      [6, 6, 69],
+      [7, 6, 78],
+      [8, 50, 78],
+      [9, 6, 85],
+      [10, 6, 93]
     ]
   ],
   career: ['The Career screen', 585, 1140, []],
@@ -88,10 +86,10 @@ const GSHOT = {
     900,
     840,
     [
-      [1, 10, 27],
-      [2, 93, 56],
+      [1, 12, 26],
+      [2, 90, 56],
       [3, 61, 59],
-      [4, 5, 44],
+      [4, 3, 40],
       [5, 9, 80]
     ]
   ],
@@ -288,7 +286,7 @@ const gPad = hand => {
     g.lineWidth = 7;
     g.strokeStyle = PAL.ink;
     g.stroke();
-    g.drawImage(artOf({ c: '#ff3040', g: 'Paw', gc: '#fff', t: '' }), -33, -33, 66, 66);
+    g.drawImage(artOf({ m: 'paisley-par' }), -33, -33, 66, 66);
     g.restore();
     g.font = 'italic 700 16px Poppins,sans-serif';
     g.textAlign = 'center';
@@ -304,7 +302,7 @@ const gMeter = () => {
     [c, g] = mk(W, H),
     c0 = 0.74,
     w = 0.1;
-  g.fillStyle = '#1b1340';
+  g.fillStyle = '#46515d';
   g.fillRect(0, 0, W, H);
   [
     ['Early: weak and off line', '#ff9a5e', 0.45],
@@ -319,7 +317,7 @@ const gMeter = () => {
     g.beginPath();
     g.roundRect(x - 4, y - 4, q + 8, 42, 11);
     g.fill();
-    g.fillStyle = '#0d1b4a';
+    g.fillStyle = '#2f363f';
     g.fillRect(x, y, q, 34);
     g.fillStyle = '#4fd06a';
     g.fillRect(x + q * (c0 - w), y, q * w * 2, 34);
@@ -340,7 +338,7 @@ const gMeter = () => {
 };
 const gWind = () => {
   const [c, g] = mk(460, 130);
-  g.fillStyle = '#2a1f4a';
+  g.fillStyle = '#46515d';
   g.fillRect(0, 0, 460, 130);
   [
     ['Headwind', 3.14, 'More turn, shorter'],
@@ -352,8 +350,8 @@ const gWind = () => {
     g.save();
     g.translate(x, 66);
     g.rotate(a);
-    g.strokeStyle = '#9fd8ff';
-    g.fillStyle = '#9fd8ff';
+    g.strokeStyle = '#f6eddb';
+    g.fillStyle = '#f6eddb';
     g.lineWidth = 7;
     g.lineCap = 'round';
     g.beginPath();
@@ -386,7 +384,7 @@ const LES = [
   [
     'First throw',
     'Pull the big disc straight down, let go, then hold Drive and let go in the gold.',
-    { m: 'goodboy' },
+    { m: 'paisley-par' },
     (o, k) =>
       o.ob
         ? [0, 'That went out of bounds. Pull straight down and wait for the gold.']
@@ -399,7 +397,7 @@ const LES = [
   [
     'Hyzer',
     'Pull down and to the LEFT, then drive. Make it finish at least 20 ft left.',
-    { m: 'hoss' },
+    { m: 'eight-under' },
     (o, k) =>
       k.off * k.s < -20
         ? [1, 'That is a hyzer. Use it to bend around trees.']
@@ -410,7 +408,7 @@ const LES = [
   [
     'Anhyzer',
     'Pull down and to the RIGHT, then drive. Make it finish at least 20 ft right.',
-    { m: 'bellyrub' },
+    { m: 'big-dome' },
     (o, k) =>
       k.off * k.s > 20
         ? [1, 'That is an anhyzer. It bends the other way.']
@@ -420,11 +418,11 @@ const LES = [
   ],
   [
     'Forehand',
-    'Tap Forehand, pull straight down, then drive. It should finish right.',
-    { m: 'mailman' },
+    'Tap FH (Forehand), pull straight down, then drive. It should finish right.',
+    { m: 'late-fade' },
     (o, k) =>
       !o.fh
-        ? [0, 'That was a backhand. Tap the Forehand button first.']
+        ? [0, 'That was a backhand. Tap the FH button first.']
         : k.off * k.s > 3 || o.tree
           ? [1, 'A forehand fades the opposite way from a backhand.']
           : [0, 'Keep the pull straight down so the disc can fade.'],
@@ -434,7 +432,7 @@ const LES = [
   [
     'Roller',
     'Tap Roller, pull straight down hard, then drive. Roll it at least 60 ft.',
-    { m: 'zoomies' },
+    { m: 'endless-glide' },
     (o, k) =>
       !o.rl
         ? [0, 'That one flew. Tap the Roller button first.']
@@ -445,7 +443,7 @@ const LES = [
   [
     'Approach',
     'No meter on this one. Pull, let go, and land inside 33 ft of the basket.',
-    { m: 'goodboy', D: 150 },
+    { m: 'paisley-par', D: 150 },
     (o, k) =>
       o.made || k.left <= 33
         ? [1, o.made ? 'You threw it in!' : `${Math.round(k.left)} ft left. That is Circle 1.`]
@@ -467,7 +465,7 @@ function guide(G) {
     cn = G.esc(G.cad.n),
     fl = (L, o) => gFlights(L, s, o),
     D = n => ({ d: n }),
-    C = G.COURSES,
+    C = G.COURSES.filter((_, i) => KEPT(i)),
     nH = C.reduce((a, c) => a + c.holes.length, 0);
   const num = (...a) => `<ol class="gn">${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
   return [
@@ -490,13 +488,13 @@ function guide(G) {
           'home',
           'The home screen',
           'menu, home',
-          `<i data-s="home"></i>${num('<b>Who’s playing.</b> Switch players on or off, or tap Edit for name, character, caddie, bag and tees.', '<b>Daily hole.</b> One try a day, same hole for everyone.', '<b>Play a round.</b> Pick a course and go.', '<b>Career.</b> Climb from Rec to Champion. The button shows your tier. Each step up opens locked discs.', '<b>Weekend Tour.</b> Three courses every Saturday and Sunday against a computer field.', '<b>Play with friends.</b> Build a card for players on this device, or send a duel link.', '<b>Rankings.</b> Ratings, weekly course and seasons, records, bag tags, group stats.', '<b>Putting League.</b> A weekly putting contest.', '<b>Locker.</b> Trails, plastics, locked discs and lost discs.', '<b>How to play.</b> This guide, with lessons and tutorials.', '<b>Stats, Clips, Help, Settings.</b> Stats and past cards; clips and the Throw Lab; this guide, rules and What’s new; flyover, replays, caddie quips, ink style and music.')}`
+          `<i data-s="home"></i>${num('<b>Golfers.</b> Tap Max Fade, Theo Dialed, Tess Scramble or June Tapin to play as them.', '<b>Who’s playing.</b> Switch players on or off, or tap Edit for name, caddie, bag and tees.', '<b>Daily hole.</b> One try a day, same hole for everyone.', '<b>Career.</b> Climb from Rec to Pro. The button shows your tier. Each step up opens locked discs.', '<b>Weekend Tour.</b> Three courses every Saturday and Sunday against a computer field.', '<b>Play a round.</b> Pick a course and go.', '<b>Rankings.</b> Ratings, weekly course and seasons, records, bag tags, group stats.', '<b>Locker.</b> Trails, plastics, locked discs and lost discs.', '<b>How to play.</b> This guide, with lessons and tutorials.', '<b>Stats, Clips, Help, Settings.</b> Stats and past cards; clips and the Throw Lab; this guide, rules and What’s new; flyover, replays, caddie quips, ink style and music.')}`
         ],
         [
           'screen',
           'What is on the screen',
           'HUD, buttons, map, meter board, setup board',
-          `<i data-s="tee"></i>${num('Your name, the hole, par, and which throw this is.', 'Distance to the basket, wind arrow and speed, weather, and uphill or downhill feet.', 'Pause, scorecard, sound and music. Tap the music button for the next track.', 'Throw type: backhand, forehand, roller or tomahawk.', 'Meter board: power, angle, height and your last throw.', 'Hole map. Yellow is the basket, red is you, blue or purple is water, tan is sand.', 'The yellow arrow floats over the basket.', 'The dots show the first part of the flight, not the finish.', 'You. The stripe on the tee pad is your tee color.', 'Your caddie and disc tag. Tap either one to open the bag.', 'The pull disc. Drag it down to throw.', 'Caddie lines. Opens the caddie card with three ways to play the hole.')}<p>The red X at the top goes home. Your round is saved.</p>`
+          `<i data-s="tee"></i>${num('Your name, the hole, par, and which throw this is.', 'Distance to the basket, wind arrow and speed, weather, and uphill or downhill feet.', 'Menu: pause, scorecard, sound, skip and quit to home.', 'Throw type: BH backhand, FH forehand, RL roller, TH tomahawk. On small phones the full names sit across the top.', 'Hole map. Yellow is the basket, red is you, blue or purple is water, tan is sand.', 'Three goals for each hole. Each one fills in when you reach it.', 'The dots show the first part of the flight, not the finish.', 'You. The stripe on the tee pad is your tee color.', 'Your caddie and disc tag. Tap it, or your caddie, to open the bag.', 'The pull disc. Drag it down to throw.', 'Caddie lines. Opens the caddie card with three ways to play the hole.')}<p>To go home, open the menu and tap Quit to home. Your round is saved.</p>`
         ],
         [
           'controls',
@@ -545,27 +543,27 @@ function guide(G) {
           'tilt',
           'Hyzer, flat and anhyzer',
           'hyzer, anhyzer, tilt, angle, curve, flat',
-          `<i data-d="tilt"></i><p>The angle you release on decides the curve. This is drawn with Good Boy for a ${hn} backhand.</p>${gTab(
+          `<i data-d="tilt"></i><p>The angle you release on decides the curve. This is drawn with Paisley Par for a ${hn} backhand.</p>${gTab(
             ['Release', 'Pull', 'Flight'],
             [
               ['Hyzer', `Down and ${L}`, `Curves ${L}. Safe and easy to repeat`],
               ['Flat', 'Straight down', `Mostly straight, small fade ${L}`],
               ['Anhyzer', `Down and ${Rt}`, `Curves ${Rt}, then may come back`]
             ]
-          )}<p>Try the hyzer flip: throw Fetch or Squirrel hard with a little hyzer. It stands up to flat and flies straight a long way.</p>`,
+          )}<p>Try the hyzer flip: throw Roller Strut or Big Dome hard with a little hyzer. It stands up to flat and flies straight a long way.</p>`,
           'hyz'
         ],
         [
           'forehand',
           'Forehand',
           'forehand, sidearm, flick, backhand',
-          `<i data-d="fh"></i><p>Tap <b>Forehand</b> and every curve flips. A ${hn} forehand fades ${Rt}. It has about 5% less arm speed. Use it when the hole bends ${Rt} and you want a reliable finish that way.</p>`
+          `<i data-d="fh"></i><p>Tap <b>FH</b> (Forehand) and every curve flips. A ${hn} forehand fades ${Rt}. It has about 5% less arm speed. Use it when the hole bends ${Rt} and you want a reliable finish that way.</p>`
         ],
         [
           'roller',
           'Roller',
           'roller, roll, ground shot',
-          `<i data-d="roll"></i><p>Tap <b>Roller</b> and the disc lands on its edge and rolls. Great under branches and into wind.</p>${gUl([`Discs with lots of turn, like Zoomies and Fetch, stand up and curl ${Rt}.`, `Discs with lots of fade, like Mailman, dive ${L}.`, 'Pull sideways to change how upright it lands. Upright drivers roll farthest.', 'Tall grass, snow, sand and bushes kill a roller. Baked ground in a heat wave helps it.', 'Rollers follow the slope of the ground.', 'There are no rollers on the Moon courses.'])}`
+          `<i data-d="roll"></i><p>Tap <b>Roller</b> and the disc lands on its edge and rolls. Great under branches and into wind.</p>${gUl([`Discs with lots of turn, like Endless Glide and Roller Strut, stand up and curl ${Rt}.`, `Discs with lots of fade, like Mailman, dive ${L}.`, 'Pull sideways to change how upright it lands. Upright drivers roll farthest.', 'Tall grass, snow, sand and bushes kill a roller. Baked ground in a heat wave helps it.', 'Rollers follow the slope of the ground.'])}`
         ],
         [
           'height',
@@ -575,7 +573,7 @@ function guide(G) {
             gTab(
               ['Throw it', 'When'],
               [
-                ['Low', 'Under branches, into the wind, at Pier Park'],
+                ['Low', 'Under branches, into the wind'],
                 ['Normal', 'Most drives'],
                 ['High', 'Over bushes and walls, or to land soft near the basket']
               ]
@@ -593,23 +591,6 @@ function guide(G) {
               'Landing inside 11 ft from far away is a <b>park job</b>. It goes in your clips.',
               'Trees and walls between you and the basket turn see-through so you can plan.'
             ])
-        ],
-        [
-          'board',
-          'Reading the shot recap',
-          'recap, launch, carry, turn, fade, meter board, replay',
-          `<i data-s="after"></i>${num('Where it landed, how far it went and how far is left.', 'The recap board.', 'Next throw, replay it from other cameras, or make a GIF.')}${gTab(
-            ['Reading', 'Meaning'],
-            [
-              ['Launch', 'Speed as it left your hand'],
-              ['Peak', 'Highest point above the ground'],
-              ['Air time', 'Seconds in the air'],
-              ['Carry', 'Distance in the air'],
-              ['Skip, roll', 'Extra distance on the ground'],
-              ['Turn', 'How far it moved early in the flight'],
-              ['Fade', 'How far it moved at the end']
-            ]
-          )}`
         ]
       ]
     ],
@@ -629,31 +610,24 @@ function guide(G) {
           gTab(
             ['Situation', 'Good pick'],
             [
-              ['Long open hole', 'Big Dawg or Hoss, full power'],
+              ['Long open hole', 'Eight Under or Endless Glide, full power'],
               ['Straight tunnel, 250 to 330 ft', 'Fetch on a little hyzer, or Leash'],
-              [`Hole bends ${L}`, 'Tug or Mailman'],
-              [`Hole bends ${Rt}`, 'Squirrel or Belly Rub, or a forehand Tug'],
-              ['Strong wind', 'Mailman or Bulldog, kept low'],
-              ['Around 200 ft', 'Good Boy or Heel'],
-              ['Under 150 ft', 'Biscuit or Treat'],
-              ['Putting', 'Sit, Nap or Treat'],
-              ['Roller', 'Zoomies']
+              [`Hole bends ${L}`, 'Wax Line or Late Fade'],
+              [`Hole bends ${Rt}`, 'Roller Strut or Big Dome, or a forehand Wax Line'],
+              ['Strong wind', 'Late Fade or Tree Kick, kept low'],
+              ['Around 200 ft', 'Paisley Par or Tree Kick'],
+              ['Under 150 ft', 'Mandola or Chain Devil'],
+              ['Putting', 'Mandola or Lotus Layup'],
+              ['Roller', 'Roller Strut']
             ]
           ) +
             '<p>Keep one putter in your bag. Putting with a driver cuts the green zone almost in half.</p>'
         ],
         [
           'bag',
-          'Building and designing your bag',
-          'bag, design, stamp, color, graphic, plastic, beat-in, firm, brand, MVP, clear, translucent, blank stamp, eight discs',
-          `<i data-s="bag"></i><p>Your bag holds <b>8 discs</b>. During a hole, tap ${cn} to switch between them. The numbers are on every disc.</p><p><b>To change your bag:</b></p>${gOl(['Home screen, <b>Who’s playing</b>, <b>Edit</b>, <b>Disc bag</b>.', 'Tap a slot at the top to pick which disc to change.', 'Open Drivers, Fairways, Midranges or Putters and tap a disc. A lock means you have not earned it yet.', 'MVP discs are marked <b>MVP</b>. Or tap <b>Load the MVP bag</b> for a ready-made bag: 2 drivers, 2 fairways, 2 midranges and 2 putters.'])}<i data-s="design"></i><p><b>Design it:</b> disc color, graphic color, a graphic, and a stamp of up to 8 letters. Pick <b>Blank stamp</b> for an empty foil label with your stamp inside it. Slide <b>Plastic</b> from Solid to Clear to make see-through plastic.</p><i data-s="plastic"></i>${gTab(
-            ['Plastic', 'Change', 'How to get it'],
-            [
-              ['Stock', 'None', 'You start with it'],
-              ['Beat-in', '1 more turn, 1 less fade', 'Make 150 throws'],
-              ['Firm', '1 less turn, 1 more fade', 'Hit 25 fairways']
-            ]
-          )}`
+          'Your bag',
+          'bag, disc, discs, flight trail, eight discs',
+          `<p>Your bag holds <b>8 discs</b> from a line of 12. During a hole, tap ${cn} to switch between them. The numbers are on every disc.</p><p><b>To change your bag:</b></p>${gOl(['Home screen, <b>Who’s playing</b>, <b>Edit</b>, <b>Disc bag</b>.', 'Tap a slot at the top to pick which disc to change.', 'Open Drivers, Fairways, Midranges or Putters and tap a disc.', 'Pick a flight trail if you like.'])}`
         ]
       ]
     ],
@@ -694,8 +668,8 @@ function guide(G) {
       [
         [
           'trees',
-          'Trees, bushes and picnics',
-          'tree, bush, branches, woods, firs, barrels, stone oaks, picnic, blanket, penalty',
+          'Trees and bushes',
+          'tree, bush, branches, woods, firs, barrels, stone oaks, penalty',
           '<i data-d="bush"></i>' +
             gUl([
               'Trunks stop a disc cold.',
@@ -703,16 +677,14 @@ function guide(G) {
               'Broadleaf trees are open underneath. Keep it under about 10 ft.',
               'Pines have branches almost to the ground.',
               'Bushes are only about 5 ft tall. Throw over them, never through them.',
-              '<b>Picnics.</b> On most holes, two people are having a picnic on a checkered blanket in the fairway. Hit them and it costs one penalty throw: play it from where it stopped. They will let you know about it. Hit 10 to earn the Party Crasher picnic trail.',
               'Trees are in the same place for everyone, every time.'
-            ]) +
-            '<i data-s="picnic"></i>'
+            ])
         ],
         [
           'sand',
           'Sand, dust and slag',
           'sand, bunker, trap, hazard, dust pit, slag',
-          '<i data-d="sand"></i><p>A disc that lands in sand stops dead. In <b>Casual</b> rounds your next throw loses 18% of its power. In <b>PDGA</b> rounds sand is a hazard: 1 stroke, play it where it lies, with full power. The Moon has dust pits and the Steelworks has slag. Same rules.</p>'
+          '<i data-d="sand"></i><p>A disc that lands in sand stops dead. In <b>Casual</b> rounds your next throw loses 18% of its power. In <b>PDGA</b> rounds sand is a hazard: 1 stroke, play it where it lies, with full power.</p>'
         ],
         [
           'puddle',
@@ -768,7 +740,7 @@ function guide(G) {
           'mando',
           'Mandatories and drop zones',
           'mando, mandatory, drop zone, arrow, caddie card, line, shot shape',
-          '<i data-d="mando"></i><p>Only in PDGA rounds. About half the holes have an arrow on a tree. Pass it on the side the arrow points to. The Moon, the Steelworks and Big Drive have none. Miss it and you add 1 stroke and play from the yellow drop zone. Real courses only use the mandos listed on UDisc.</p><p><b>Caddie card.</b> Before each drive your caddie pops up a map of the hole with three lines: Big drive, Around trouble and the Local\'s line. Tap a button to watch that line, with a note on the shot. On a mando hole it says which side to pass, and every line goes the right way. For each line it picks a disc from your bag, says backhand or forehand, and tells you how far it plays once the hill is counted. Tap Use to load that disc and throw. Tap Caddie lines on the tee to open it again, or turn off the pop-up on the card.</p>'
+          '<i data-d="mando"></i><p>Only in PDGA rounds. About half the holes have an arrow on a tree. Pass it on the side the arrow points to. Miss it and you add 1 stroke and play from the yellow drop zone. Real courses only use the mandos listed on UDisc.</p><p><b>Hole goals.</b> Every hole has three: a birdie, a drive that hits the gap (no tree, on the fairway), and a throw that stops inside 15 ft. The tee shows which ones you have. They are saved with your player.</p><p><b>Caddie card.</b> On a drive, tap Caddie lines and your caddie shows a map of the hole with three lines: Big drive, Around trouble and the Local\'s line. Tap a button to watch that line, with a note on the shot. On a mando hole it says which side to pass, and every line goes the right way. For each line it picks a disc from your bag, says backhand or forehand, and tells you how far it plays once the hill is counted. Tap Use to load that disc and throw. Close the card with Throw. It stays closed until you tap Caddie lines, unless you turn on Pop up each hole.</p>'
         ],
         [
           'hills',
@@ -782,7 +754,7 @@ function guide(G) {
           'wind, headwind, tailwind, crosswind, gust',
           '<i data-d="wind"></i><p>The arrow next to the wind speed shows which way it blows compared to where you are facing. Up means it is behind you. Wind is the same for everyone on the hole.</p>' +
             gUl([
-              'Into the wind, throw lower with an overstable disc like Mailman.',
+              'Into the wind, throw lower with an overstable disc like Late Fade.',
               'With the wind behind you, use a glidey, high-turn disc.',
               'Windy and Storm rounds have gusts that change as you let go.'
             ]) +
@@ -797,7 +769,7 @@ function guide(G) {
           'wx',
           'All 8 kinds of weather',
           'weather, rain, storm, snow, fog, heat wave, night glow, windy, clear, real weather, live weather',
-          `<p>Weather is random each round, with even odds and never the same twice in a row. You can pick one when you choose a course. Bad weather adds points to your round rating.</p><p><b>Real weather now.</b> On real courses (Riverbend, Barfield, Pier Park, Whistler\'s Bend, Dexter, Horning\'s Highland, Timber Park) you can pick the real weather. The game checks the current conditions there and plays it: rain is rain, and the wind blows from its real direction on every hole. If the weather cannot be reached, the round uses random weather.</p><div id="gwx"></div>`
+          `<p>Weather is random each round, with even odds and never the same twice in a row. You can pick one when you choose a course. Bad weather adds points to your round rating.</p><p><b>Real weather now.</b> On real courses (Westmoreland, Camp Serene, Alton Baker, Dexter) you can pick the real weather. The game checks the current conditions there and plays it: rain is rain, and the wind blows from its real direction on every hole. If the weather cannot be reached, the round uses random weather.</p><div id="gwx"></div>`
         ]
       ]
     ],
@@ -807,104 +779,20 @@ function guide(G) {
         [
           'courses',
           'Course guide',
-          'Old McDonalds Farm, Farmers Field, farm, Palm Isles, Westmoreland, Smugglers Notch, Brewster Ridge, Fox Run, island, Hoss Meadows, Riverbend, Barfield, Steelworks, Moon, Big Drive, Champoeg, Pier Park, Whistlers Bend, Dexter, Hornings Highland, Timber Park, Estacada, Alton Baker, Eugene, Camp Serene, Noti, Roseburg, Umpqua, reservoir, course map',
-          `<p>${C.length} courses, ${nH} holes. Tap a course to see its map and practice any hole.</p><div id="gco"></div>`
+          'Hoss Meadows, Westmoreland, Camp Serene, Alton Baker, Dexter, Eugene, Noti, course map',
+          `<p>5 courses. Tap a course to see its map and practice any hole.</p><div id="gco"></div>`
         ],
         [
           'meadows',
-          'How to play Hoss Meadows and Barfield',
+          'How to play Hoss Meadows',
           'short course, par 3 course',
-          '<p><b>Hoss Meadows</b> is the place to learn. Hole 1 is open and has no water or sand. Holes 6 and 9 are a par 4 and a par 5: throw to the middle of the fairway, not at the basket.</p><p><b>Barfield Crescent</b> is 18 short par 3s. The first holes are open, then it gets tight. Leave the drivers alone. A straight fairway disc or midrange at 80% gives you a putt on almost every hole.</p>'
-        ],
-        [
-          'river',
-          'How to play Riverbend',
-          'long course, river, par 4, par 5',
-          '<p>Two long courses along the river. Most holes need two good throws before a putt, so plan both.</p>' +
-            gUl([
-              'Off the tee, throw to where the fairway bends, so the next throw is open.',
-              'The river and the roads are out of bounds. Curve the disc away from them, never over them.',
-              'Distance pays here. Carry Big Dawg or Zoomies, plus one disc that always fades.',
-              'Short arms can move to the white or red tees.'
-            ])
-        ],
-        [
-          'steel',
-          'How to play the Steelworks',
-          'bank shot, ricochet, wall, container',
-          '<i data-d="steel"></i><p>A concrete wall blocks the straight line. Aim at the yellow <b>BANK</b> panel and the disc bounces to the basket. The dots show the bounce. Containers and gray concrete kill your speed.</p>'
-        ],
-        [
-          'beach',
-          'How to play the beach courses',
-          'beach, obstacle, hoop, star, buoy, driftwood, pier, roller, turnstile, gate, sliding door, Boardwalk Beach, Breakwater Beach, Riptide Gauntlet',
-          `<p>Three 6-hole obstacle courses on the beach. Each one opens with Career:</p>${gTab(
-            ['Course', 'Tier', 'What is on it'],
-            [
-              [
-                'Boardwalk Beach',
-                'Rec',
-                'Short holes, wide gaps, buoys, a lifeguard tower, a surfboard rack to bank off, one swinging gate'
-              ],
-              [
-                'Breakwater Beach',
-                'Advanced',
-                'Narrow gaps, a pier to throw under, a turnstile, a sliding screen, the sea'
-              ],
-              [
-                'Riptide Gauntlet',
-                'Champion',
-                'Long holes, moving gates, two turnstiles, sliding doors, small hoops'
-              ]
-            ]
-          )}${gUl(['<b>Driftwood screens</b> and the <b>lifeguard tower</b> stop the disc. Throw over them, through the gap, or shape it around.', '<b>Buoys</b> are round. Bend your throw past them.', 'The yellow <b>bank</b> panels bounce the disc like at the Steelworks.', 'The <b>pier</b> deck is 8 ft up. Throw low or roll it under, or loft it over the top.', '<b>Gates, turnstiles and sliding doors move.</b> Watch them, then time your throw.', '<b>Gold hoops</b> are bonus stars. Fly through one and get a ⭐. Each hoop counts once per hole. Stars never change your score. The scorecard shows your stars, and each course keeps your best.'])}`
-        ],
-        [
-          'moon',
-          'How to play the Moon courses',
-          'gravity, vacuum, moon physics, quarter mile',
-          '<i data-d="moon"></i>' +
-            gTab(
-              ['', 'The Moon', 'Moon Champoeg'],
-              [
-                ['Gravity', 'One sixth', '40%'],
-                ['Air', 'None', 'Thin'],
-                ['Disc choice', 'Does not matter', 'Matters a little'],
-                ['Wind', 'None', 'None'],
-                ['Best height', 'About 45° for distance', 'About 20°']
-              ]
-            ) +
-            '<p>On The Moon a flight is a pure arc, so it is all about power and height. Hole 9 is exactly a quarter mile.</p>'
-        ],
-        [
-          'big',
-          'How to play Big Drive',
-          'safe zone, go zone, risk',
-          '<i data-d="big"></i><p>Blue flags are the <b>SAFE</b> zone. Gold flags are <b>GO</b>: a shorter next throw, with water or out of bounds if you miss. Go for it with the wind behind you or when you are losing.</p>'
-        ],
-        [
-          'pier',
-          'How to play Pier Park',
-          'fir, tunnel, low shot',
-          '<i data-d="pier"></i><p>The firs have bare trunks up to about 40 ft and thick branches above. Keep it low, pick a gap, and throw a straight disc at 80% power. Streets are out of bounds. Dirt paths are safe.</p>'
-        ],
-        [
-          'isle',
-          'How to play Palm Isles',
-          'island, sea, water, drop zone, palm, par 4, par 5',
-          `<p><b>Palm Isles</b> is 9 par 4s and 5s, thrown island to island over the sea. Land in the water and it costs one throw, then you play from the drop zone on the last island you stood on. Placement beats power: pick the biggest part of the next island, not the basket, and lay up when the carry is long. On the front nine, your player takes a short breather on a bench after hole 3. Tap <b>Skip</b> to go straight on.</p>`
+          '<p><b>Hoss Meadows</b> is the place to learn. Hole 1 is open and has no water or sand. Holes 6 and 9 are a par 4 and a par 5: throw to the middle of the fairway, not at the basket.</p>'
         ],
         [
           'real3',
-          'Westmoreland and Smugglers’ Notch',
-          'Westmoreland, Eugene, Smugglers Notch, Vermont, Brewster Ridge, Fox Run Meadows, real course',
-          `<p>These are placed from real GPS and real elevation. <b>Westmoreland</b> in Eugene is 9 short, tree-lined par 3s: keep it low and straight. <b>Brewster Ridge</b> at Smugglers’ Notch, Vermont is 18 tight wooded holes with rock walls and out-of-bounds notes on the tee signs. <b>Fox Run Meadows</b> is long and open with wind and out-of-bounds stakes: power holes, so bring your longest drivers.</p>`
-        ],
-        [
-          'farm',
-          "How to play Old McDonald's Farm",
-          'farm, farmer, Old McDonald, tractor, shotgun, skeet, explode, ka-blam, barn, silo, hay, fence, Farmers Field',
-          `<i data-s="farm"></i><p><b>Old McDonald's Farm</b> is 9 holes through a working farm: red barns, silos, hay bales and fences. Old McDonald drives his red tractor back and forth in his field, off to one side of every hole, with a cartoon shotgun. When your disc flies within his range, he has a <b>30% chance</b> to hit it. If he does, the disc <b>explodes</b>: one penalty throw, and you <b>throw again from the same spot</b>.</p>${gUl(['<b>Keep away from him.</b> He only reaches discs within about 135 ft of his tractor. Watch which side he is on and where he is driving before you throw.', '<b>Hide.</b> He cannot shoot through the barn or a silo. Put them between him and your line.', '<b>Stay really low.</b> A disc skimming under about 5 ft is safe.', 'Fences are low wooden rails: discs hop over them. Hay bales stop a disc dead.', '<b>Hoss can help.</b> Once a round, tap <b>Hoss: bark</b> before a throw. Old McDonald looks the other way and does not shoot at that throw.', 'The last hole, Farmhouse Porch, is also a Champion event in Career: par or better wins it.'])}`
+          'How to play Westmoreland',
+          'Westmoreland, Eugene, real course',
+          `<p><b>Westmoreland</b> in Eugene is 9 short, tree-lined par 3s, placed from real GPS and elevation. Keep it low and straight.</p>`
         ]
       ]
     ],
@@ -999,18 +887,12 @@ function guide(G) {
           'party',
           'Party mode',
           'party, power, squirrel, butterfingers, mud, rocket, magnet, wind machine, caddie carry',
-          '<i data-s="party"></i><p>Everyone gets one power on every hole. Tap the purple button on your turn. Not rated, so be mean.</p>' +
+          '<i data-s="party"></i><p>Everyone gets one power on every hole. Tap the orange button on your turn. Not rated, so be mean.</p>' +
             gTab(
               ['Power', 'What it does'],
               POW.slice(1).map(x => [`<b>${x[0]}</b>`, x[1]])
             ) +
             '<p>If the target is putting, Butterfingers, Wind machine and Mud all shrink the green zone. A power you do not use is gone on the next hole. Playing alone, you only get the helpful ones.</p>'
-        ],
-        [
-          'friends',
-          'Play with friends',
-          'multiplayer, card, pass and play, card builder, duel, together',
-          `<i data-s="build"></i><p>Everyone on one phone or computer:</p>${gOl(['Tap <b>Play with friends</b>.', 'Tap everyone’s name under <b>On this device</b> (up to 6).', 'Pick the course, weather, rules and format, then tap <b>Start round</b>.', 'Pass it around. Each player throws in turn, and nobody waits on another phone.'])}<p>Playing apart? After a solo round, send a <b>Duel</b> link: your friend plays the same course, weather and wind against your scores whenever they like.</p>`
         ],
         [
           'training',
@@ -1022,48 +904,32 @@ function guide(G) {
           'tomahawk',
           'Tomahawk',
           'tomahawk, overhand, overhead, upside down',
-          `<p>Tap <b>Tomahawk</b> to throw overhand. The disc goes up high, bends ${L} and dives nose first. It does not skip or roll.</p>${gUl(['Use it to get over tall trouble, like a wall or a row of bushes.', 'It flies about half as far as a backhand drive.', 'Aim a little ' + Rt + ' of where you want it, because it bends ' + L + '.', 'Not on the Moon courses.'])}`
+          `<p>Tap <b>TH</b> (Tomahawk) to throw overhand. The disc goes up high, bends ${L} and dives nose first. It does not skip or roll.</p>${gUl(['Use it to get over tall trouble, like a wall or a row of bushes.', 'It flies about half as far as a backhand drive.', 'Aim a little ' + Rt + ' of where you want it, because it bends ' + L + '.'])}`
         ],
         [
           'career',
           'Career',
-          'career, tiers, Rec, Am, Advanced, Pro, Champion, target score, move up, unlock, locked course, ladder, badge',
+          'career, tiers, Rec, Am, Pro, target score, move up, unlock, locked course, ladder, badge',
           `<i data-s="career"></i>${gOl(['On the home screen, tap <b>Career</b>.', 'Open your tier. Each event shows the course, tees, weather, rules and a <b>target score</b>.', 'Tap <b>Play</b>. It is a normal solo round with those settings.', 'Finish at or under the target to win the event. Your best score is saved.', 'Win <b>2 of the 3</b> events in a tier to move up.'])}${gTab(
             ['Tier', 'What it is like', 'Moving up here opens'],
             [
               [
                 'Rec',
                 'Red tees, nice weather',
-                'You start with Hoss Meadows, Westmoreland, The Steelworks and Barfield Crescent, 13 Park Job discs and the MVP bag'
+                'You start with Hoss Meadows, Westmoreland, Camp Serene, the putters and midranges'
               ],
               [
                 'Am',
                 'White tees, some wind',
-                'Riverbend West, Camp Serene, Palm Isles, Alton Baker. Tug and the MVP putters'
-              ],
-              [
-                'Advanced',
-                'Blue tees, PDGA rules',
-                'Riverbend East, Pier Park, Brewster Ridge, Big Drive. Zoomies and the MVP midranges'
+                'Alton Baker and the fairway drivers'
               ],
               [
                 'Pro',
-                'Tour conditions, par is the cut',
-                "Whistler's Bend, Dexter Park, Fox Run Meadows, The Moon. The MVP fairways and drivers up to speed 11"
-              ],
-              [
-                'Champion',
-                'Storms, the Moon and big woods',
-                "Timber Park, Moon Champoeg, Horning's Highland, Old McDonald's Farm. Big Dawg and the fastest MVP drivers"
+                'Blue tees, PDGA rules',
+                'Dexter Park, and the distance drivers'
               ]
             ]
-          )}<p>Every course shows its tier badge. A locked course shows a lock in the course list. A course you have already played stays open. Daily challenges, events, duels and challenge links play any course. Locked discs can also be opened early with their shot challenge in the Locker.</p><p>Events count like any round, so they add to your stats and rating. Play an event again any time to beat your best.</p>`
-        ],
-        [
-          'duel',
-          'Duel a friend',
-          'duel, 1v1, head to head, versus, link, send it back, async',
-          `<i data-s="duel"></i>${gOl(['Finish a solo round. Practice and party rounds do not count.', 'On the scorecard, tap <b>Duel a friend</b>, then <b>Copy for Discord</b>.', 'Paste it in the channel or send it to one person.', 'They tap <b>Play the duel</b>. They get the same course, the same tees, the same weather and the same wind on every hole that you had.', 'During their round a badge shows the standing, like “2 up after 5”. Your scores sit on their scorecard as a row.', 'When they finish, they see who won and can tap <b>Send it back</b> so you can try to beat them.'])}<p>Duels need no account and no shared board: everything is in the link, so anyone who has it can play.</p>`
+          )}<p>Every course shows its tier badge. A locked course shows a lock in the course list. A course you have already played stays open. Daily holes and events use these five courses. Locked discs can also be opened early with their shot challenge in the Locker.</p><p>Events count like any round, so they add to your stats and rating. Play an event again any time to beat your best.</p>`
         ],
         [
           'daily',
@@ -1081,19 +947,6 @@ function guide(G) {
                 ['⛓️', 'In the basket']
               ]
             )
-        ],
-        [
-          'league',
-          'Putting League',
-          'league, station, money disc, season, points',
-          '<i data-s="league"></i><p>Three stations, four putts at each. Tap the basket you want before every putt.</p>' +
-            gUl([
-              'Farther baskets are worth more, 1 to 4 points. Blocked ones add 1.',
-              'Pick your shot: straight, around left, over, or around right.',
-              'Let go when the bar is in the green and the arrow is in its band.',
-              'The fourth disc counts double. Making all four earns a bonus.',
-              'New layout every Monday. Your best night each week earns league points. A season is 10 weeks.'
-            ])
         ],
         [
           'lab',
@@ -1128,12 +981,6 @@ function guide(G) {
           "<p>Each week has one course. The best rated round there by Sunday midnight Pacific wins the week. Play it as often as you like. See Rankings, This week.</p><p><b>Seasons.</b> Four weeks make a season. Every week gives points: 1st 10, 2nd 7, 3rd 5, 4th 4, 5th 3, and 2 for everyone else who plays the week's course. Most points after four weeks wins the season. Weekly wins and season titles show in your profile under Trophies. Tap <b>Copy for Discord</b> on This week to paste the standings in the group chat.</p><p><b>Group.</b> The Group tab shows what everyone plays: rounds per week, the most played courses, daily hole players and what time people play.</p>"
         ],
         [
-          'chal',
-          'Challenges: beat this throw',
-          'challenge, beat, dare, friend, link, drive, closest, putt, ace',
-          `<p>After a long drive (250 ft or more), a tee shot that lands within 60 ft of the basket, an ace, or a made putt from 25 ft or more, tap <b>Challenge a friend</b>. Copy the message into Discord. Whoever opens the link gets the same hole, the same spot, the same weather and wind, a replay of your throw, and three tries to beat it.</p><p>When they finish, they can copy a reply for the channel. If they beat you, they can send their best throw straight back as a new challenge. Challenges are practice: they do not change ratings. They work without the shared board, so anyone with the link can play.</p>`
-        ],
-        [
           'tags',
           'Bag tags',
           'bag tag, tag, challenge, ladder',
@@ -1147,6 +994,17 @@ function guide(G) {
           )}<p>Ties keep their tags. Party rounds do not count.</p>`
         ],
         [
+          'finds',
+          'Found discs and stamps',
+          'found disc, lost and found, phone, owner, stamp, ransom note',
+          gOl([
+            'Now and then somebody’s lost disc is lying by the fairway as you walk up to your next throw. At most one a round, in about 1 round in 3.',
+            'Tap <b>Pick it up</b>. If it has a number, you call the owner and pick a reply. You earn their stamp.',
+            'No number? Drop it in the lost-and-found box. Every 3 drop-offs earn a stamp.',
+            'The stamp goes on the disc you last threw. It only changes how the disc looks. See your collection in the <b>Locker</b>.'
+          ]) + '<p>No finds in Hoss Meadows, lessons, training or one-hole events.</p>'
+        ],
+        [
           'locker',
           'Locker and trails',
           'locker, unlock, trail, reward',
@@ -1154,13 +1012,7 @@ function guide(G) {
             ['Reward', 'How to earn it'],
             UNL.map(x => [x[1], x[2]])
           ) +
-            '<p>Put trails and plastics on a disc under Edit, Disc bag.</p><p><b>Locked discs.</b> About 1 disc in 5 per brand and type starts locked. There are two ways to open each group, and either one works: do the challenge in the table, or move up in Career. Am opens the putters, Advanced the midranges, Pro the fairways and Zoomies, Champion the drivers and Big Dawg. A disc already in your bag always stays usable.</p>'
-        ],
-        [
-          'lost',
-          'Lost discs',
-          'hidden disc, sparkle, collect, treasure',
-          `<i data-d="lost"></i><p>Three holes on every course hide an old disc in the rough, 27 in all. Look for the white sparkle. Land within 30 ft, in bounds, and ${cn} digs it up. Practice throws count, so use Practice this hole.</p>`
+            '<p>Put a trail on a disc under Edit, Disc bag. Fairway drivers open when you win Rec in Career, distance drivers when you win Am.</p>'
         ],
         [
           'stats',
@@ -1187,9 +1039,9 @@ function guide(G) {
       [
         [
           'player',
-          'Character and caddie',
+          'Golfer and caddie',
           'character, avatar, caddie, dog, lefty, left-handed',
-          '<p>Home screen, <b>Who’s playing</b>, <b>Edit</b>. Pick one of the three golfers: Oregon, Sk8r or Ace. They are built and lit in Blender. Your caddie can be a dog, cat, alien, sasquatch, robot and more. You can name them, and they bark, meow, growl or beep. Set left or right-handed here too.</p>'
+          '<p>Tap a golfer on the home screen. Max Fade throws a little farther, Theo Dialed is steadier from mid field, Tess Scramble gets out of trouble better and June Tapin putts a little better. Each golfer keeps one player. Change the name, caddie, bag or hand under <b>Who’s playing</b>, <b>Edit</b>.</p>'
         ],
         [
           'codes',
@@ -1314,8 +1166,8 @@ const GDRAW = {
   roll: G =>
     gFlights(
       [
-        ['Zoomies', '#ffe04a', { d: [12, 5, -3, 2], roll: 1, loft: 0.03 }],
-        ['Mailman', '#ff9a5e', { d: [10, 4, 0, 4], roll: 1, loft: 0.03 }]
+        ['Endless Glide', '#ffe04a', { d: [12, 6, -3, 1], roll: 1, loft: 0.03 }],
+        ['Late Fade', '#ff9a5e', { d: [13, 4, 0, 4], roll: 1, loft: 0.03 }]
       ],
       G.q.hand
     ),

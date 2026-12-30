@@ -19,7 +19,7 @@ const $ = q => document.querySelector(q),
     '#b9c0de',
     '#2a1a2e'
   ];
-const VER = '1.46'; // shown on the home page. Change it with every update.
+const VER = '1.50'; // shown on the home page. Change it with every update.
 const COURSES = [
     {
       id: 'meadows',
@@ -185,29 +185,54 @@ realFix();
 COURSES.forEach((C, c) => {
   C.yard = pickYard(C.holes, c);
 });
-const cadOf = p => p?.cad || { l: 'C0', n: 'Hoss', v: 'bark' }, // The bag holds 8 discs. Older 4-disc bags keep their discs and get the missing slots filled from the default bag.
+// PLAN step 1: only these courses are shown. The others stay in COURSES so old rounds, links and saves still open.
+const KEEP = ['meadows', 'wml', 'cse', 'abk', 'dex'],
+  KEPT = i => KEEP.includes(COURSES[i]?.id);
+// Harder holes: Alton Baker 4, 10 and 13 get a tighter fairway and trees in the landing area. Delete this block to undo.
+for (const i of [3, 9, 12]) {
+  const h = COURSES.find(c => c.id == 'abk').holes[i];
+  h.hard = 1;
+  h.w = Math.round(h.w * 0.7);
+}
+// Four golfers, one small strength each. each has their own art (june.js, tess.js, theo.js).
+const GOLF = [
+    { n: 'Max Fade', look: 0, art: 'max-art/portrait.png', sk: 'far', s: 'Distance: throws a little farther' },
+    { n: 'Theo Dialed', look: 5, art: 'theo-art/portrait.png', sk: 'mid', s: 'Mid field: approach throws stray and drift a little less' },
+    { n: 'Tess Scramble', look: 4, art: 'tess-art/portrait.png', sk: 'trb', s: 'Trouble: loses less out of bushes, sand and trees' },
+    { n: 'June Tapin', look: 3, art: 'june-art/portrait.png', sk: 'put', s: 'Putting: a slightly bigger make zone' }
+  ],
+  gOf = q => (GOLF[q?.g] && !GOLF[q.g].soon ? q.g : 0),
+  skOf = q => GOLF[gOf(q)].sk;
+// choosing a golfer. A player still named after a golfer takes the new golfer's name; typed names stay.
+function pickGolfer(q, i) {
+  if (GOLF.some(G => G.n == q.name)) q.name = GOLF[i].n;
+  q.g = i;
+  q.look = GOLF[i].look;
+}
+// only Hoss and Bleu are offered; any other saved caddie shows as Hoss and keeps its name
+const cadOf = p => {
+    const c = p?.cad;
+    return c && dogOf(parseC(c.l)) == 1 ? c : { l: 'C0', n: c?.n || 'Hoss', v: c?.v || 'bark' };
+  }, // The bag holds 8 discs. Older 4-disc bags keep their discs and get the missing slots filled from the default bag.
   BAGN = 8,
   BAG0 = () =>
     [
-      ['hoss', '#ff3040', 'Paw', '#ffffff', 'HOSS'],
-      ['fetch', '#ff8a2e', 'Bolt', '#2a1a2e', ''],
-      ['goodboy', '#22c8c0', 'Bone', '#ffffff', ''],
-      ['treat', '#ffe04a', 'Heart', '#ff3040', ''],
-      ['mailman', '#2f6fe0', 'Star', '#ffffff', ''],
-      ['leash', '#1f7a45', 'Stripes', '#ffe04a', ''],
-      ['heel', '#8a4ae0', 'Target', '#ffffff', ''],
-      ['nap', '#f6f3ea', 'Swirl', '#2f6fe0', '']
-    ].map(([m, c, g, gc, t]) => ({ m, c, g, gc, t })),
+      'eight-under', 'roller-strut', 'paisley-par', 'mandola', 'late-fade', 'gap-vortex', 'big-dome', 'lotus-layup'
+    ].map(m => ({ m, c: mold(m).c, g: 'Plain', gc: '#ffffff', t: '' })),
   bagOf = p => {
+    for (const d of p.bag || []) if (d.tr == 11) delete d.tr; // the picnic trail is gone
     if (!Array.isArray(p.bag) || !p.bag.length) p.bag = BAG0();
     else {
-      const sw = [];
+      const sw = [],
+        used = new Set(p.bag.map(d => d.m));
       for (const d of p.bag) {
-        const r = retiredSwap(d.m);
+        const r = retiredSwap(d.m, used);
         if (r) {
           sw.push(r.from.name + ' → ' + r.to.name);
-          d.m = r.to.id;
+          used.add((d.m = r.to.id));
+          Object.assign(d, { c: r.to.c, g: 'Plain', t: '' });
           delete d.v;
+          delete d.op;
         }
       }
       if (sw.length)
@@ -215,7 +240,7 @@ const cadOf = p => p?.cad || { l: 'C0', n: 'Hoss', v: 'bark' }, // The bag holds
           save();
           tip(
             `${p.name}'s bag: ${sw.length == 1 ? 'a disc was' : sw.length + ' discs were'} retired`,
-            `Park Job now carries only its own discs and MVP. Swapped for the closest flyer: ${sw.join(', ')}.`
+            `Park Job has a new line of 12 discs. Swapped for the closest flyer: ${sw.join(', ')}.`
           );
         }, 900);
       if (p.bag.length != BAGN) {
@@ -223,13 +248,19 @@ const cadOf = p => p?.cad || { l: 'C0', n: 'Hoss', v: 'bark' }, // The bag holds
         p.bag = [...p.bag, ...D].slice(0, BAGN);
       }
     }
+    if (S.pl.includes(p)) {
+      careerBag(p);
+      for (const d of p.bag)
+        if (p.stm?.[d.m]) d.mk = p.stm[d.m];
+        else delete d.mk;
+    }
     return p.bag;
   };
 let S = {
   v: 1,
   t: 0,
   pl: [
-    { id: 'p1', name: 'Oregon', look: 0, hand: 1, on: 1, st: {} },
+    { id: 'p1', name: 'Max Fade', look: 0, hand: 1, on: 1, st: {} },
     { id: 'p2', name: 'Sk8r', look: 1, hand: 1, on: 0, st: {} },
     { id: 'p3', name: 'Ace', look: 2, hand: -1, on: 0, st: {} }
   ],
@@ -590,10 +621,7 @@ function turn() {
         ? tee[0]
         : left.sort((a, b) => toB(h, R.st[b].lie) - toB(h, R.st[a].lie))[0];
     hold = 0;
-    h.ld =
-      !h.sea && R.tut == null && !R.st[R.cur].w && !P(R.cur).st[ldKey(R.course, R.hole)]
-        ? ldAt(h, R.course, R.hole)
-        : null;
+    findSpot(h);
     if (h.yd) ensureCad(GDOG);
   }
   if (!lab && R.pt && me().fx == 3) {
@@ -662,6 +690,7 @@ function turn() {
     !(R.live && R.players[R.cur] != LV?.me.uid)
   ) {
     const md = PDON && h.md;
+    if (!md && goalsOn(h)) goalFlash();
     if (md) $('#msg').textContent = `Mando: pass ${mdSide(h)} of the yellow arrow`;
     const cc = () =>
       caddieCard(h, s.lie, P(R.cur).hand, md ? 1 : 0, cadOf(P(R.cur)).n, {
@@ -693,8 +722,9 @@ function turn() {
       };
       $('#act').append(b);
     }
+    // closed until the Caddie lines button, unless the player turned the pop-up on from the card
     const k = R.course + '_' + R.hole + '_' + R.cur;
-    if (R.mcd != k && (S.cad !== 0 || md) && (!navigator.webdriver || window.CADPOP)) {
+    if (S.cadPop && R.mcd != k && (!navigator.webdriver || window.CADPOP)) {
       R.mcd = k;
       cc();
     }
@@ -794,14 +824,15 @@ const droneEnd = () => {
 };
 // ---------- replay
 let rp = null;
-function replay(o, c = 0, au = rp?.au) {
+// opens on the golfer (chase cam): you see the throw, then the camera follows the disc
+function replay(o, c = 2, au = rp?.au) {
   if (!rp) {
     $('#msg').hidden = $('#act').hidden = true;
   }
   rp = {
     s: o,
     c,
-    t: WIND - 0.35,
+    t: WIND - (c == 2 && !o.putt ? 0.9 : 0.35),
     v: o.putt ? null : camInit(o, c),
     slow: rp ? rp.slow : 0,
     hold: 0,
@@ -913,7 +944,7 @@ function replayTick(dt, W, H_) {
   );
   if (q.t >= F + 0.5 && (q.hold += dt) > 1.1) replayEnd();
 }
-const LOAN = { m: 'heel', c: '#b9c0de', g: 'Plain', gc: '#2a1a2e', t: 'LOANER' };
+const LOAN = { m: 'paisley-par', c: '#b9c0de', g: 'Plain', gc: '#2a1a2e', t: 'LOANER' };
 let base = 0,
   solve = null,
   climb = 0;
@@ -1004,6 +1035,7 @@ const gone = () => ({
   di: aim.disc
 });
 const nums = () => (aim.putt ? [2, 3, 0, 1] : BAG()[aim.disc].n);
+const midApp = () => !lab && !aim.putt && !me()?.tee && skOf(P(R.cur)) == 'mid';
 const thr = (pow, err = 0) => ({
   fh: !aim.putt && sty.fh,
   roll: !aim.putt && sty.rl && !sty.tm && !H().moon,
@@ -1015,10 +1047,13 @@ const thr = (pow, err = 0) => ({
   tilt: aim.tilt,
   hand: P(R.cur).hand,
   putt: aim.putt,
-  wx: wind.x,
-  wz: wind.z
+  sk: skOf(P(R.cur)),
+  wx: wind.x * (midApp() ? 0.9 : 1),
+  wz: wind.z * (midApp() ? 0.9 : 1)
 });
 function go(pow, pe, dm) {
+  findOff();
+  if (!lab) me().tm = bagR()[aim.disc].m; // a stamp goes on the disc last thrown
   const h = H(),
     s = me(),
     Q = WEATHER[SKY],
@@ -1032,6 +1067,7 @@ function go(pow, pe, dm) {
         ? 0
         : (pe ?? 0)
       : (Math.random() - 0.5) * (lab ? 0 : 0.022) + (Math.random() - 0.5) * 2 * Q.err;
+  if (midApp()) e *= 0.9;
   if (Q.gust && !aim.putt) {
     const k = 1 + (Math.random() - 0.5) * 2 * Q.gust,
       a = (Math.random() - 0.5) * Q.gust * 1.6,
@@ -1218,6 +1254,59 @@ const NAMES = {
   2: 'Double bogey',
   3: 'Triple bogey'
 };
+// Three goals on every hole, saved with the player as st['gl_course_hole_goal'].
+const GOALS = [
+    ['bird', 'Birdie'],
+    ['gap', 'Hit the gap'],
+    ['c15', 'Inside 15 ft']
+  ],
+  goalsOn = h => !lab && R.tut == null && !R.prac && !R.pt && !h.range && KEPT(R.course),
+  goalKey = g => `gl_${COURSES[R.course].id}_${R.hole}_${g}`,
+  goalLine = p => GOALS.map(([g, n]) => `${p.st?.[goalKey(g)] ? '✓' : '○'} ${n}`).join(' · ');
+// The full line shows for a few seconds, then tucks into a button under the name card.
+let goalT = 0;
+const goalHTML = () => `<span id="gl" style="font-size:13px">${goalLine(P(R.cur))}</span>`;
+function goalFlash() {
+  const m = $('#msg'),
+    was = m.querySelector('#gl') ? '' : m.innerHTML;
+  m.innerHTML = goalHTML();
+  clearTimeout(goalT);
+  goalT = setTimeout(() => {
+    if (m.querySelector('#gl')) m.innerHTML = was;
+  }, 3000);
+}
+function goalTick() {
+  const b = $('#gp'),
+    m = $('#msg'),
+    show = mode == 'aim' && !!R && !m.hidden && !m.querySelector('#gl') && goalsOn(H());
+  if (mode != 'aim') m.querySelector('#gl')?.remove();
+  b.hidden = !show;
+  if (!show) return;
+  const n = GOALS.filter(([g]) => P(R.cur).st?.[goalKey(g)]).length,
+    t = `Goals ${n}/${GOALS.length}`,
+    r = $('#who').parentElement.getBoundingClientRect();
+  if (b.textContent != t) b.textContent = t;
+  // on small phones the throw style buttons sit under the name card, so drop below them
+  const s = $('#sty').getBoundingClientRect(),
+    under = s.height && s.left < r.left + b.offsetWidth && s.top < r.bottom + 8 + b.offsetHeight;
+  b.style.left = r.left + 'px';
+  b.style.top = (under && s.bottom > r.bottom ? s.bottom : r.bottom) + 8 + 'px';
+}
+function goalCheck(h, s, p, o, tee, D1) {
+  if (!goalsOn(h)) return;
+  const hit = {
+      bird: o.made && s.thr + s.pen <= h.par - 1,
+      gap: tee && !o.tree && !o.ob && (o.made || onFairway(h, o.x, o.z)),
+      c15: !aim.putt && !o.ob && D1 <= 15
+    },
+    got = GOALS.filter(([g]) => hit[g] && !p.st[goalKey(g)]);
+  if (!got.length) return;
+  for (const [g] of got) p.st[goalKey(g)] = 1;
+  save();
+  setTimeout(() =>
+    $('#msg').insertAdjacentHTML('beforeend', `<span>Goal: ${got.map(x => x[1]).join(', ')} ✓</span>`)
+  );
+}
 function landed() {
   const h = H(),
     s = me(),
@@ -1263,23 +1352,6 @@ function landed() {
                 ? 'Y'
                 : 'N');
     if (s.f1 == null) s.f1 = o.made ? 0 : o.ob ? 999 : Math.round(d);
-  }
-  if (
-    !o.ob &&
-    !o.made &&
-    !o.mm &&
-    h.ld &&
-    Math.hypot(o.x - h.ld.x, o.z - h.ld.z) < LDR &&
-    !p.st[ldKey(R.course, R.hole)]
-  ) {
-    p.st[ldKey(R.course, R.hole)] = 1;
-    snd('bark');
-    tip(
-      'Lost disc!',
-      `${cadOf(p).n} dug up an old one. The ink says "${LDN[h.ld.n]}". ${ldCount(p.st)} of ${COURSES.filter(c => !c.sea).length * 3} found.`
-    );
-    h.ld = null;
-    o.ldf = 1;
   }
   bump(p, 'throws');
   const ol = p.st.long || 0,
@@ -1377,27 +1449,11 @@ function landed() {
     hud();
     return;
   }
-  // hitting the picnic costs one penalty throw; you play it from where it stopped
-  if (o.pic && !o.made && !o.ob && !aim.putt) {
-    s.pen++;
-    bump(p, 'pic');
-    o.cap = 'PICNIC';
-    if (h.pic) h.pic.mad = performance.now();
-    const cn = cadOf(p).n || 'Hoss',
-      snack = hash(s.thr * 7.3 + R.hole * 3.1 + (p.st?.pic || 0)) < 0.5;
-    setTimeout(
-      () =>
-        tip(
-          'Picnic!',
-          `You hit the picnic. One penalty throw, sorry folks. Play it from where it stopped.${snack ? ` ${cn} trotted over and helped himself to a sandwich.` : ''}`
-        ),
-      1900
-    );
-  }
   const D1 = o.made ? 0 : toB(h, o),
     hzp = PDON && !o.made && !o.ob && inSand(h, o.x, o.z) ? 1 : 0,
     par = h.par,
     reg = s.thr + s.pen <= par - 2 && !o.ob;
+  goalCheck(h, s, p, o, tee, D1);
   if (tee) {
     bump(p, 'drives');
     s.drv = o.ob ? 'ob' : o.made || D1 <= 66 || onFairway(h, o.x, o.z) ? 'fw' : 'off';
@@ -1640,9 +1696,7 @@ function landed() {
                   : 'Safe zone'
                 : o.shot && !aim.putt
                   ? 'Shot down! +1'
-                  : o.pic && !aim.putt
-                    ? 'Picnic! +1'
-                    : D1 <= 33
+                  : D1 <= 33
                       ? 'Circle 1'
                       : D1 <= 66
                         ? 'Circle 2'
@@ -1677,12 +1731,10 @@ function landed() {
     lvPub(o);
     LV && (LV.auto = 6);
   }
-  const cc = chalOf(o, h, tee, D0, st0);
   acts([
     [R.st.every(x => x.done) ? 'Scorecard' : 'Next throw', turn, 'y'],
     ['Replay', () => replay(o)],
     [good ? 'Save this GIF' : 'GIF this', () => gif(o), good ? 'r' : ''],
-    ...(cc ? [['Challenge a friend', () => chalShare(cc)]] : [])
   ]);
   hud();
   if (typeof quip == 'function') quip(quipKind(o, h, s, D0, D1), p);
@@ -1844,15 +1896,6 @@ function holeDone() {
             : r.car
               ? [['Career', career, 'y']]
               : []),
-          ...(duelOK(r)
-            ? [
-                [
-                  r.duel ? `Send it back to ${r.duel.n}` : 'Duel a friend',
-                  () => duelShare(r, fin),
-                  r.duel ? 'y' : 'p'
-                ]
-              ]
-            : []),
           ['New round', () => (r.live ? liveMenu() : newRound(r.course))],
           ['Home', home]
         ]);
@@ -2054,6 +2097,10 @@ function hud() {
     });
   }
 }
+$('#gp').onclick = e => {
+  e.currentTarget.blur();
+  goalFlash();
+};
 $('#bcard').onclick = () => {
   if (lab) return labPan();
   const m = mode;
@@ -2130,7 +2177,7 @@ const audioUI = () => {
           ? [
               'D&B',
               'Trap',
-              'Acid',
+              'Squelch',
               'Detroit',
               'Minimal',
               'Warehouse',

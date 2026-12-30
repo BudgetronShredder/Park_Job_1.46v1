@@ -11,20 +11,20 @@
 // c: the model throw for a right-hander: pow 0..1, aim (radians, + = right), tilt (+ = right edge down), loft.
 const TRN=[
  {k:'bh',n:'Backhand shapes',ul:'m4',boss:'hyzer',sh:[
-  {k:'straight',n:'Straight',m:'heel',sty:{},c:{pow:.7,aim:0,tilt:0,loft:.12},how:'Backhand, flat (no tilt), aimed right at the ring. A straight disc like Heel holds the line.'},
-  {k:'hyzer',n:'Hyzer',m:'hoss',sty:{},c:{pow:.75,aim:.16,tilt:-.5,loft:.14},how:'Tilt the LEFT edge down (A key, or pull to the left). Aim a little RIGHT of the ring: it curves back left onto it.'},
-  {k:'anhyzer',n:'Anhyzer',m:'bellyrub',sty:{},c:{pow:.75,aim:-.16,tilt:.5,loft:.14},how:'Tilt the RIGHT edge down (D key, or pull to the right). Aim LEFT of the ring: it curves right onto it.'},
-  {k:'scurve',n:'S-curve',m:'zoomies',sty:{},c:{pow:.95,aim:-.04,tilt:0,loft:.13},how:'Flat, full power, with a disc that has lots of turn (Zoomies). It turns RIGHT first, then fades back LEFT at the end.'}]},
+  {k:'straight',n:'Straight',m:'paisley-par',sty:{},c:{pow:.7,aim:0,tilt:0,loft:.12},how:'Backhand, flat (no tilt), aimed right at the ring. A straight disc like Paisley Par holds the line.'},
+  {k:'hyzer',n:'Hyzer',m:'eight-under',sty:{},c:{pow:.75,aim:.16,tilt:-.5,loft:.14},how:'Tilt the LEFT edge down (A key, or pull to the left). Aim a little RIGHT of the ring: it curves back left onto it.'},
+  {k:'anhyzer',n:'Anhyzer',m:'big-dome',sty:{},c:{pow:.75,aim:-.16,tilt:.5,loft:.14},how:'Tilt the RIGHT edge down (D key, or pull to the right). Aim LEFT of the ring: it curves right onto it.'},
+  {k:'scurve',n:'S-curve',m:'endless-glide',sty:{},c:{pow:.95,aim:-.04,tilt:0,loft:.13},how:'Flat, full power, with a disc that has lots of turn (Endless Glide). It turns RIGHT first, then fades back LEFT at the end.'}]},
  {k:'fh',n:'Forehand shapes',ul:'m3',boss:'flex',sh:[
-  {k:'fhflat',n:'Forehand flat',m:'mailman',sty:{fh:1},c:{pow:.7,aim:0,tilt:0,loft:.12},how:'Tap Forehand. Flat, aimed at the ring. A forehand fades RIGHT at the end, so aim a touch left.'},
-  {k:'fhhyzer',n:'Forehand hyzer',m:'mailman',sty:{fh:1},c:{pow:.72,aim:-.16,tilt:.5,loft:.14},how:'Tap Forehand. Tilt the RIGHT edge down (D key). Aim LEFT of the ring: it curves right onto it.'},
-  {k:'flex',n:'Forehand flex',m:'tug',sty:{fh:1},c:{pow:.8,aim:.12,tilt:-.4,loft:.13},how:'Tap Forehand. Tilt the LEFT edge down (A key) and aim right. It holds left, then flexes back right at the end.'}]},
+  {k:'fhflat',n:'Forehand flat',m:'late-fade',sty:{fh:1},c:{pow:.7,aim:0,tilt:0,loft:.12},how:'Tap Forehand. Flat, aimed at the ring. A forehand fades RIGHT at the end, so aim a touch left.'},
+  {k:'fhhyzer',n:'Forehand hyzer',m:'late-fade',sty:{fh:1},c:{pow:.72,aim:-.16,tilt:.5,loft:.14},how:'Tap Forehand. Tilt the RIGHT edge down (D key). Aim LEFT of the ring: it curves right onto it.'},
+  {k:'flex',n:'Forehand flex',m:'wax-line',sty:{fh:1},c:{pow:.8,aim:.12,tilt:-.4,loft:.13},how:'Tap Forehand. Tilt the LEFT edge down (A key) and aim right. It holds left, then flexes back right at the end.'}]},
  {k:'rl',n:'Rollers',ul:'m2',boss:'bhroll',sh:[
-  {k:'bhroll',n:'Backhand roller',m:'zoomies',sty:{rl:1},c:{pow:.9,aim:0,tilt:0,loft:.04},how:'Tap Roller. Pull hard and keep it low. It lands on its edge and rolls along the ground.'},
-  {k:'fhroll',n:'Forehand roller',m:'fetch',sty:{rl:1,fh:1},c:{pow:.9,aim:0,tilt:0,loft:.04},how:'Tap Forehand and Roller. Pull hard and low. A forehand roller curves the other way.'}]},
+  {k:'bhroll',n:'Backhand roller',m:'endless-glide',sty:{rl:1},c:{pow:.9,aim:0,tilt:0,loft:.04},how:'Tap Roller. Pull hard and keep it low. It lands on its edge and rolls along the ground.'},
+  {k:'fhroll',n:'Forehand roller',m:'roller-strut',sty:{rl:1,fh:1},c:{pow:.9,aim:0,tilt:0,loft:.04},how:'Tap Forehand and Roller. Pull hard and low. A forehand roller curves the other way.'}]},
  {k:'sp',n:'Specialty',ul:'m1',boss:'tom',sh:[
-  {k:'tom',n:'Tomahawk',m:'hoss',sty:{tm:1},c:{pow:.85,aim:.1,tilt:0,loft:.5},how:'Tap Tomahawk. Thrown overhand, it goes up high, curves LEFT and dives. Aim a little right. Great over tall trouble.'},
-  {k:'skip',n:'Skip shot',m:'mailman',sty:{},c:{pow:.8,aim:.1,tilt:-.55,loft:.02},need:'skip',how:'Backhand, low and hard with the LEFT edge down. It hits the ground early and skips left. It must skip to count.'}]}];
+  {k:'tom',n:'Tomahawk',m:'eight-under',sty:{tm:1},c:{pow:.85,aim:.1,tilt:0,loft:.5},how:'Tap Tomahawk. Thrown overhand, it goes up high, curves LEFT and dives. Aim a little right. Great over tall trouble.'},
+  {k:'skip',n:'Skip shot',m:'late-fade',sty:{},c:{pow:.8,aim:.1,tilt:-.55,loft:.02},need:'skip',how:'Backhand, low and hard with the LEFT edge down. It hits the ground early and skips left. It must skip to count.'}]}];
 const TRN_R=[30,20,12,15,15],TRNT=3; // ring size by stage, tries per stage
 const trnMir=(c,hand)=>hand>0?c:{...c,aim:-c.aim,tilt:-c.tilt};
 const trnShape=k=>{for(const G of TRN)for(const s of G.sh)if(s.k==k)return s};
@@ -77,7 +77,7 @@ function trnEnd(o){const T=R.trn,h=HS()[0];mode='after';
  const left=TRNT-T.n,nx=T.s+1<L.length;say1(st?`${'⭐'.repeat(st)}${T.streak>1?` Streak x${trnMult(T.streak)}`:''}`:'No stars',`${why} ${left?`${left} ${left>1?'tries':'try'} left.`:`Best: ${'⭐'.repeat(T.best)||'none'}.`}`);
  acts([...(left?[['Next try',()=>trnGo(T.g,T.s,T),'y']]:[]),...(nx&&(!left||T.best)?[['Next stage',()=>trnGo(T.g,T.s+1),left?'':'y']]:[]),...(left?[]:[['Try again',()=>trnGo(T.g,T.s)]]),['Show me',()=>{trnGo(T.g,T.s,left?T:null);if(!left)return;trnShow()}],['Replay',()=>replay(o)],['Training',()=>career('trn')]]);hud()}
 // a group mastered: note it on the player and open its discs early
-function trnMaster(G){const q=meQ();q.st=q.st||{};q.st['tm_'+G.k]=1;save();tip(`${G.n} mastered!`,'Its locked discs open now.');try{ulCheck(q)}catch(e){}}
+function trnMaster(G){const q=meQ();q.st=q.st||{};q.st['tm_'+G.k]=1;save();tip(`${G.n} mastered!`,'Nice work.');try{ulCheck(q)}catch(e){}}
 // ---------- Time Attack: 60 seconds, a new shape and ring after every throw
 const TRN_TA=TRN.flatMap((G,gi)=>G.sh.map(s=>({k:s.k,gi,si:trnStages(G).findIndex(x=>x.s===s&&x.i==1)})));
 function trnTA(){const q=meQ();trnTANext({ta:performance.now()+60000,pts:0,streak:0,n:0,k:0,first:1})}
@@ -88,7 +88,7 @@ function trnTAEnd(T=R?.trn){const b=trnS().ta||0,nb=T.pts>b;if(nb){trnS().ta=T.p
 {const t0=tutTick;tutTick=function(){const el=$('#tu');if(R?.trn&&mode=='aim'){el.hidden=false;el.classList.add('les','trnb');const a=R.trn.ta?'Time Attack':R.trn.ds?'Daily Shape':'Shot Shape Training',t=trnGoal();if(el.firstChild.textContent!=a)el.firstChild.textContent=a;if(el.lastChild.textContent!=t)el.lastChild.textContent=t;if(R.trn.ta&&performance.now()>=R.trn.ta&&!meter.on&&!drv){trnTAEnd()}return}el.classList.remove('trnb');return t0.apply(this,arguments)}}
 // ---------- the Training tab in the Career screen
 {const c0=career;career=function(tab){c0();const p=$('#pan'),h2=p.querySelector('h2'),t=document.createElement('div');t.className='row tabs';h2.after(t);btns(t,[['Career events',()=>career(),tab=='trn'?'p':'y'],['Shot Shape Training',()=>career('trn'),tab=='trn'?'y':'p']]);if(tab!='trn')return;
- p.querySelector('.ws').textContent='Learn each throw shape. A lesson, then stages with shrinking rings, an obstacle, a hoop and a boss. Master a group (2 stars or more on every stage) to open its discs early.';const W=p.querySelector('#car');W.innerHTML='';
+ p.querySelector('.ws').textContent='Learn each throw shape. A lesson, then stages with shrinking rings, an obstacle, a hoop and a boss. Get 2 stars or more on every stage to master a group.';const W=p.querySelector('#car');W.innerHTML='';
  TRN.forEach((G,gi)=>{const L=trnStages(G),got=L.reduce((a,_,si)=>a+trnStars(G.k,si),0),m=trnMastered(G),d=document.createElement('details');d.className='mk car';d.innerHTML=`<summary>${m?'✓ ':''}${esc(G.n)} <small>${got} of ${L.length*3} ⭐${m?', mastered':''}</small></summary><p class="ws">Master it to open ${UNL.find(u=>u[0]==G.ul)?.[1]||'discs'} early.</p><div class="cev"></div>`;
   const C=d.querySelector('.cev');G.sh.forEach(s=>{const x=document.createElement('div');x.className='wni trw';x.innerHTML=`<b>${esc(s.n)}</b><div class="row"></div>`;btns(x.querySelector('.row'),[0,1,2,3,4].map(i=>{const si=L.findIndex(y=>y.s===s&&y.i==i),n=trnStars(G.k,si);return[`${['Ring 30','Ring 20','Ring 12','Obstacle','Hoop'][i]} ${n?'⭐'.repeat(n):'·'}`,()=>trnGo(gi,si),n?'p':'y']}));C.append(x)});
   const bs=L.length-1,x=document.createElement('div');x.className='wni';x.innerHTML='<b>Boss stage</b><div class="row"></div>';btns(x.querySelector('.row'),[[`${trnShape(G.boss).n} boss ${trnStars(G.k,bs)?'⭐'.repeat(trnStars(G.k,bs)):'·'}`,()=>trnGo(gi,bs),'y']]);C.append(x);W.append(d)});

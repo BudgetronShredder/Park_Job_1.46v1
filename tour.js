@@ -12,7 +12,7 @@ const tourToday=()=>{if(window.TOURDAY!=null)return window.TOURDAY;const n=new D
  tourOpen=d=>tourDow(d)==6||tourDow(d)==0,
  tourWeek=d=>d-((tourDow(d)+1)%7),// the Saturday that starts this tour (or the last one)
  tourNext=d=>tourOpen(d)?tourWeek(d):d+(6-tourDow(d));
-function tourOf(w){const r=k=>hash(w*5.17+k*2.39),pool=COURSES.map((c,i)=>i).filter(i=>!COURSES[i].sea&&!COURSES[i].holes.some(h=>h.hoops?.length)).sort((a,b)=>r(a)-r(b)).slice(0,3);
+function tourOf(w){const r=k=>hash(w*5.17+k*2.39),pool=COURSES.map((c,i)=>i).filter(i=>KEPT(i)&&!COURSES[i].sea&&!COURSES[i].holes.some(h=>h.hoops?.length)).sort((a,b)=>r(a)-r(b)).slice(0,3);
  return{w,ev:pool.map((ci,n)=>({ci,c:COURSES[ci].id,tee:Math.floor(r(20+n)*3),wx:[0,0,1,1,2][Math.floor(r(30+n)*5)]}))}}
 const tourPar=ci=>COURSES[ci].holes.reduce((a,h)=>a+h.par,0),tourRel=v=>v>0?'+'+v:v<0?''+v:'E';
 // the computer field: 20 players, each with a skill, and a round on each course
