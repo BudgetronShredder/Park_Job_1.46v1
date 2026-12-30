@@ -3,7 +3,7 @@
 const INK_SPR = ['g0', 's0', 'f0', 'g1', 's1', 'f1', 'g2', 's2', 'f2', 'kC0'], V1_SPR = {};
 function inkSprites(on) {
   for (const k of INK_SPR) for (const m of ['', 'm']) {
-    const key = k + m, url = on ? `sprites-ink/${key}.${m ? 'png' : 'webp'}?v=1.50` : (V1_SPR[key] ??= SPR[key]);
+    const key = k + m, url = on ? `sprites-ink/${key}.${m ? 'png' : 'webp'}?v=1.51` : (V1_SPR[key] ??= SPR[key]);
     V1_SPR[key] ??= SPR[key];
     if (SPR[key] === url) continue;
     SPR[key] = url;

@@ -29,28 +29,36 @@ function fourDone(M, names = new Map()) {
   S.four = 1;
   for (const q of S.pl) ensureLook(q.look);
   save();
+  $('#bx').hidden = false;
 }
 function fourPick(old, i = 0, M = {}, names = new Map()) {
   const q = old[i],
     left = 4 - Object.keys(M).length,
     spare = old.length - i > left,
     p = pan(
-      `<h2></h2><p>From now on the game has four golfers, and each one keeps one player. Pick yours. Your rating, stats, stamps and bag come with you. This is asked only once.${old.length > 4 ? ' There are more than four of you, so not everyone fits.' : ''}</p><div class="row gl"></div><label class="stp">Your name <input maxlength="14"></label><div class="row go"></div>`
+      `<h2></h2><p class="who"></p><p>From now on the game has four golfers, and each one keeps one player. Tap one, then press the button at the bottom. Your rating, stats, stamps and bag come with you. This is asked only once.${old.length > 4 ? ' There are more than four of you, so not everyone fits.' : ''}</p><div class="row gl"></div><label class="stp">Your name <input maxlength="14"></label><div class="row go"></div>`
     ),
     n = p.querySelector('input'),
     keepName = !FOUR_DEF.includes(q.name);
   p.querySelector('h2').textContent =
     old.length > 1 ? `${q.name}, pick your golfer (${i + 1} of ${old.length})` : `${q.name}, pick your golfer`;
+  // the red Exit button only restarted the pick from the first player, so it stays away until the pick is done
+  $('#bx').hidden = true;
+  const done = old.slice(0, i).filter(x => Object.values(M).includes(x));
+  p.querySelector('.who').textContent = done
+    .map(x => `${names.get(x)} has ${GOLF[Object.keys(M).find(k => M[k] == x)].n}. `)
+    .join('') + (i ? `Now choose for ${q.name}, also saved on this device.` : old.length > 1 ? `${old.length} players are saved on this device, so each one picks.` : '');
   n.value = keepName ? q.name : '';
   n.placeholder = q.name;
   let g = null;
+  const more = () => i + 1 < old.length && Object.keys(M).length < (g == null ? 4 : 3);
   const next = () => (i + 1 < old.length && Object.keys(M).length < 4 ? fourPick(old, i + 1, M, names) : (fourDone(M, names), home()));
   const draw = () => {
     const L = p.querySelector('.go');
     L.innerHTML = '';
     btns(L, [
       [
-        g == null ? 'Tap a golfer first' : `Carry on as ${n.value.trim() || GOLF[g].n}`,
+        g == null ? 'Tap a golfer first' : more() ? `Next: ${old[i + 1].name}` : `Play with ${GOLF[g].n}`,
         () => {
           if (g == null) return;
           names.set(q, txt(n.value, 14).trim() || GOLF[g].n);
@@ -60,9 +68,12 @@ function fourPick(old, i = 0, M = {}, names = new Map()) {
         g == null ? 'p' : 'y'
       ],
       ...(spare ? [['Leave this one out', next]] : []),
-      ...(i ? [['Back', () => (names.delete(old[i - 1]),
+      ...(i ? [[`Change ${names.get(old[i - 1]) || old[i - 1].name}'s pick`, () => (names.delete(old[i - 1]),
         fourPick(old, i - 1, Object.fromEntries(Object.entries(M).filter(([, x]) => x != old[i - 1])), names))]] : [])
     ]);
+    const go = L.querySelector('button');
+    go.disabled = g == null;
+    go.style.opacity = g == null ? 0.4 : 1;
   };
   GOLF.forEach((G, k) => {
     const b = document.createElement('button');
@@ -74,7 +85,11 @@ function fourPick(old, i = 0, M = {}, names = new Map()) {
     if (M[k]) b.querySelector('small').textContent = 'Taken by ' + names.get(M[k]);
     b.onclick = () => {
       g = k;
-      p.querySelectorAll('.gl button').forEach((x, j) => (x.className = j == k ? 'y' : 'p'));
+      p.querySelectorAll('.gl button').forEach((x, j) => {
+        x.className = j == k ? 'y' : 'p';
+        x.setAttribute('aria-pressed', j == k);
+        if (!M[j]) x.querySelector('small').textContent = j == k ? '✓ Chosen' : GOLF[j].s;
+      });
       if (!keepName) n.placeholder = G.n;
       draw();
     };

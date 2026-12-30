@@ -448,7 +448,7 @@ function how(to) {
     if (s) {
       const [alt, w, h, T] = GSHOT[s];
       f.className = 'gs';
-      f.innerHTML = `<img loading="lazy" width="${w}" height="${h}" src="guide/${s}.webp?v=1.50">`;
+      f.innerHTML = `<img loading="lazy" width="${w}" height="${h}" src="guide/${s}.webp?v=1.51">`;
       f.firstChild.alt = alt;
       for (const [n, x, y] of T) {
         const b = document.createElement('b');

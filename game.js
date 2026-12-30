@@ -19,7 +19,7 @@ const $ = q => document.querySelector(q),
     '#b9c0de',
     '#2a1a2e'
   ];
-const VER = '1.50'; // shown on the home page. Change it with every update.
+const VER = '1.51'; // shown on the home page. Change it with every update.
 const COURSES = [
     {
       id: 'meadows',

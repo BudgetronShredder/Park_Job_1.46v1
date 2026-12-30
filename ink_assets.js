@@ -1,6 +1,6 @@
 // Global registry for sliced graphic-novel UI icons, discs, landmarks, and seasonal backgrounds
 window.INK_ASSETS = {
-  splash: "guide/home.webp?v=1.50",
+  splash: "guide/home.webp?v=1.51",
   fairwayAutumn: "assets/fairway_autumn.webp?v=2",
   foregroundParallax: "assets/foreground_parallax.webp?v=2",
   icons: {
